@@ -21,10 +21,8 @@ import EasterEggs from "./components/EasterEggs.jsx";
 import ContrailCursor from "./components/ContrailCursor.jsx";
 
 const TICKER_HEADLINES = [
-  "Aero FCRIT is heading to Technoxian 2026",
-  "Add your latest club headline here",
-  "Placeholder — new sponsor announcement goes here",
-  "Placeholder — upcoming competition date goes here",
+  "Team Garuda: AIR 1 in Overall Performance (Regular) and Rank 3 in CFD Analysis at SAEISS DDC 2026",
+  "Team Thestral: AIR 1 at AEROTHON 2026 and won ₹1,75,000",
 ];
 
 function ScrollToTop() {
