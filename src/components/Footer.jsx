@@ -68,7 +68,6 @@ export default function Footer() {
             </h5>
             <ul className="flex flex-col gap-2">
               {[
-                ["/drones", "Drones"],
                 ["/achievements", "Achievements"],
                 ["/news", "News"],
               ].map(([to, label]) => (

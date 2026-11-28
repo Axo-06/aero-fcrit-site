@@ -15,7 +15,6 @@ import { LiquidButton } from "./ui/liquid-glass-button.jsx";
 
 const ALL_LINKS = [
   { to: "/about", label: "About", key: "a" },
-  { to: "/drones", label: "Drones", key: "d" },
   { to: "/achievements", label: "Achievements", key: "v" },
   { to: "/team", label: "Team", key: "t" },
   { to: "/news", label: "News", key: "n" },

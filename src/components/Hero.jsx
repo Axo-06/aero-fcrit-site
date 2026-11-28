@@ -1,7 +1,7 @@
 // Hero.jsx
 // Reconstructed from the bundle's `C0` component: full-bleed carousel
 // backdrop (HeroCarousel), headline + CTAs that fade after a moment of
-// no interaction, a 4-stat bar, and a Drones division card.
+// no interaction and a 4-stat bar.
 
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -74,9 +74,6 @@ export default function Hero() {
             </p>
 
             <div className="flex gap-3.5 flex-wrap">
-              <LiquidButton asChild variant="filled">
-                <Link to="/drones">See the builds</Link>
-              </LiquidButton>
               <LiquidButton asChild variant="outline">
                 <Link to="/sponsors">Sponsor the club</Link>
               </LiquidButton>
@@ -111,26 +108,6 @@ export default function Hero() {
         </div>
       </section>
 
-      {/* Division cards */}
-      <section className="py-28">
-        <div className="max-w-[640px] mx-auto px-5 sm:px-7 grid gap-6">
-          <Link
-            to="/drones"
-            className="group relative rounded border border-ink/10 bg-panel p-10 overflow-hidden hover:border-brass/50 transition-colors"
-          >
-            <span className="font-mono text-[0.72rem] tracking-wider uppercase text-signal">Division 01</span>
-            <h3 className="font-display font-extrabold uppercase text-3xl mt-3 mb-3">Drones</h3>
-            <p className="text-inkdim max-w-[380px]">
-              Quadcopter platforms for aerial survey and payload delivery. Scroll
-              through an exploded build diagram on the dedicated page.
-            </p>
-            <span className="inline-block mt-6 font-mono text-[0.72rem] uppercase tracking-wider text-brass group-hover:translate-x-1 transition-transform">
-              Explore division →
-            </span>
-          </Link>
-
-        </div>
-      </section>
     </>
   );
 }

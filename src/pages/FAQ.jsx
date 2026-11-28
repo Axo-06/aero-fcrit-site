@@ -15,7 +15,7 @@ const QUESTIONS = [
     a: "No -you don't need any prior flying or engineering experience to join. We welcome complete beginners and pair you with an experienced lead on your first build..",
   },
   {
-    q: "Which division should I join — Drones or Aircraft?",
+    q: "Which division should I join?",
     a: "It depends on your skills and interests, and on availability in each division at the time you join.",
   },
   {
