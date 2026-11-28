@@ -14,6 +14,25 @@ const RECORDS = [
   {
     year: "2026",
     entries: [
+       {
+        team: "Thestral",
+        title: "SAE AeroThon",
+        rank: "AIR 1 (1st Place)",
+        prize: "₹1,75,000 INR",
+        isMajorVictory: true,
+        category: "Autonomous Multirotors",
+        text: "Secured Rank 1 overall for national finish in manual and autonomous delivery challenges.",
+      },
+       {
+        team: "Garuda",
+        title: "SAEISS Drone Development Competition (DDC)",
+        rank: "AIR 1 (1st Place)",
+        subRanks: ["AIR 3 in Best CFD Analysis"],
+        prize: "₹1,00,000 INR",
+        isMajorVictory: true,
+        category: "Fixed-Wing Design",
+        text: "Secured Rank 1 overall along with a top-3 rank in Best CFD Analysis for custom fixed-wing aircraft platform design and flight testing.",
+      },
       {
         team: "Garuda",
         title: "AmiTech 2026 Project Competition",
