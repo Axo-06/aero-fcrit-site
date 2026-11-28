@@ -21,11 +21,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aerofcrit.vercel.app/aircraft</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://aerofcrit.vercel.app/achievements</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -36,19 +31,9 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aerofcrit.vercel.app/blog</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://aerofcrit.vercel.app/news</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://aerofcrit.vercel.app/alumni</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://aerofcrit.vercel.app/sponsors</loc>

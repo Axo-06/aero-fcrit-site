@@ -1,9 +1,7 @@
 // Hero.jsx
 // Reconstructed from the bundle's `C0` component: full-bleed carousel
 // backdrop (HeroCarousel), headline + CTAs that fade after a moment of
-// no interaction, a 4-stat bar, and division cards (Drones / Aircraft —
-// the bundle likely has more cards below this point that weren't
-// captured; add further divisions the same way if you have them).
+// no interaction, a 4-stat bar, and a Drones division card.
 
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -115,7 +113,7 @@ export default function Hero() {
 
       {/* Division cards */}
       <section className="py-28">
-        <div className="max-w-[1180px] mx-auto px-5 sm:px-7 grid md:grid-cols-2 gap-6">
+        <div className="max-w-[640px] mx-auto px-5 sm:px-7 grid gap-6">
           <Link
             to="/drones"
             className="group relative rounded border border-ink/10 bg-panel p-10 overflow-hidden hover:border-brass/50 transition-colors"
@@ -131,20 +129,6 @@ export default function Hero() {
             </span>
           </Link>
 
-          <Link
-            to="/aircraft"
-            className="group relative rounded border border-ink/10 bg-panel p-10 overflow-hidden hover:border-brass/50 transition-colors"
-          >
-            <span className="font-mono text-[0.72rem] tracking-wider uppercase text-signal">Division 02</span>
-            <h3 className="font-display font-extrabold uppercase text-3xl mt-3 mb-3">Aircraft</h3>
-            <p className="text-inkdim max-w-[380px]">
-              Fixed-wing airframes tuned for endurance and payload — the club's
-              original discipline since 2019.
-            </p>
-            <span className="inline-block mt-6 font-mono text-[0.72rem] uppercase tracking-wider text-brass group-hover:translate-x-1 transition-transform">
-              Explore division →
-            </span>
-          </Link>
         </div>
       </section>
     </>

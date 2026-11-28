@@ -7,12 +7,9 @@ import Hero from "./components/Hero.jsx";
 import ContactForm from "./components/ContactForm.jsx";
 import About from "./pages/About.jsx";
 import Drones from "./pages/Drones.jsx";
-import Aircraft from "./pages/Aircraft.jsx";
 import Achievements from "./pages/Achievements.jsx";
 import Team from "./pages/Team.jsx";
-import Blog from "./pages/Blog.jsx";
 import News from "./pages/News.jsx";
-import Alumni from "./pages/Alumni.jsx";
 import Sponsors from "./pages/Sponsors.jsx";
 import FAQ from "./pages/FAQ.jsx";
 import NotFound from "./pages/NotFound.jsx";
@@ -53,13 +50,10 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<About />} />
             <Route path="/drones" element={<Drones />} />
-            <Route path="/aircraft" element={<Aircraft />} />
             <Route path="/achievements" element={<Achievements />} />
             <Route path="/sponsors" element={<Sponsors />} />
             <Route path="/team" element={<Team />} />
-            <Route path="/blog" element={<Blog />} />
             <Route path="/news" element={<News />} />
-            <Route path="/alumni" element={<Alumni />} />
             <Route path="/faq" element={<FAQ />} />
             <Route path="/contact" element={<ContactForm />} />
             <Route path="*" element={<NotFound />} />
