@@ -69,9 +69,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-2">
               {[
                 ["/drones", "Drones"],
-                ["/aircraft", "Aircraft"],
                 ["/achievements", "Achievements"],
-                ["/blog", "Blog"],
                 ["/news", "News"],
               ].map(([to, label]) => (
                 <li key={to}>
@@ -91,7 +89,6 @@ export default function Footer() {
               {[
                 ["/about", "About"],
                 ["/team", "Team"],
-                ["/alumni", "Alumni"],
                 ["/sponsors", "Sponsors"],
                 ["/faq", "FAQ"],
                 ["/contact", "Contact"],

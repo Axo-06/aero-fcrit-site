@@ -16,12 +16,9 @@ import { LiquidButton } from "./ui/liquid-glass-button.jsx";
 const ALL_LINKS = [
   { to: "/about", label: "About", key: "a" },
   { to: "/drones", label: "Drones", key: "d" },
-  { to: "/aircraft", label: "Aircraft", key: "i" },
   { to: "/achievements", label: "Achievements", key: "v" },
   { to: "/team", label: "Team", key: "t" },
-  { to: "/blog", label: "Blog", key: "b" },
   { to: "/news", label: "News", key: "n" },
-  { to: "/alumni", label: "Alumni", key: "u" },
   { to: "/sponsors", label: "Sponsors", key: "s" },
   { to: "/faq", label: "FAQ", key: "f" },
 ];

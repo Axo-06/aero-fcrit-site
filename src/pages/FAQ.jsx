@@ -32,7 +32,7 @@ const QUESTIONS = [
   },
   {
     q: "I graduated — how do I stay involved as an alum?",
-    a: "Head over to our Alumni page, or reach out to us directly through the Contact page  we'd love to stay in touch.",
+    a: "Reach out to us directly through the Contact page — we'd love to stay in touch.",
   },
 ];
 
