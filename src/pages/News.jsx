@@ -7,8 +7,16 @@ import SectionHeader from "../components/SectionHeader.jsx";
 const CATEGORIES = ["All", "Competitions", "Builds", "Sponsorship", "Events"];
 
 const ITEMS = [
-  { title: "Add your latest competition result here", category: "Competitions", date: "Placeholder date" },
-  { title: "Placeholder — upcoming competition date", category: "Competitions", date: "Placeholder date" },
+  {
+    title: "Team Garuda secured AIR 1 in Overall Performance (Regular Category) and Rank 3 in CFD Analysis at SAEISS DDC 2026!",
+    category: "Competitions",
+    date: "Nov 2026",
+  },
+  {
+    title: "Team Thestral secured AIR 1 at AEROTHON 2026 and won a cash prize of ₹1,75,000!",
+    category: "Competitions",
+    date: "Nov 2026",
+  },
 ];
 
 export default function News() {
