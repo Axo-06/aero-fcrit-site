@@ -4,7 +4,6 @@
 // The carousel/gallery component auto-advances every 5s (AUTO_ADVANCE_MS)
 // and cycles through each available media item.
 
-import hangarImg from "./assets/hangar.jpg";
 import firstFlightVideo from "./assets/first_flight.mp4";
 import competitionImg from "./assets/competition.jpg";
 import crewImg from "./assets/crew.jpg";
@@ -21,7 +20,6 @@ const additionalImages = Object.entries(
       ![
         "./assets/competition.jpg",
         "./assets/crew.jpg",
-        "./assets/hangar.jpg",
         "./assets/logo.png",
       ].includes(path),
   )
@@ -37,13 +35,6 @@ const additionalImages = Object.entries(
 export const AUTO_ADVANCE_MS = 5000;
 
 export const galleryItems = [
-  {
-    id: 1,
-    type: "image",
-    title: "Build days in the hangar",
-    caption: "Design and fabrication sessions.",
-    src: hangarImg,
-  },
   {
     id: 2,
     type: "video",
