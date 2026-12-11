@@ -14,12 +14,12 @@ import { RevealGroup, RevealItem } from "../components/ui/Reveal.jsx";
 
 const initials = (n) => n.split(" ").filter(Boolean).map((w) => w[0]).slice(0, 2).join("");
 
-function Portrait({ member }) {
+function Portrait({ member, small = false }) {
   // IMAGE: /images/team/<firstname-lastname>.webp (800x1000)
   return (
     <div className="relative aspect-[4/5] overflow-hidden bg-panel">
       <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-blueprint-fine">
-        <span className="font-display text-5xl font-extrabold text-brass/70">{initials(member.name)}</span>
+        <span className={`font-display font-extrabold text-brass/70 ${small ? "text-3xl" : "text-5xl"}`}>{initials(member.name)}</span>
       </div>
       <SmartImage
         fill
@@ -28,8 +28,8 @@ function Portrait({ member }) {
         width={800}
         height={1000}
         className="bg-transparent"
-        showPath={false}
-        sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
+        fallback="none"
+        sizes={small ? "(min-width: 1024px) 15vw, (min-width: 640px) 25vw, 50vw" : "(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"}
         imgClassName="grayscale-[35%] transition-[filter,transform] duration-700 ease-aero group-hover:grayscale-0 group-hover:scale-[1.03]"
       />
     </div>
@@ -110,7 +110,7 @@ export default function Team() {
           title="Who builds what"
           action={<FilterBar id="team" label="Filter by team" options={options} value={team} onChange={setTeam} />}
         />
-        <motion.div layout className="grid gap-4 md:grid-cols-2 lg:grid-cols-3" transition={{ layout: { duration: 0.6, ease: EASE } }}>
+        <motion.div layout className="space-y-14" transition={{ layout: { duration: 0.6, ease: EASE } }}>
           <AnimatePresence mode="popLayout" initial={false}>
             {groups.map((g) => (
               <motion.section
@@ -121,18 +121,24 @@ export default function Team() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.6, ease: EASE }}
-                className="surface rounded-[4px] p-6"
               >
-                <div className="flex items-baseline justify-between border-b border-hairline pb-4">
+                <div className="mb-5 flex items-baseline justify-between border-b border-hairline pb-4">
                   <h3 id={`div-${g.division}`} className="text-display-sm uppercase">{g.division}</h3>
-                  <span className="font-mono text-micro text-inkdim tabular">{String(g.people.length).padStart(2, "0")}</span>
+                  <span className="font-mono text-micro text-inkdim tabular">
+                    {String(g.people.length).padStart(2, "0")} {g.people.length === 1 ? "member" : "members"}
+                  </span>
                 </div>
-                <ul className="mt-2">
+                <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-6">
                   {g.people.map((m) => (
-                    <li key={m.name} className="flex items-baseline justify-between gap-3 border-b border-hairline/60 py-2.5 last:border-0">
-                      <span className="text-[0.95rem] text-ink">{m.name}</span>
-                      <span className="shrink-0 font-mono text-micro uppercase text-inkdim">{m.team.replace("Team ", "")}</span>
-                    </li>
+                    <motion.li layout key={m.name} transition={{ layout: { duration: 0.6, ease: EASE } }}>
+                      <Card tone="bare" interactive className="overflow-hidden">
+                        <Portrait member={m} small />
+                        <div className="p-3">
+                          <p className="text-[0.92rem] font-medium leading-snug text-ink">{m.name}</p>
+                          <p className="mt-1 font-mono text-micro uppercase text-inkdim">{m.team.replace("Team ", "")}</p>
+                        </div>
+                      </Card>
+                    </motion.li>
                   ))}
                 </ul>
               </motion.section>

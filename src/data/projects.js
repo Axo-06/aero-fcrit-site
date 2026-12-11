@@ -5,6 +5,11 @@
 //   01.webp ... 06.webp   any aspect, ~2000px long edge
 // Missing files render as blueprint placeholders, so you can add photos later.
 //
+// Text fields
+//   summary       one or two sentences — shown on cards and under the page title
+//   description   array of paragraphs — the "Overview" section on the project page
+//   highlights?   short bullet points shown beside the overview
+//
 // Values tagged  // FROM BUILD SHEET  come from the team's component list.
 // Values tagged  // PLACEHOLDER       are invented. Replace before launch.
 
@@ -21,6 +26,18 @@ export const PROJECTS = [
     featured: true,
     summary:
       "Autonomous delivery quadrotor that took AIR 1 at SAE AeroTHON 2026 (Track 1). A Raspberry Pi 5 companion computer decodes ground markers at range to align and verify each drop, while a 360° LiDAR handles obstacle avoidance.",
+    description: [
+      "Built for the AeroTHON 2026 Rotorcraft Systems Challenge (Track 1, Aerial Surveillance and Rapid Delivery), the quadrotor had to find a marked drop zone autonomously, place a payload precisely and return, all under a 2 kg all-up-weight budget.",
+      "A Raspberry Pi 5 with an AI HAT+ 2 runs alongside the CUAV 7-Nano flight controller. A downward HQ camera with an 8 mm lens reads ground markers from altitude, so the aircraft can align over the target and confirm it is delivering at the right location; a forward IMX708 camera covers the surroundings.",
+      "The payload is lowered on a tether from a winch so the airframe never has to descend into the drop zone. The hook releases on ground contact with no active control, and the winch reels the line back in.",
+      "The frame is a printed (SLS) centre body with carbon-fibre arms, carrying a 360° LDROBOT LiDAR for horizontal obstacle avoidance. Power comes from a custom 3S3P Molicel P30B Li-ion pack built by the team.",
+    ],
+    highlights: [
+      "AIR 1, SAE AeroTHON 2026 (Track 1)",
+      "Marker-based precision alignment",
+      "Tethered winch delivery, passive release",
+      "1.99 kg all-up weight",
+    ],
     // IMAGE: /images/projects/thestral-aerothon-2026-quadrotor/cover.webp
     cover: "/images/projects/thestral-aerothon-2026-quadrotor/cover.webp",
     color: "#3d4a3a",
@@ -57,6 +74,11 @@ export const PROJECTS = [
     featured: true,
     summary:
       "Team Garuda's SAEISS DDC 2026 aircraft, which won AIR 1 overall and AIR 3 in Best CFD Analysis. A conventional high-wing layout sized for payload and stable low-speed handling.",
+    description: [
+      "Team Garuda's entry for SAEISS DDC 2026 took AIR 1 in Overall Performance and AIR 3 in Best CFD Analysis.", // REPLACE / extend
+      "Write about the mission requirements, how the wing was sized, the CFD studies that shaped the final geometry, and what changed between the first and final flights.", // REPLACE
+    ],
+    highlights: ["AIR 1 Overall, SAEISS DDC 2026", "AIR 3 Best CFD Analysis"],
     // IMAGE: /images/projects/garuda-ddc-2026-fixed-wing/cover.webp
     cover: "/images/projects/garuda-ddc-2026-fixed-wing/cover.webp",
     color: "#2d3a52",
@@ -88,6 +110,9 @@ export const PROJECTS = [
     featured: true,
     summary:
       "Twin-boom layout with a central fuselage pod, used to evaluate boom stiffness, tail authority and payload-bay packaging.", // REPLACE: invented description, write the real story
+    description: [
+      "Describe why the twin-boom layout was chosen, what it was used to test, and what the team learned from flying it.", // REPLACE
+    ],
     // IMAGE: /images/projects/garuda-twin-boom-airframe/cover.webp
     cover: "/images/projects/garuda-twin-boom-airframe/cover.webp",
     color: "#4d5a46",
@@ -113,6 +138,10 @@ export const PROJECTS = [
     featured: false,
     summary:
       "Hybrid VTOL concept for the AeroTHON 2026 Track 2 design challenge: two tilting front rotors and a fixed rear rotor, transitioning from hover to wing-borne cruise.",
+    description: [
+      "A design study for the AeroTHON 2026 Track 2 Hybrid VTOL challenge. Two front rotors tilt from vertical to horizontal to move from hover into wing-borne cruise, while a fixed rear rotor provides pitch control in hover.",
+      "Add the transition strategy, sizing results and current status here.", // REPLACE
+    ],
     // IMAGE: /images/projects/thestral-tilt-vtol/cover.webp
     cover: "/images/projects/thestral-tilt-vtol/cover.webp",
     color: "#1a342c",
@@ -140,6 +169,10 @@ export const PROJECTS = [
     featured: false,
     summary:
       "Team Thestral's SAEISS ADDC platform: AIR 1 overall in 2025, and AIR 1 in Safe Design System in 2026.", // REPLACE: confirm which airframe each season used
+    description: [
+      "Team Thestral's platform for SAEISS ADDC, the autonomous drone development competition: AIR 1 overall in 2025 and AIR 1 in Safe Design System in 2026.", // REPLACE / confirm
+      "Describe the mission, the autonomy stack and the safety features that earned the Safe Design award.", // REPLACE
+    ],
     // IMAGE: /images/projects/thestral-addc-quadrotor/cover.webp
     cover: "/images/projects/thestral-addc-quadrotor/cover.webp",
     color: "#5a5a58",

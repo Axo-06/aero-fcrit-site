@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { PROJECTS, getProject } from "../data/projects.js";
 import { usePageMeta } from "../lib/usePageMeta.js";
 import PageHeader from "../components/sections/PageHeader.jsx";
@@ -77,6 +77,33 @@ export default function ProjectDetail() {
           </Reveal>
         </div>
       </Section>
+
+      {project.description?.length > 0 && (
+        <Section space="md" rule>
+          <div className="grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <SectionHeading index="01" label="Overview" title="About this airframe" className="md:mb-0" />
+            </div>
+            <Reveal className="lg:col-span-8">
+              <div className="prose-aero max-w-prose text-[1.02rem]">
+                {project.description.map((para, n) => (
+                  <p key={n}>{para}</p>
+                ))}
+              </div>
+              {project.highlights?.length > 0 && (
+                <ul className="mt-8 grid gap-3 border-t border-hairline pt-6 sm:grid-cols-2">
+                  {project.highlights.map((h) => (
+                    <li key={h} className="flex gap-3 font-mono text-[0.78rem] uppercase tracking-[0.08em] text-ink">
+                      <Check size={15} strokeWidth={1.5} className="mt-0.5 shrink-0 text-brass" aria-hidden="true" />
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Reveal>
+          </div>
+        </Section>
+      )}
 
       <Section space="md" rule>
         <SectionHeading index="02" label="Build log" title="Photos" lede="Select a photo to view it full screen." />

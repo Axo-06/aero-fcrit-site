@@ -27,9 +27,9 @@ export default function AchievementsPreview() {
       <div className="grid gap-6 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
           <Card tone="bare" marks className="overflow-hidden">
-            {/* IMAGE: /images/achievements/aerothon-2026.webp (1200x800) */}
+            {/* IMAGE: /images/achievements/2026-thestral-aerothon.webp (1200x800) */}
             <SmartImage
-              src="/images/achievements/aerothon-2026.webp"
+              src="/images/achievements/2026-thestral-aerothon.webp"
               alt="Team Thestral on stage after winning SAE AeroTHON 2026"
               width={1200}
               height={800}

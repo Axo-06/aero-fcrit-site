@@ -25,7 +25,9 @@ export function SmartImage({
   className,
   imgClassName,
   showPath = true,
+  fallback = "placeholder", // "placeholder" → blueprint tile when missing · "none" → render nothing
   onLoad,
+  onError,
 }) {
   const [state, setState] = useState("loading"); // loading | loaded | error
   const v = variants(src);
@@ -51,7 +53,10 @@ export function SmartImage({
             setState("loaded");
             onLoad?.(e);
           }}
-          onError={() => setState("error")}
+          onError={(e) => {
+            setState("error");
+            onError?.(e);
+          }}
           className={cn(
             "absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-aero",
             state === "loaded" ? "opacity-100" : "opacity-0",
@@ -60,13 +65,13 @@ export function SmartImage({
         />
       )}
 
-      {state === "loading" && (
+      {state === "loading" && fallback === "placeholder" && (
         <span aria-hidden="true" className="absolute inset-0 overflow-hidden">
           <span className="absolute inset-0 animate-shimmer bg-gradient-to-r from-transparent via-white/[0.03] to-transparent" />
         </span>
       )}
 
-      {(state === "error" || !src) && <ImageFallback path={src} showPath={showPath} label={alt} />}
+      {(state === "error" || !src) && fallback === "placeholder" && <ImageFallback path={src} showPath={showPath} label={alt} />}
     </div>
   );
 }

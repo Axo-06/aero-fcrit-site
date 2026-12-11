@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { EVENT_IMAGES, RECORDS, formatINR, parsePrize } from "../data/achievements.js";
+import { RECORDS, formatINR, parsePrize } from "../data/achievements.js";
+import { useImageStatus } from "../lib/image.js";
 import { EASE } from "../lib/motion.js";
 import { usePageMeta } from "../lib/usePageMeta.js";
 import PageHeader from "../components/sections/PageHeader.jsx";
@@ -9,7 +10,6 @@ import { Badge } from "../components/ui/Badge.jsx";
 import { Container } from "../components/ui/Container.jsx";
 import { CountUp } from "../components/ui/CountUp.jsx";
 import { Section } from "../components/ui/Section.jsx";
-import { SmartImage } from "../components/ui/SmartImage.jsx";
 
 const TEAMS = [
   { id: "all", label: "Both teams" },
@@ -99,37 +99,9 @@ export default function Achievements() {
                 </div>
 
                 <ul className="min-w-0 space-y-3 md:pl-10">
-                  {y.entries.map((e) => {
-                    const img = EVENT_IMAGES[`${y.year}|${e.team}|${e.title}`];
-                    return (
-                      <li key={e.title + e.team + e.rank} className={`surface overflow-hidden rounded-[4px] ${e.isMajorVictory ? "border-brass/25" : ""}`}>
-                        <div className={img ? "grid sm:grid-cols-[1fr_14rem]" : ""}>
-                          <div className="p-5 md:p-6">
-                            <div className="flex flex-wrap items-center justify-between gap-3">
-                              <p className="font-mono text-micro uppercase text-linecyan">
-                                Team {e.team} <span className="text-inkdim">/ {e.category}</span>
-                              </p>
-                              <Badge tone={e.isMajorVictory ? "solid" : "default"} className="whitespace-normal">{e.rank}</Badge>
-                            </div>
-                            <h3 className="mt-3 text-display-sm uppercase leading-tight">{e.title}</h3>
-                            <p className="mt-2 max-w-2xl text-[0.95rem] leading-relaxed text-inkdim">{e.text}</p>
-                            {(e.prize || e.subRanks) && (
-                              <div className="mt-4 flex flex-wrap gap-2">
-                                {e.prize && <Badge tone="brass">Prize {e.prize.replace(" INR", "")}</Badge>}
-                                {e.subRanks?.map((s) => <Badge key={s} className="whitespace-normal leading-snug">{s}</Badge>)}
-                              </div>
-                            )}
-                          </div>
-                          {img && (
-                            <div className="relative min-h-[10rem] border-t border-hairline sm:border-l sm:border-t-0">
-                              {/* IMAGE: /images/achievements/<event-year>.webp (1200x800) */}
-                              <SmartImage fill src={img} alt={`${e.title} ${y.year}`} width={1200} height={800} sizes="14rem" />
-                            </div>
-                          )}
-                        </div>
-                      </li>
-                    );
-                  })}
+                  {y.entries.map((e) => (
+                    <ResultCard key={e.title + e.team + e.rank} entry={e} year={y.year} />
+                  ))}
                 </ul>
               </motion.li>
             ))}
@@ -137,5 +109,53 @@ export default function Achievements() {
         </motion.ol>
       </Section>
     </>
+  );
+}
+
+/** One result. Shows its photo only if the file exists; otherwise the card stays plain. */
+function ResultCard({ entry: e, year }) {
+  const status = useImageStatus(e.image);
+  const hasImg = status === "ok";
+  return (
+    <li className={`surface overflow-hidden rounded-[4px] ${e.isMajorVictory ? "border-brass/25" : ""}`}>
+      <div className={hasImg ? "grid sm:grid-cols-[1fr_16rem]" : ""}>
+        <div className="p-5 md:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="font-mono text-micro uppercase text-linecyan">
+              Team {e.team} <span className="text-inkdim">/ {e.category}</span>
+            </p>
+            <Badge tone={e.isMajorVictory ? "solid" : "default"} className="whitespace-normal">{e.rank}</Badge>
+          </div>
+          <h3 className="mt-3 text-display-sm uppercase leading-tight">{e.title}</h3>
+          <p className="mt-2 max-w-2xl text-[0.95rem] leading-relaxed text-inkdim">{e.text}</p>
+          {(e.prize || e.subRanks) && (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {e.prize && <Badge tone="brass">Prize {e.prize.replace(" INR", "")}</Badge>}
+              {e.subRanks?.map((s) => (
+                <Badge key={s} className="whitespace-normal leading-snug">{s}</Badge>
+              ))}
+            </div>
+          )}
+        </div>
+        {hasImg && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.7, ease: EASE }}
+            className="relative aspect-[3/2] border-t border-hairline sm:order-none sm:aspect-auto sm:min-h-[11rem] sm:border-l sm:border-t-0"
+          >
+            <img
+              src={e.image}
+              alt={`${e.title} ${year}, Team ${e.team}`}
+              width="1200"
+              height="800"
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </motion.div>
+        )}
+      </div>
+    </li>
   );
 }

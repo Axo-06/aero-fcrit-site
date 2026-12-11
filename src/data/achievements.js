@@ -2,13 +2,18 @@
 // Add a season by adding an object to RECORDS; stats on every page recompute.
 //
 // Fields: team ("Garuda" | "Thestral"), title, rank, subRanks?, prize?,
-//         isMajorVictory, category, text, image? (path, 1200x800)
+//         isMajorVictory, category, text,
+//         image  → /images/achievements/<year>-<team>-<event>.webp (1200x800, 3:2)
+//
+// Every result already has an image path. Drop a file with that exact name into
+// public/images/achievements/ and it appears on the card. If the file doesn't
+// exist, the card simply shows no image: no placeholder.
 
 export const RECORDS = [
   {
     year: "2026",
     entries: [
-       {
+      {
         team: "Thestral",
         title: "SAE AeroThon",
         rank: "AIR 1 (1st Place)",
@@ -16,16 +21,20 @@ export const RECORDS = [
         isMajorVictory: true,
         category: "Autonomous Multirotors",
         text: "Secured Rank 1 overall for national finish in manual and autonomous delivery challenges.",
+        image: "/images/achievements/2026-thestral-aerothon.webp"
       },
-       {
+      {
         team: "Garuda",
         title: "SAEISS Drone Development Competition (DDC)",
         rank: "AIR 1 (1st Place)",
-        subRanks: ["AIR 3 in Best CFD Analysis"],
+        subRanks: [
+          "AIR 3 in Best CFD Analysis"
+        ],
         prize: "₹1,00,000 INR",
         isMajorVictory: true,
         category: "Fixed-Wing Design",
         text: "Secured Rank 1 overall along with a top-3 rank in Best CFD Analysis for custom fixed-wing aircraft platform design and flight testing.",
+        image: "/images/achievements/2026-garuda-ddc.webp"
       },
       {
         team: "Garuda",
@@ -35,16 +44,20 @@ export const RECORDS = [
         isMajorVictory: true,
         category: "Fixed-Wing Design",
         text: "Secured Rank 1 overall for custom fixed-wing aircraft platform design and flight testing.",
+        image: "/images/achievements/2026-garuda-amitech.webp"
       },
       {
         team: "Thestral",
         title: "SAEISS Autonomous Drone Development Competition (ADDC)",
         rank: "AIR 5 Overall",
-        subRanks: ["AIR 1 in Safe Design System"],
+        subRanks: [
+          "AIR 1 in Safe Design System"
+        ],
         prize: "₹5,000 INR",
         isMajorVictory: true,
         category: "Autonomous Multirotors",
         text: "Awarded Rank 1 in Safe Design System alongside a top-5 overall national finish in autonomous delivery challenges.",
+        image: "/images/achievements/2026-thestral-addc.webp"
       },
       {
         team: "Garuda",
@@ -53,6 +66,7 @@ export const RECORDS = [
         isMajorVictory: false,
         category: "Fixed Wings",
         text: "Achieved 7th All India Rank in overall national competition standings.",
+        image: "/images/achievements/2026-garuda-ddc-2.webp"
       },
       {
         team: "Thestral",
@@ -61,8 +75,9 @@ export const RECORDS = [
         isMajorVictory: true,
         category: "Avionics & Signal Processing",
         text: "Won 1st Place for custom autonomous flight control hardware and signal processing.",
-      },
-    ],
+        image: "/images/achievements/2026-thestral-electrowiz.webp"
+      }
+    ]
   },
   {
     year: "2025",
@@ -71,22 +86,30 @@ export const RECORDS = [
         team: "Thestral",
         title: "SAEISS Autonomous Drone Development Competition (ADDC)",
         rank: "AIR 1 Overall",
-        subRanks: ["AIR 3 in Safe Design System"],
+        subRanks: [
+          "AIR 3 in Safe Design System"
+        ],
         prize: "₹50,000 INR",
         isMajorVictory: true,
         category: "Autonomous Multirotors",
         text: "National Champions — Claimed All India Rank 1 Overall along with the Safe Design System podium award.",
+        image: "/images/achievements/2025-thestral-addc.webp"
       },
       {
         team: "Garuda",
         title: "SAEISS Drone Development Competition (DDC)",
         rank: "AIR 5 Overall",
-        subRanks: ["AIR 3 in Best CFD Analysis", "AIR 4 in Technical Presentation", "AIR 8 in Innovation"],
+        subRanks: [
+          "AIR 3 in Best CFD Analysis",
+          "AIR 4 in Technical Presentation",
+          "AIR 8 in Innovation"
+        ],
         isMajorVictory: false,
         category: "Fixed Wings",
         text: "Secured top rankings across Aerodynamic CFD Analysis, Technical Presentation, and Innovation.",
-      },
-    ],
+        image: "/images/achievements/2025-garuda-ddc.webp"
+      }
+    ]
   },
   {
     year: "2024",
@@ -95,10 +118,13 @@ export const RECORDS = [
         team: "Garuda",
         title: "SAEISS Drone Development Competition (DDC)",
         rank: "AIR 9 Overall",
-        subRanks: ["AIR 2 in Best CFD Analysis"],
+        subRanks: [
+          "AIR 2 in Best CFD Analysis"
+        ],
         isMajorVictory: false,
         category: "Fixed Wings",
         text: "Secured All India Rank 2 in Aerodynamic CFD Analysis and AIR 9 in Overall Performance.",
+        image: "/images/achievements/2024-garuda-ddc.webp"
       },
       {
         team: "Thestral",
@@ -107,6 +133,7 @@ export const RECORDS = [
         isMajorVictory: false,
         category: "Autonomous Multirotors",
         text: "Ranked 7th nationally in autonomous multirotor delivery and mission tests.",
+        image: "/images/achievements/2024-thestral-addc.webp"
       },
       {
         team: "Thestral",
@@ -115,8 +142,9 @@ export const RECORDS = [
         isMajorVictory: false,
         category: "Aeromodelling",
         text: "Podium rank (3rd Place overall) at the IIT Roorkee national technical festival.",
-      },
-    ],
+        image: "/images/achievements/2024-thestral-iit-roorkee-cognizance.webp"
+      }
+    ]
   },
   {
     year: "2023",
@@ -129,17 +157,21 @@ export const RECORDS = [
         isMajorVictory: true,
         category: "Autonomous Multirotors",
         text: "Inaugural Season Champions — Took All India Rank 1 Overall and Grand Prize during Team Thestral's debut season.",
+        image: "/images/achievements/2023-thestral-addc.webp"
       },
       {
         team: "Garuda",
         title: "SAEISS Drone Development Competition (DDC)",
         rank: "AIR 6 Overall",
-        subRanks: ["AIR 3 in Technical Report Presentation"],
+        subRanks: [
+          "AIR 3 in Technical Report Presentation"
+        ],
         isMajorVictory: false,
         category: "Fixed Wings",
         text: "Secured AIR 3 in Technical Report Presentation and AIR 6 in Best Overall Performance.",
-      },
-    ],
+        image: "/images/achievements/2023-garuda-ddc.webp"
+      }
+    ]
   },
   {
     year: "2022",
@@ -151,8 +183,9 @@ export const RECORDS = [
         isMajorVictory: false,
         category: "Fixed Wings",
         text: "Broke into the national top 10 with All India Rank 10 in Overall Performance.",
-      },
-    ],
+        image: "/images/achievements/2022-garuda-ddc.webp"
+      }
+    ]
   },
   {
     year: "2021",
@@ -164,8 +197,9 @@ export const RECORDS = [
         isMajorVictory: false,
         category: "Fixed Wings",
         text: "Awarded 2nd Runner-Up in the Technical Report Presentation round.",
-      },
-    ],
+        image: "/images/achievements/2021-garuda-ddc.webp"
+      }
+    ]
   },
   {
     year: "2020",
@@ -174,21 +208,18 @@ export const RECORDS = [
         team: "Garuda",
         title: "SAEISS Drone Development Competition (DDC)",
         rank: "47th Overall",
-        subRanks: ["5th in Technical Presentation", "16th in Design Report"],
+        subRanks: [
+          "5th in Technical Presentation",
+          "16th in Design Report"
+        ],
         isMajorVictory: false,
         category: "Fixed Wings",
         text: "Club inaugural competition run — Built foundational performance data across presentation and design reports.",
-      },
-    ],
-  },
+        image: "/images/achievements/2020-garuda-ddc.webp"
+      }
+    ]
+  }
 ];
-
-// Optional photo per event (1200x800). Placeholder tiles render until the file exists.
-export const EVENT_IMAGES = {
-  "2026|Thestral|SAE AeroThon": "/images/achievements/aerothon-2026.webp",
-  // IMAGE: /images/achievements/ddc-2026.webp
-  "2026|Garuda|SAEISS Drone Development Competition (DDC)": "/images/achievements/ddc-2026.webp",
-};
 
 export function parsePrize(str) {
   if (!str) return 0;
