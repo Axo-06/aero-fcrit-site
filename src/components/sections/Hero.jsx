@@ -1,21 +1,23 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { ArrowRight, Pause, Play } from "lucide-react";
 import { LATEST, SITE } from "../../data/site.js";
 import { EASE } from "../../lib/motion.js";
 import { Button } from "../ui/Button.jsx";
 import { Badge } from "../ui/Badge.jsx";
 import { Container } from "../ui/Container.jsx";
+import { CornerMarks } from "../ui/CornerMarks.jsx";
 import { Magnetic } from "../ui/Magnetic.jsx";
 import { MaskedLines } from "../ui/MaskedLines.jsx";
-import { AircraftLineArt } from "../art/AircraftLineArt.jsx";
 
-// IMAGE: /images/hero/hero-main.webp (2400x1350) — optional photographic layer at low opacity.
-// IMAGE: /images/hero/hero-mobile.webp (900x1200)
-// If the files don't exist the <img> simply hides itself; the line-art hero stands on its own.
-const HERO_IMG = "/images/hero/hero-main.webp";
-const HERO_IMG_MOBILE = "/images/hero/hero-mobile.webp";
+// Background flight footage. Swap these two files to change the hero video.
+// VIDEO:  /media/hero/first-flight.mp4  (H.264, 1280px wide, muted, ~10 s loop, < 2 MB)
+// IMAGE:  /media/hero/first-flight-poster.webp (first frame; shown while loading,
+//         with reduced motion, and on data-saver connections)
+const HERO_VIDEO = "/media/hero/first-flight.mp4";
+const HERO_POSTER = "/media/hero/first-flight-poster.webp";
+const HERO_CAPTION = "Onboard FPV · maiden flight"; // REPLACE: name the airframe / team
 
 const rise = (delay) => ({
   initial: { opacity: 0, y: 14 },
@@ -23,41 +25,82 @@ const rise = (delay) => ({
   transition: { duration: 0.8, ease: EASE, delay },
 });
 
+function useSaveData() {
+  if (typeof navigator === "undefined") return false;
+  return Boolean(navigator.connection && navigator.connection.saveData);
+}
+
 export default function Hero() {
   const ref = useRef(null);
+  const videoRef = useRef(null);
+  const reduce = useReducedMotion();
+  const saveData = useSaveData();
+  const showVideo = !reduce && !saveData;
+  const [playing, setPlaying] = useState(true);
+  const [ready, setReady] = useState(false);
+
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const gridY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const artY = useTransform(scrollYProgress, [0, 1], ["0%", "-10%"]);
-  const photoY = useTransform(scrollYProgress, [0, 1], ["0%", "8%"]);
+  const mediaY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
+  const mediaScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.12]);
+  const gridY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
+
+  // Pause when the hero is off-screen (saves battery / CPU on phones)
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v || !showVideo) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (!playing) return;
+      if (e.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [showVideo, playing]);
+
+  function toggle() {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      v.play().catch(() => {});
+      setPlaying(true);
+    } else {
+      v.pause();
+      setPlaying(false);
+    }
+  }
 
   return (
-    <section ref={ref} className="relative isolate flex min-h-[100svh] items-center overflow-hidden pb-16 pt-28 md:pb-20 md:pt-32">
-      {/* Optional photo layer */}
-      <motion.picture style={{ y: photoY }} className="absolute inset-0 -z-20" aria-hidden="true">
-        <source media="(max-width: 767px)" srcSet={HERO_IMG_MOBILE} />
-        <img
-          src={HERO_IMG}
-          alt=""
-          width="2400"
-          height="1350"
-          fetchpriority="high"
-          decoding="async"
-          onError={(e) => (e.currentTarget.style.display = "none")}
-          className="h-full w-full object-cover opacity-[0.22] saturate-[0.6]"
-        />
-      </motion.picture>
+    <section ref={ref} className="relative isolate flex min-h-[100svh] items-end overflow-hidden pb-20 pt-32 md:items-center md:pb-24">
+      {/* Footage */}
+      <motion.div aria-hidden="true" style={{ y: mediaY, scale: mediaScale }} className="absolute inset-0 -z-30 will-transform">
+        <img src={HERO_POSTER} alt="" className="absolute inset-0 h-full w-full object-cover" fetchpriority="high" decoding="async" />
+        {showVideo && (
+          <video
+            ref={videoRef}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-aero ${ready ? "opacity-100" : "opacity-0"}`}
+            src={HERO_VIDEO}
+            poster={HERO_POSTER}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            onCanPlay={() => setReady(true)}
+          />
+        )}
+      </motion.div>
 
-      {/* Blueprint grid with slow parallax */}
-      <motion.div aria-hidden="true" style={{ y: gridY }} className="bg-blueprint-fine absolute inset-x-0 -top-[10%] -z-10 h-[130%] mask-fade-y" />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_60%_at_75%_40%,rgba(127,200,190,0.07),transparent_70%),radial-gradient(ellipse_50%_50%_at_10%_90%,rgba(206,158,82,0.06),transparent_70%)]" />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-hangar" />
+      {/* Grade: darken for legibility, keep the footage readable on the right */}
+      <div aria-hidden="true" className="absolute inset-0 -z-20 bg-[linear-gradient(90deg,rgba(12,26,23,0.92)_0%,rgba(12,26,23,0.72)_36%,rgba(12,26,23,0.12)_70%,rgba(12,26,23,0.25)_100%)]" />
+      <div aria-hidden="true" className="absolute inset-0 -z-20 bg-[linear-gradient(180deg,rgba(12,26,23,0.6)_0%,transparent_20%,transparent_62%,#122420_100%)]" />
+      <motion.div aria-hidden="true" style={{ y: gridY }} className="bg-blueprint absolute inset-x-0 -top-[10%] -z-10 h-[130%] opacity-40 mask-fade-y" />
 
-      <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
+      <Container className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
         {/* Copy */}
-        <div className="relative z-[1] lg:col-span-6 xl:col-span-6">
+        <div className="relative z-[1] lg:col-span-7">
           <motion.div {...rise(0)}>
             <Link to={LATEST.to} className="group inline-flex max-w-full">
-              <Badge dot="signal" className="max-w-full whitespace-normal py-2 text-left leading-snug transition-colors group-hover:border-hairlinestrong group-hover:text-ink">
+              <Badge dot="signal" className="max-w-full whitespace-normal bg-hangardeep/60 py-2 text-left leading-snug backdrop-blur-sm transition-colors group-hover:border-hairlinestrong group-hover:text-ink">
                 <span className="shrink-0 text-ink">{LATEST.label}</span>
                 <span aria-hidden="true" className="h-3 w-px shrink-0 bg-hairlinestrong" />
                 {LATEST.text}
@@ -75,7 +118,7 @@ export default function Hero() {
             ]}
           />
 
-          <motion.p {...rise(0.45)} className="mt-7 max-w-[34rem] text-lede text-inkdim">
+          <motion.p {...rise(0.45)} className="mt-7 max-w-[34rem] text-lede text-ink/80">
             {SITE.name} is the aeromodelling and UAV design club at {SITE.institute}. Students take fixed-wing aircraft
             and autonomous multirotors from first principles to flight: airframe, propulsion and flight control, designed,
             built and flown in-house.
@@ -93,36 +136,56 @@ export default function Hero() {
               <Link to="/contact">Join the club</Link>
             </Button>
           </motion.div>
-
-          <motion.dl {...rise(0.75)} className="mt-14 hidden grid-cols-3 gap-6 border-t border-hairline pt-6 sm:grid">
-            {[
-              ["Est.", SITE.founded],
-              ["Divisions", "Fixed-wing · Multirotor"],
-              ["Base", "Vashi, Navi Mumbai"],
-            ].map(([k, v]) => (
-              <div key={k}>
-                <dt className="label">{k}</dt>
-                <dd className="mt-1.5 font-mono text-[0.8rem] text-ink">{v}</dd>
-              </div>
-            ))}
-          </motion.dl>
         </div>
 
-        {/* Line-art aircraft */}
-        <motion.div style={{ y: artY }} className="relative lg:col-span-6 xl:col-span-6">
-          <div className="relative mx-auto aspect-[820/600] w-full max-w-[720px]">
-            <AircraftLineArt className="absolute inset-0 h-full w-full" />
-            {/* Spec callout */}
-            <motion.div
-              {...rise(2)}
-              className="glass absolute -bottom-4 left-0 hidden rounded-[4px] px-4 py-3 sm:block md:left-4"
-            >
-              <p className="font-mono text-micro uppercase text-linecyan">Fig. 01 — Planform</p>
-              <p className="mt-1 font-mono text-[0.72rem] text-inkdim">Illustrative airframe, dimensions in mm</p>
-            </motion.div>
+        {/* Feed label (HUD-style, glass) */}
+        <motion.div {...rise(0.9)} className="hidden justify-end lg:col-span-5 lg:flex">
+          <div className="glass relative w-full max-w-[340px] rounded-[4px] p-5">
+            <CornerMarks inset={8} />
+            <div className="flex items-center justify-between">
+              <p className="flex items-center gap-2 font-mono text-micro uppercase text-ink">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal animate-status-pulse" />
+                Flight footage
+              </p>
+              {showVideo && (
+                <button
+                  type="button"
+                  onClick={toggle}
+                  aria-label={playing ? "Pause background video" : "Play background video"}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-hairlinestrong text-inkdim transition-colors hover:text-ink"
+                >
+                  {playing ? <Pause size={14} strokeWidth={1.5} /> : <Play size={14} strokeWidth={1.5} />}
+                </button>
+              )}
+            </div>
+            <p className="mt-3 font-mono text-[0.78rem] text-inkdim">{HERO_CAPTION}</p>
+            <dl className="mt-5 grid grid-cols-3 gap-3 border-t border-hairline pt-4">
+              {[
+                ["Est.", SITE.founded],
+                ["Divisions", "02"],
+                ["Base", "Vashi"],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <dt className="font-mono text-micro uppercase text-inkdim/70">{k}</dt>
+                  <dd className="mt-1 font-mono text-[0.8rem] text-ink">{v}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </motion.div>
       </Container>
+
+      {/* Mobile pause control (WCAG 2.2.2: moving content can be paused) */}
+      {showVideo && (
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={playing ? "Pause background video" : "Play background video"}
+          className="glass absolute bottom-5 right-5 inline-flex h-9 w-9 items-center justify-center rounded-[3px] text-ink lg:hidden"
+        >
+          {playing ? <Pause size={14} strokeWidth={1.5} /> : <Play size={14} strokeWidth={1.5} />}
+        </button>
+      )}
 
       {/* Coordinates + scroll cue */}
       <div className="pointer-events-none absolute bottom-6 left-0 right-0 hidden md:block">

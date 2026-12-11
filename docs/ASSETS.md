@@ -2,7 +2,7 @@
 
 Vite serves `public/` from the site root: `public/images/gallery/builds/x-lg.webp` is referenced in code as `/images/gallery/builds/x-lg.webp`.
 
-**Every missing file renders as a blueprint placeholder tile** (panel colour, grid, airfoil glyph, and the expected path in mono). Nothing ever shows a broken image. Each placeholder is marked in the code with `// IMAGE: <path>`, so `grep -rn "IMAGE:" src` lists them all.
+**Missing files never show as broken images.** Gallery photos and project covers render a blueprint placeholder tile (panel colour, grid, airfoil glyph, and the expected path in mono). Nothing ever shows a broken image. Team portraits fall back to the member's initials, and achievement cards simply show no image. Each placeholder is marked in the code with `// IMAGE: <path>`, so `grep -rn "IMAGE:" src` lists them all.
 
 ✅ = already in the repo (converted from the photos that were in `src/assets`) · ⬜ = still needed
 
@@ -16,13 +16,27 @@ Vite serves `public/` from the site root: `public/images/gallery/builds/x-lg.web
 | `public/og/og-image.jpg` | index.html, usePageMeta | 1200×630 | 1.91:1 | Social share card: hero photo, dark overlay, logo | ✅ in repo |
 | `public/images/logo/aero-fcrit-logo.png` | layout/Logo.jsx | 687×298 (transparent) | 2.3:1 | Official crest, cream on transparent. Swap for `aero-fcrit-logo.svg` when a vector exists | ✅ in repo |
 | `public/images/logo/aero-fcrit-mark.svg` | favicon source | 64×64 vector | 1:1 | Simplified line mark | ✅ in repo |
-| `public/images/hero/hero-main.webp` | sections/Hero.jsx | 2400×1350 | 16:9 | Optional. Wide, calm shot of an aircraft in flight or on the strip at golden hour; shown at 22% opacity behind the line art | ⬜ needed |
-| `public/images/hero/hero-mobile.webp` | sections/Hero.jsx | 900×1200 | 3:4 | Optional. Portrait crop of the same scene | ⬜ needed |
+| `public/media/hero/first-flight.mp4` | sections/Hero.jsx | 1280px wide, H.264, muted, 8–15 s, < 2 MB | ≈16:10 | Background flight footage (currently the onboard FPV clip from the old site, cropped and graded). Replace with a stabilised drone/aircraft shot when you have one | ✅ in repo |
+| `public/media/hero/first-flight-poster.webp` | sections/Hero.jsx | 1280px wide | same as video | First frame of the video; shown while loading, for reduced-motion users and on data saver | ✅ in repo |
 | `public/images/about/about-01.webp` | pages/About.jsx | 1600×1066 | 3:2 | Whole club group photo | ✅ in repo |
 | `public/images/about/about-02.webp` | pages/About.jsx | 1000×1250 | 4:5 | Lab / workshop scene with an airframe and faculty | ✅ in repo |
 | `public/images/about/about-03.webp` | (reserved, not yet used) | 1600×1066 | 3:2 | Workshop wide shot | ⬜ optional |
-| `public/images/achievements/aerothon-2026.webp` | pages/Achievements.jsx, sections/AchievementsPreview.jsx | 1200×800 | 3:2 | Team Thestral on stage, AeroTHON 2026 | ✅ in repo |
-| `public/images/achievements/ddc-2026.webp` | pages/Achievements.jsx | 1200×800 | 3:2 | Team Garuda at SAEISS DDC 2026 (podium or flight line) | ⬜ needed |
+| `public/images/achievements/2026-thestral-aerothon.webp` | pages/Achievements.jsx, sections/AchievementsPreview.jsx | 1200×800 | 3:2 | SAE AeroThon 2026, Team Thestral (AIR 1 (1st Place)). If missing, the card shows no image | ✅ in repo |
+| `public/images/achievements/2026-garuda-ddc.webp` | pages/Achievements.jsx | 1200×800 | 3:2 | SAEISS Drone Development Competition (DDC) 2026, Team Garuda (AIR 1 (1st Place)). If missing, the card shows no image | ⬜ optional |
+| `public/images/achievements/2026-garuda-amitech.webp` | pages/Achievements.jsx | 1200×800 | 3:2 | AmiTech 2026 Project Competition 2026, Team Garuda (AIR 1 (1st Place)). If missing, the card shows no image | ⬜ optional |
+| `public/images/achievements/2026-thestral-addc.webp` | pages/Achievements.jsx | 1200×800 | 3:2 | SAEISS Autonomous Drone Development Competition (ADDC) 2026, Team Thestral (AIR 5 Overall). If missing, the card shows no image | ⬜ optional |
+| `public/images/achievements/2026-garuda-ddc-2.webp` | pages/Achievements.jsx | 1200×800 | 3:2 | SAEISS Drone Development Competition (DDC) 2026, Team Garuda (AIR 7 Overall). If missing, the card shows no image | ⬜ optional |
+| `public/images/achievements/2026-thestral-electrowiz.webp` | pages/Achievements.jsx | 1200×800 | 3:2 | Datta Meghe ElectroWiz Competition 2026, Team Thestral (1st Place). If missing, the card shows no image | ⬜ optional |
+| `public/images/achievements/2025-thestral-addc.webp` | pages/Achievements.jsx | 1200×800 | 3:2 | SAEISS Autonomous Drone Development Competition (ADDC) 2025, Team Thestral (AIR 1 Overall). If missing, the card shows no image | ⬜ optional |
+| `public/images/achievements/2025-garuda-ddc.webp` | pages/Achievements.jsx | 1200×800 | 3:2 | SAEISS Drone Development Competition (DDC) 2025, Team Garuda (AIR 5 Overall). If missing, the card shows no image | ⬜ optional |
+| `public/images/achievements/2024-garuda-ddc.webp` | pages/Achievements.jsx | 1200×800 | 3:2 | SAEISS Drone Development Competition (DDC) 2024, Team Garuda (AIR 9 Overall). If missing, the card shows no image | ⬜ optional |
+| `public/images/achievements/2024-thestral-addc.webp` | pages/Achievements.jsx | 1200×800 | 3:2 | SAEISS Autonomous Drone Development Competition (ADDC) 2024, Team Thestral (AIR 7 Overall). If missing, the card shows no image | ⬜ optional |
+| `public/images/achievements/2024-thestral-iit-roorkee-cognizance.webp` | pages/Achievements.jsx | 1200×800 | 3:2 | IIT Roorkee Cognizance 2024, Team Thestral (AIR 3 Overall). If missing, the card shows no image | ⬜ optional |
+| `public/images/achievements/2023-thestral-addc.webp` | pages/Achievements.jsx | 1200×800 | 3:2 | SAEISS Autonomous Drone Development Competition (ADDC) 2023, Team Thestral (AIR 1 Overall). If missing, the card shows no image | ⬜ optional |
+| `public/images/achievements/2023-garuda-ddc.webp` | pages/Achievements.jsx | 1200×800 | 3:2 | SAEISS Drone Development Competition (DDC) 2023, Team Garuda (AIR 6 Overall). If missing, the card shows no image | ⬜ optional |
+| `public/images/achievements/2022-garuda-ddc.webp` | pages/Achievements.jsx | 1200×800 | 3:2 | SAEISS Drone Development Competition (DDC) 2022, Team Garuda (AIR 10 Overall). If missing, the card shows no image | ⬜ optional |
+| `public/images/achievements/2021-garuda-ddc.webp` | pages/Achievements.jsx | 1200×800 | 3:2 | SAEISS Drone Development Competition (DDC) 2021, Team Garuda (2nd Runner-Up). If missing, the card shows no image | ⬜ optional |
+| `public/images/achievements/2020-garuda-ddc.webp` | pages/Achievements.jsx | 1200×800 | 3:2 | SAEISS Drone Development Competition (DDC) 2020, Team Garuda (47th Overall). If missing, the card shows no image | ⬜ optional |
 | `public/images/projects/thestral-aerothon-2026-quadrotor/cover.webp` | sections/ProjectCard.jsx, pages/ProjectDetail.jsx | 1600×1000 | 16:10 | AeroTHON 2026 Quadrotor: clean 3/4 view of the airframe, uncluttered background | ✅ in repo |
 | `public/images/projects/thestral-aerothon-2026-quadrotor/01.webp` | pages/ProjectDetail.jsx (build log) | 2000×1333 | 1.50:1 | Payload winch mechanism, close-up | ⬜ needed |
 | `public/images/projects/thestral-aerothon-2026-quadrotor/02.webp` | pages/ProjectDetail.jsx (build log) | 2000×1333 | 1.50:1 | Avionics stack with companion computer | ⬜ needed |
@@ -34,17 +48,41 @@ Vite serves `public/` from the site root: `public/images/gallery/builds/x-lg.web
 | `public/images/projects/thestral-tilt-vtol/01.webp` | pages/ProjectDetail.jsx (build log) | 2000×1250 | 8:5 | CAD render of the tilt-rotor VTOL | ⬜ needed |
 | `public/images/projects/thestral-addc-quadrotor/cover.webp` | sections/ProjectCard.jsx, pages/ProjectDetail.jsx | 1600×1000 | 16:10 | ADDC Quadrotor: clean 3/4 view of the airframe, uncluttered background | ✅ in repo |
 | `public/images/projects/<slug>/03.webp … 06.webp` | pages/ProjectDetail.jsx | ≈2000 long edge | any | More build-log photos: add them to that project's `gallery` array | ⬜ optional |
-| `public/images/team/yuvraj-nalavde.webp` | pages/Team.jsx (leadership grid) | 800×1000 | 4:5 | Portrait of Yuvraj Nalavde: head and shoulders, plain background, even light | ⬜ needed |
-| `public/images/team/vedang-vaishampayan.webp` | pages/Team.jsx (leadership grid) | 800×1000 | 4:5 | Portrait of Vedang Vaishampayan: head and shoulders, plain background, even light | ⬜ needed |
-| `public/images/team/vinay-desai.webp` | pages/Team.jsx (leadership grid) | 800×1000 | 4:5 | Portrait of Vinay Desai: head and shoulders, plain background, even light | ⬜ needed |
-| `public/images/team/aditya-salgaonkar.webp` | pages/Team.jsx (leadership grid) | 800×1000 | 4:5 | Portrait of Aditya Salgaonkar: head and shoulders, plain background, even light | ⬜ needed |
-| `public/images/team/yash-patil.webp` | pages/Team.jsx (leadership grid) | 800×1000 | 4:5 | Portrait of Yash Patil: head and shoulders, plain background, even light | ⬜ needed |
-| `public/images/team/shreyas-chavan.webp` | pages/Team.jsx (leadership grid) | 800×1000 | 4:5 | Portrait of Shreyas Chavan: head and shoulders, plain background, even light | ⬜ needed |
-| `public/images/team/rucha-manorkar.webp` | pages/Team.jsx (leadership grid) | 800×1000 | 4:5 | Portrait of Rucha Manorkar: head and shoulders, plain background, even light | ⬜ needed |
-| `public/images/team/siddhee-mhatre.webp` | pages/Team.jsx (leadership grid) | 800×1000 | 4:5 | Portrait of Siddhee Mhatre: head and shoulders, plain background, even light | ⬜ needed |
-| `public/images/team/atharva-thakur.webp` | pages/Team.jsx (leadership grid) | 800×1000 | 4:5 | Portrait of Atharva Thakur: head and shoulders, plain background, even light | ⬜ needed |
-| `public/images/team/sahil-patil.webp` | pages/Team.jsx (leadership grid) | 800×1000 | 4:5 | Portrait of Sahil Patil: head and shoulders, plain background, even light | ⬜ needed |
-| `public/images/team/<firstname-lastname>.webp` | data/team.js (members) | 800×1000 | 4:5 | Portraits for other members are wired in the data but not displayed yet | ⬜ optional |
+| `public/images/team/yuvraj-nalavde.webp` | pages/Team.jsx (leadership) | 800×1000 | 4:5 | Portrait of Yuvraj Nalavde: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/vedang-vaishampayan.webp` | pages/Team.jsx (leadership) | 800×1000 | 4:5 | Portrait of Vedang Vaishampayan: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/vinay-desai.webp` | pages/Team.jsx (leadership) | 800×1000 | 4:5 | Portrait of Vinay Desai: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/aditya-salgaonkar.webp` | pages/Team.jsx (leadership) | 800×1000 | 4:5 | Portrait of Aditya Salgaonkar: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/yash-patil.webp` | pages/Team.jsx (leadership) | 800×1000 | 4:5 | Portrait of Yash Patil: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/shreyas-chavan.webp` | pages/Team.jsx (leadership) | 800×1000 | 4:5 | Portrait of Shreyas Chavan: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/rucha-manorkar.webp` | pages/Team.jsx (leadership) | 800×1000 | 4:5 | Portrait of Rucha Manorkar: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/siddhee-mhatre.webp` | pages/Team.jsx (leadership) | 800×1000 | 4:5 | Portrait of Siddhee Mhatre: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/atharva-thakur.webp` | pages/Team.jsx (leadership) | 800×1000 | 4:5 | Portrait of Atharva Thakur: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/sahil-patil.webp` | pages/Team.jsx (leadership) | 800×1000 | 4:5 | Portrait of Sahil Patil: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/sanskar-jagdish-gharal.webp` | pages/Team.jsx (Avionics sub-team) | 800×1000 | 4:5 | Portrait of Sanskar Jagdish Gharal: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/devesh-pathak.webp` | pages/Team.jsx (Design sub-team) | 800×1000 | 4:5 | Portrait of Devesh Pathak: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/dhanraj-devadiga.webp` | pages/Team.jsx (Propulsion sub-team) | 800×1000 | 4:5 | Portrait of Dhanraj Devadiga: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/amay-shetty.webp` | pages/Team.jsx (Avionics sub-team) | 800×1000 | 4:5 | Portrait of Amay Shetty: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/mithila-mane.webp` | pages/Team.jsx (Avionics sub-team) | 800×1000 | 4:5 | Portrait of Mithila Mane: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/kaustubh-prabhu.webp` | pages/Team.jsx (Structural sub-team) | 800×1000 | 4:5 | Portrait of Kaustubh Prabhu: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/varad-kurhekar.webp` | pages/Team.jsx (Structural sub-team) | 800×1000 | 4:5 | Portrait of Varad Kurhekar: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/naman-sharma.webp` | pages/Team.jsx (Fabrication sub-team) | 800×1000 | 4:5 | Portrait of Naman Sharma: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/vedant-harjai.webp` | pages/Team.jsx (Fabrication sub-team) | 800×1000 | 4:5 | Portrait of Vedant Harjai: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/samuel-moses-christian.webp` | pages/Team.jsx (Propulsion sub-team) | 800×1000 | 4:5 | Portrait of Samuel Moses Christian: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/chinmayee-ambrale.webp` | pages/Team.jsx (Design sub-team) | 800×1000 | 4:5 | Portrait of Chinmayee Ambrale: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/ved-yadav.webp` | pages/Team.jsx (Design sub-team) | 800×1000 | 4:5 | Portrait of Ved Yadav: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/dhruv-pancholi.webp` | pages/Team.jsx (Design sub-team) | 800×1000 | 4:5 | Portrait of Dhruv Pancholi: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/shreya-pillai.webp` | pages/Team.jsx (Propulsion sub-team) | 800×1000 | 4:5 | Portrait of Shreya Pillai: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/sashank-upadhyay.webp` | pages/Team.jsx (Fabrication sub-team) | 800×1000 | 4:5 | Portrait of Sashank Upadhyay: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/aditya-roman.webp` | pages/Team.jsx (Propulsion sub-team) | 800×1000 | 4:5 | Portrait of Aditya Roman: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/mahi-dhok.webp` | pages/Team.jsx (Avionics sub-team) | 800×1000 | 4:5 | Portrait of Mahi Dhok: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/shubhra-deshpande.webp` | pages/Team.jsx (Propulsion sub-team) | 800×1000 | 4:5 | Portrait of Shubhra Deshpande: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/samiksha-chakane.webp` | pages/Team.jsx (Structural sub-team) | 800×1000 | 4:5 | Portrait of Samiksha Chakane: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/joal-jestin.webp` | pages/Team.jsx (Avionics sub-team) | 800×1000 | 4:5 | Portrait of Joal Jestin: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/nikita-dhanaji-dhulugade.webp` | pages/Team.jsx (Propulsion sub-team) | 800×1000 | 4:5 | Portrait of Nikita Dhanaji Dhulugade: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/saksham-vijay-kharat.webp` | pages/Team.jsx (Design sub-team) | 800×1000 | 4:5 | Portrait of Saksham Vijay Kharat: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/tanishka-murari.webp` | pages/Team.jsx (Propulsion sub-team) | 800×1000 | 4:5 | Portrait of Tanishka Murari: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/aditi-sonar.webp` | pages/Team.jsx (Design sub-team) | 800×1000 | 4:5 | Portrait of Aditi Sonar: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
+| `public/images/team/ananya-bavdekar.webp` | pages/Team.jsx (Propulsion sub-team) | 800×1000 | 4:5 | Portrait of Ananya Bavdekar: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
 | `public/images/sponsors/<name>.svg` | pages/Sponsors.jsx | ≤ 400×160, transparent | ≈2.5:1 | Partner logo, single colour or white preferred; add to `SPONSORS` in data/content.js | ⬜ when you have sponsors |
 | `public/images/gallery/builds/thestral-quadrotor-aerothon-2026-{sm,md,lg}.webp` | gallery/GalleryTile.jsx, gallery/Lightbox.jsx, sections/GalleryPreview.jsx | 600w / 1200w / 2000w (orig. 1280×1706) | 640:853 | Team Thestral's quadrotor with LiDAR and GPS mast, resting on grass with its AeroTHON 2026 badge | ✅ in repo |
 | `public/images/gallery/competitions/aerothon-2026-winners-{sm,md,lg}.webp` | gallery/GalleryTile.jsx, gallery/Lightbox.jsx, sections/GalleryPreview.jsx | 600w / 1200w / 2000w (orig. 1280×960) | 4:3 | Team Thestral on stage holding the winners' cheque at the AeroTHON 2026 valedictory ceremony | ✅ in repo |
@@ -71,7 +109,8 @@ Vite serves `public/` from the site root: `public/images/gallery/builds/x-lg.web
 - Gallery photos come in three widths with a suffix: `name-sm.webp` (600w), `name-md.webp` (1200w), `name-lg.webp` (2000w). `gallery.js` points at the `-lg` file and the others are derived automatically.
 - Project folders use the project's `slug` from `src/data/projects.js`: `cover.webp`, then `01.webp`, `02.webp`, …
 - Team portraits: `firstname-lastname.webp`, matching the `photo` field in `src/data/team.js`.
-- Achievement photos: `<event>-<year>.webp`, e.g. `ddc-2026.webp`.
+- Achievement photos: `<year>-<team>-<event>.webp`, e.g. `2026-garuda-ddc.webp`. Every result in `achievements.js` already has its exact file name in the `image` field. Drop the file in and it appears.
+- Hero video: replace `public/media/hero/first-flight.mp4` (and its poster) with a file of the same name, or change `HERO_VIDEO` in `Hero.jsx`. To make one from a phone clip: `ffmpeg -i clip.mov -an -vf "scale=1280:-2" -c:v libx264 -crf 26 -preset veryfast -movflags +faststart public/media/hero/first-flight.mp4`.
 
 ## Format
 

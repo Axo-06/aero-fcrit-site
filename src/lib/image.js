@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 // Image helpers for the -sm / -md / -lg variant convention.
 //   /images/gallery/builds/garuda-wing-lg.webp
 //   → sm: 600w, md: 1200w, lg: 2000w
@@ -25,4 +27,31 @@ export function preload(url) {
   const img = new Image();
   img.decoding = "async";
   img.src = url;
+}
+
+// Resolves to "ok" once the image has loaded, or "missing" if it can't be loaded.
+// Used where a missing photo should leave no trace (e.g. achievements).
+const cache = new Map();
+export function useImageStatus(src) {
+  const [status, setStatus] = useState(() => (src ? cache.get(src) || "loading" : "missing"));
+  useEffect(() => {
+    if (!src) return setStatus("missing");
+    if (cache.has(src)) return setStatus(cache.get(src));
+    let alive = true;
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = () => {
+      cache.set(src, "ok");
+      if (alive) setStatus("ok");
+    };
+    img.onerror = () => {
+      cache.set(src, "missing");
+      if (alive) setStatus("missing");
+    };
+    img.src = src;
+    return () => {
+      alive = false;
+    };
+  }, [src]);
+  return status;
 }

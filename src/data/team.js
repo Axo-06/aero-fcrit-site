@@ -1,5 +1,7 @@
 // Team roster — carried over from the previous site.
-// Portraits: drop /public/images/team/<firstname-lastname>.webp (800x1000).
+// Portraits: drop /public/images/team/<firstname-lastname>.webp (800x1000, 4:5).
+// Every member (leads and members) shows a portrait card; the file name must
+// match the `photo` field below exactly.
 // Until a file exists, an initials placeholder renders.
 // "lead: true" is derived below from the role; anyone whose role is not
 // "Member" is shown in the leadership grid with a portrait.
