@@ -1,0 +1,212 @@
+// Competition record — carried over verbatim from the previous site.
+// Add a season by adding an object to RECORDS; stats on every page recompute.
+//
+// Fields: team ("Garuda" | "Thestral"), title, rank, subRanks?, prize?,
+//         isMajorVictory, category, text, image? (path, 1200x800)
+
+export const RECORDS = [
+  {
+    year: "2026",
+    entries: [
+       {
+        team: "Thestral",
+        title: "SAE AeroThon",
+        rank: "AIR 1 (1st Place)",
+        prize: "₹1,75,000 INR",
+        isMajorVictory: true,
+        category: "Autonomous Multirotors",
+        text: "Secured Rank 1 overall for national finish in manual and autonomous delivery challenges.",
+      },
+       {
+        team: "Garuda",
+        title: "SAEISS Drone Development Competition (DDC)",
+        rank: "AIR 1 (1st Place)",
+        subRanks: ["AIR 3 in Best CFD Analysis"],
+        prize: "₹1,00,000 INR",
+        isMajorVictory: true,
+        category: "Fixed-Wing Design",
+        text: "Secured Rank 1 overall along with a top-3 rank in Best CFD Analysis for custom fixed-wing aircraft platform design and flight testing.",
+      },
+      {
+        team: "Garuda",
+        title: "AmiTech 2026 Project Competition",
+        rank: "AIR 1 (1st Place)",
+        prize: "₹20,000 INR",
+        isMajorVictory: true,
+        category: "Fixed-Wing Design",
+        text: "Secured Rank 1 overall for custom fixed-wing aircraft platform design and flight testing.",
+      },
+      {
+        team: "Thestral",
+        title: "SAEISS Autonomous Drone Development Competition (ADDC)",
+        rank: "AIR 5 Overall",
+        subRanks: ["AIR 1 in Safe Design System"],
+        prize: "₹5,000 INR",
+        isMajorVictory: true,
+        category: "Autonomous Multirotors",
+        text: "Awarded Rank 1 in Safe Design System alongside a top-5 overall national finish in autonomous delivery challenges.",
+      },
+      {
+        team: "Garuda",
+        title: "SAEISS Drone Development Competition (DDC)",
+        rank: "AIR 7 Overall",
+        isMajorVictory: false,
+        category: "Fixed Wings",
+        text: "Achieved 7th All India Rank in overall national competition standings.",
+      },
+      {
+        team: "Thestral",
+        title: "Datta Meghe ElectroWiz Competition",
+        rank: "1st Place",
+        isMajorVictory: true,
+        category: "Avionics & Signal Processing",
+        text: "Won 1st Place for custom autonomous flight control hardware and signal processing.",
+      },
+    ],
+  },
+  {
+    year: "2025",
+    entries: [
+      {
+        team: "Thestral",
+        title: "SAEISS Autonomous Drone Development Competition (ADDC)",
+        rank: "AIR 1 Overall",
+        subRanks: ["AIR 3 in Safe Design System"],
+        prize: "₹50,000 INR",
+        isMajorVictory: true,
+        category: "Autonomous Multirotors",
+        text: "National Champions — Claimed All India Rank 1 Overall along with the Safe Design System podium award.",
+      },
+      {
+        team: "Garuda",
+        title: "SAEISS Drone Development Competition (DDC)",
+        rank: "AIR 5 Overall",
+        subRanks: ["AIR 3 in Best CFD Analysis", "AIR 4 in Technical Presentation", "AIR 8 in Innovation"],
+        isMajorVictory: false,
+        category: "Fixed Wings",
+        text: "Secured top rankings across Aerodynamic CFD Analysis, Technical Presentation, and Innovation.",
+      },
+    ],
+  },
+  {
+    year: "2024",
+    entries: [
+      {
+        team: "Garuda",
+        title: "SAEISS Drone Development Competition (DDC)",
+        rank: "AIR 9 Overall",
+        subRanks: ["AIR 2 in Best CFD Analysis"],
+        isMajorVictory: false,
+        category: "Fixed Wings",
+        text: "Secured All India Rank 2 in Aerodynamic CFD Analysis and AIR 9 in Overall Performance.",
+      },
+      {
+        team: "Thestral",
+        title: "SAEISS Autonomous Drone Development Competition (ADDC)",
+        rank: "AIR 7 Overall",
+        isMajorVictory: false,
+        category: "Autonomous Multirotors",
+        text: "Ranked 7th nationally in autonomous multirotor delivery and mission tests.",
+      },
+      {
+        team: "Thestral",
+        title: "IIT Roorkee Cognizance",
+        rank: "AIR 3 Overall",
+        isMajorVictory: false,
+        category: "Aeromodelling",
+        text: "Podium rank (3rd Place overall) at the IIT Roorkee national technical festival.",
+      },
+    ],
+  },
+  {
+    year: "2023",
+    entries: [
+      {
+        team: "Thestral",
+        title: "SAEISS Autonomous Drone Development Competition (ADDC)",
+        rank: "AIR 1 Overall",
+        prize: "₹1,00,000 INR",
+        isMajorVictory: true,
+        category: "Autonomous Multirotors",
+        text: "Inaugural Season Champions — Took All India Rank 1 Overall and Grand Prize during Team Thestral's debut season.",
+      },
+      {
+        team: "Garuda",
+        title: "SAEISS Drone Development Competition (DDC)",
+        rank: "AIR 6 Overall",
+        subRanks: ["AIR 3 in Technical Report Presentation"],
+        isMajorVictory: false,
+        category: "Fixed Wings",
+        text: "Secured AIR 3 in Technical Report Presentation and AIR 6 in Best Overall Performance.",
+      },
+    ],
+  },
+  {
+    year: "2022",
+    entries: [
+      {
+        team: "Garuda",
+        title: "SAEISS Drone Development Competition (DDC)",
+        rank: "AIR 10 Overall",
+        isMajorVictory: false,
+        category: "Fixed Wings",
+        text: "Broke into the national top 10 with All India Rank 10 in Overall Performance.",
+      },
+    ],
+  },
+  {
+    year: "2021",
+    entries: [
+      {
+        team: "Garuda",
+        title: "SAEISS Drone Development Competition (DDC)",
+        rank: "2nd Runner-Up",
+        isMajorVictory: false,
+        category: "Fixed Wings",
+        text: "Awarded 2nd Runner-Up in the Technical Report Presentation round.",
+      },
+    ],
+  },
+  {
+    year: "2020",
+    entries: [
+      {
+        team: "Garuda",
+        title: "SAEISS Drone Development Competition (DDC)",
+        rank: "47th Overall",
+        subRanks: ["5th in Technical Presentation", "16th in Design Report"],
+        isMajorVictory: false,
+        category: "Fixed Wings",
+        text: "Club inaugural competition run — Built foundational performance data across presentation and design reports.",
+      },
+    ],
+  },
+];
+
+// Optional photo per event (1200x800). Placeholder tiles render until the file exists.
+export const EVENT_IMAGES = {
+  "2026|Thestral|SAE AeroThon": "/images/achievements/aerothon-2026.webp",
+  // IMAGE: /images/achievements/ddc-2026.webp
+  "2026|Garuda|SAEISS Drone Development Competition (DDC)": "/images/achievements/ddc-2026.webp",
+};
+
+export function parsePrize(str) {
+  if (!str) return 0;
+  const digits = str.replace(/[^\d]/g, "");
+  return digits ? parseInt(digits, 10) : 0;
+}
+
+const ALL = RECORDS.flatMap((y) => y.entries.map((e) => ({ ...e, year: y.year })));
+
+export const RECORD_STATS = {
+  entries: ALL.length,
+  air1: ALL.filter((e) => /AIR 1\b|1st Place/.test(e.rank)).length,
+  prize: ALL.reduce((s, e) => s + parsePrize(e.prize), 0),
+  seasons: RECORDS.length,
+  firstSeason: RECORDS[RECORDS.length - 1].year,
+};
+
+// Headline results for the home page
+export const HIGHLIGHTS = ALL.filter((e) => e.isMajorVictory).slice(0, 4);
+
+export const formatINR = (n) => "₹" + new Intl.NumberFormat("en-IN").format(n);

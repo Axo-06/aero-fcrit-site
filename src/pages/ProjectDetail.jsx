@@ -1,0 +1,104 @@
+import { useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { PROJECTS, getProject } from "../data/projects.js";
+import { usePageMeta } from "../lib/usePageMeta.js";
+import PageHeader from "../components/sections/PageHeader.jsx";
+import GalleryGrid from "../components/gallery/GalleryGrid.jsx";
+import Lightbox from "../components/gallery/Lightbox.jsx";
+import { Badge } from "../components/ui/Badge.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Card } from "../components/ui/Card.jsx";
+import { Container } from "../components/ui/Container.jsx";
+import { SmartImage } from "../components/ui/SmartImage.jsx";
+import { Section, SectionHeading } from "../components/ui/Section.jsx";
+import { Reveal } from "../components/ui/Reveal.jsx";
+import NotFound from "./NotFound.jsx";
+
+const CATEGORY_TO_GALLERY = { "Fixed-Wing": "builds", Multirotor: "builds", VTOL: "builds" };
+
+export default function ProjectDetail() {
+  const { slug } = useParams();
+  const project = getProject(slug);
+  const [index, setIndex] = useState(null);
+
+  usePageMeta({
+    title: project ? project.name : "Project not found",
+    description: project?.summary,
+    path: `/projects/${slug}`,
+    image: project?.cover,
+  });
+
+  if (!project) return <NotFound />;
+
+  const i = PROJECTS.indexOf(project);
+  const next = PROJECTS[(i + 1) % PROJECTS.length];
+  const items = project.gallery.map((g, n) => ({
+    id: `${project.slug}-${n}`,
+    category: CATEGORY_TO_GALLERY[project.category],
+    year: project.year,
+    ...g,
+  }));
+
+  return (
+    <>
+      <PageHeader index={project.category.toUpperCase()} label={project.team} title={project.name} lede={project.summary}>
+        <div className="flex flex-wrap gap-2">
+          <Badge tone="cyan">{project.category}</Badge>
+          <Badge dot={project.status === "Competition winner" ? "brass" : "cyan"}>{project.status}</Badge>
+          <Badge>{project.year}</Badge>
+        </div>
+      </PageHeader>
+
+      <Section space="sm">
+        <div className="grid gap-8 lg:grid-cols-12">
+          <Reveal className="lg:col-span-7">
+            <Card tone="bare" marks className="overflow-hidden">
+              {/* IMAGE: /images/projects/<slug>/cover.webp (1600x1000) */}
+              <SmartImage src={project.cover} alt={`${project.name}`} width={1600} height={1000} color={project.color} priority sizes="(min-width: 1024px) 58vw, 100vw" />
+            </Card>
+          </Reveal>
+
+          <Reveal delay={0.1} className="lg:col-span-5">
+            <Card tone="panel" className="p-6 md:p-7">
+              <div className="flex items-center justify-between">
+                <p className="label text-ink">Spec sheet</p>
+                <p className="font-mono text-micro uppercase text-inkdim">Rev. {project.year}</p>
+              </div>
+              <dl className="mt-5 border-t border-hairline">
+                {project.specs.map(([k, v]) => (
+                  <div key={k} className="grid grid-cols-[minmax(7.5rem,40%)_1fr] gap-4 border-b border-hairline py-3">
+                    <dt className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-linecyan/90">{k}</dt>
+                    <dd className="font-mono text-[0.8rem] leading-snug text-ink">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Card>
+          </Reveal>
+        </div>
+      </Section>
+
+      <Section space="md" rule>
+        <SectionHeading index="02" label="Build log" title="Photos" lede="Select a photo to view it full screen." />
+        <GalleryGrid items={items} onOpen={(it) => setIndex(items.findIndex((x) => x.id === it.id))} scope="p" dense={false} />
+        <Lightbox items={items} index={index} onIndexChange={setIndex} onClose={() => setIndex(null)} scope="p" />
+      </Section>
+
+      <section className="border-t border-hairline">
+        <Container className="flex flex-col gap-4 py-10 sm:flex-row sm:items-center sm:justify-between">
+          <Button asChild variant="ghost">
+            <Link to="/projects">
+              <ArrowLeft size={15} strokeWidth={1.5} /> All projects
+            </Link>
+          </Button>
+          <Link to={`/projects/${next.slug}`} className="group text-right">
+            <span className="label">Next airframe</span>
+            <span className="mt-1 flex items-center justify-end gap-2 font-display text-display-sm uppercase text-ink transition-colors group-hover:text-brass">
+              {next.name} <ArrowRight size={18} strokeWidth={1.5} className="transition-transform duration-500 ease-aero group-hover:translate-x-1" />
+            </span>
+          </Link>
+        </Container>
+      </section>
+    </>
+  );
+}

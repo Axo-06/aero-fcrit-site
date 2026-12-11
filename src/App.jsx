@@ -1,67 +1,78 @@
-import { useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import Navbar from "./components/Navbar.jsx";
-import Footer from "./components/Footer.jsx";
-import NewsTicker from "./components/NewsTicker.jsx";
-import Hero from "./components/Hero.jsx";
-import ContactForm from "./components/ContactForm.jsx";
-import About from "./pages/About.jsx";
-import Achievements from "./pages/Achievements.jsx";
-import Team from "./pages/Team.jsx";
-import News from "./pages/News.jsx";
-import Sponsors from "./pages/Sponsors.jsx";
-import FAQ from "./pages/FAQ.jsx";
-import NotFound from "./pages/NotFound.jsx";
-import ScrollToTopButton from "./components/ScrollToTopButton.jsx";
-import EasterEggs from "./components/EasterEggs.jsx";
-import ContrailCursor from "./components/ContrailCursor.jsx";
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { AnimatePresence, MotionConfig } from "motion/react";
+import Navbar from "./components/layout/Navbar.jsx";
+import Footer from "./components/layout/Footer.jsx";
+import PageTransition from "./components/layout/PageTransition.jsx";
+import ScrollProgress from "./components/layout/ScrollProgress.jsx";
+import { EASE } from "./lib/motion.js";
 
-const TICKER_HEADLINES = [
-  "Team Garuda: AIR 1 in Overall Performance (Regular) and Rank 3 in CFD Analysis at SAEISS DDC 2026",
-  "Team Thestral: AIR 1 at AEROTHON 2026 and won ₹1,75,000",
-];
+const Home = lazy(() => import("./pages/Home.jsx"));
+const Projects = lazy(() => import("./pages/Projects.jsx"));
+const ProjectDetail = lazy(() => import("./pages/ProjectDetail.jsx"));
+const Gallery = lazy(() => import("./pages/Gallery.jsx"));
+const Team = lazy(() => import("./pages/Team.jsx"));
+const Achievements = lazy(() => import("./pages/Achievements.jsx"));
+const About = lazy(() => import("./pages/About.jsx"));
+const Sponsors = lazy(() => import("./pages/Sponsors.jsx"));
+const News = lazy(() => import("./pages/News.jsx"));
+const FAQ = lazy(() => import("./pages/FAQ.jsx"));
+const Contact = lazy(() => import("./pages/Contact.jsx"));
+const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 
-function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-  return null;
+function RouteFallback() {
+  return (
+    <div className="flex min-h-[70vh] items-center justify-center" role="status" aria-live="polite">
+      <span className="label animate-status-pulse">Loading</span>
+    </div>
+  );
 }
 
-function HomePage() {
-  return <Hero />;
+function AnimatedRoutes() {
+  const location = useLocation();
+  return (
+    <AnimatePresence mode="wait" initial={false} onExitComplete={() => window.scrollTo(0, 0)}>
+      <PageTransition key={location.pathname}>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes location={location}>
+            <Route path="/" element={<Home />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:slug" element={<ProjectDetail />} />
+            <Route path="/fleet" element={<Navigate to="/projects" replace />} />
+            <Route path="/gallery" element={<Gallery />} />
+            <Route path="/team" element={<Team />} />
+            <Route path="/achievements" element={<Achievements />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/sponsors" element={<Sponsors />} />
+            <Route path="/news" element={<News />} />
+            <Route path="/faq" element={<FAQ />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/join" element={<Navigate to="/contact" replace />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </PageTransition>
+    </AnimatePresence>
+  );
 }
 
 export default function App() {
-  const [tickerOpen, setTickerOpen] = useState(true);
-
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-hangar text-ink font-body">
-        <ScrollToTop />
-        {tickerOpen && (
-          <NewsTicker headlines={TICKER_HEADLINES} onDismiss={() => setTickerOpen(false)} />
-        )}
-        <Navbar stickyTop={tickerOpen ? 36 : 0} />
-        <main>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/achievements" element={<Achievements />} />
-            <Route path="/sponsors" element={<Sponsors />} />
-            <Route path="/team" element={<Team />} />
-            <Route path="/news" element={<News />} />
-            <Route path="/faq" element={<FAQ />} />
-            <Route path="/contact" element={<ContactForm />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+      <MotionConfig reducedMotion="user" transition={{ ease: EASE, duration: 0.7 }}>
+        <a
+          href="#main"
+          className="fixed left-4 top-3 z-[70] -translate-y-24 rounded-[3px] bg-brass px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-hangardeep transition-transform focus:translate-y-0"
+        >
+          Skip to content
+        </a>
+        <ScrollProgress />
+        <Navbar />
+        <main id="main" tabIndex={-1} className="min-h-[100dvh] outline-none">
+          <AnimatedRoutes />
         </main>
         <Footer />
-        <ScrollToTopButton />
-        <EasterEggs />
-        <ContrailCursor />
-      </div>
+      </MotionConfig>
     </BrowserRouter>
   );
 }

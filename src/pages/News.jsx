@@ -1,75 +1,47 @@
-// News.jsx
-// Reconstructed from the bundle's `E2` component.
-
 import { useState } from "react";
-import SectionHeader from "../components/SectionHeader.jsx";
-
-const CATEGORIES = ["All", "Competitions", "Builds", "Sponsorship", "Events"];
-
-const ITEMS = [
-  {
-    title: "Team Garuda secured AIR 1 in Overall Performance (Regular Category) and Rank 3 in CFD Analysis at SAEISS DDC 2026!",
-    category: "Competitions",
-    date: "Nov 2026",
-  },
-  {
-    title: "Team Thestral secured AIR 1 at AEROTHON 2026 and won a cash prize of ₹1,75,000!",
-    category: "Competitions",
-    date: "Nov 2026",
-  },
-];
+import { AnimatePresence, motion } from "motion/react";
+import { NEWS, NEWS_CATEGORIES } from "../data/content.js";
+import { EASE } from "../lib/motion.js";
+import { usePageMeta } from "../lib/usePageMeta.js";
+import PageHeader from "../components/sections/PageHeader.jsx";
+import FilterBar from "../components/gallery/FilterBar.jsx";
+import { Section } from "../components/ui/Section.jsx";
 
 export default function News() {
-  const [category, setCategory] = useState("All");
-  const items = category === "All" ? ITEMS : ITEMS.filter((i) => i.category === category);
+  usePageMeta({ title: "News", description: "Latest results, builds and announcements from Aero FCRIT.", path: "/news" });
+  const [cat, setCat] = useState("All");
+  const items = cat === "All" ? NEWS : NEWS.filter((n) => n.category === cat);
 
   return (
     <>
-      <SectionHeader
-        eyebrow="News Column"
-        title="Latest updates"
-        description="All the latest news, updates, and announcements from the team."
-      />
-      <section className="py-16">
-        <div className="max-w-[780px] mx-auto px-5 sm:px-7">
-          <div className="flex flex-wrap gap-2 mb-10">
-            {CATEGORIES.map((c) => (
-              <button
-                key={c}
-                onClick={() => setCategory(c)}
-                className={`font-mono text-[0.7rem] uppercase tracking-wider px-4 py-2 rounded-full border transition-colors ${
-                  category === c
-                    ? "bg-brass border-brass text-[#171006]"
-                    : "border-ink/20 text-inkdim hover:text-ink hover:border-ink/40"
-                }`}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-
-          <div>
-            {items.map((item, i) => (
-              <div
-                key={item.title}
-                className={`py-6 border-t border-ink/10 ${i === items.length - 1 ? "border-b" : ""}`}
-              >
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="font-mono text-[0.66rem] uppercase tracking-wider text-linecyan">
-                    {item.category}
-                  </span>
-                  <span className="text-inkdim text-xs">·</span>
-                  <span className="font-mono text-[0.66rem] text-inkdim">{item.date}</span>
-                </div>
-                <h3 className="font-display font-bold uppercase text-xl">{item.title}</h3>
-              </div>
-            ))}
-            {items.length === 0 && (
-              <p className="text-inkdim py-10 text-center text-sm">No items in this category yet.</p>
-            )}
-          </div>
+      <PageHeader index="08" label="News" title="Latest updates" lede="Results, builds and announcements from the hangar." />
+      <Section space="md">
+        <div className="mx-auto max-w-4xl">
+          <FilterBar id="news" label="Filter news" options={NEWS_CATEGORIES.map((c) => ({ id: c, label: c }))} value={cat} onChange={setCat} />
+          <motion.ul layout className="mt-10 border-t border-hairline">
+            <AnimatePresence mode="popLayout" initial={false}>
+              {items.map((n) => (
+                <motion.li
+                  layout
+                  key={n.title}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.5, ease: EASE }}
+                  className="grid gap-3 border-b border-hairline py-7 sm:grid-cols-[8rem_1fr]"
+                >
+                  <div className="font-mono text-micro uppercase">
+                    <p className="text-linecyan">{n.category}</p>
+                    <p className="mt-1 text-inkdim">{n.date}</p>
+                  </div>
+                  <h2 className="text-display-sm uppercase leading-tight">{n.title}</h2>
+                </motion.li>
+              ))}
+            </AnimatePresence>
+          </motion.ul>
+          {!items.length && <p className="label py-16 text-center">Nothing in this category yet</p>}
         </div>
-      </section>
+      </Section>
     </>
   );
 }
