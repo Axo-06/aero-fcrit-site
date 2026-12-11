@@ -2,377 +2,205 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Real theme tokens, pulled from the original build's compiled CSS
-   (assets/index-CziEJBZ1.css) — a Tailwind config, not hand-picked. */
-:root {
-  --ink: #f1ecdd;        /* rgb(241 236 221) */
-  --inkdim: #afc0b6;      /* rgb(175 192 182) */
-  --hangar: #122420;      /* rgb(18 36 32) */
-  --hangardeep: #0c1a17;  /* rgb(12 26 23) */
-  --linecyan: #7fc8be;    /* rgb(127 200 190) */
-  --brass: #ce9e52;       /* rgb(206 158 82) */
-  --signal: #e2572b;      /* rgb(226 87 43) */
-  --panel: #1a342c;       /* rgb(26 52 44) */
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+@layer base {
+  :root {
+    color-scheme: dark;
+    --ease-aero: cubic-bezier(0.22, 1, 0.36, 1);
+    --nav-h: 72px;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--nav-h) + 16px);
+  }
+
+  body {
+    @apply bg-hangar text-ink font-body antialiased;
+    min-height: 100dvh;
+  }
+
+  /* Matte texture: fixed noise overlay at ~3.5% over everything */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    background-image: theme("backgroundImage.noise");
+    background-size: 160px 160px;
+    opacity: 0.035;
+    mix-blend-mode: overlay;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display font-bold text-ink;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  ::selection {
+    background: rgba(206, 158, 82, 0.35);
+    color: #f1ecdd;
+  }
+
+  /* Visible, consistent focus ring for keyboard users only */
+  :focus { outline: none; }
+  :focus-visible {
+    outline: 2px solid #7fc8be;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Scrollbar */
+  * { scrollbar-width: thin; scrollbar-color: #2b4c43 #0c1a17; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #0c1a17; }
+  ::-webkit-scrollbar-thumb { background: #2b4c43; border: 2px solid #0c1a17; border-radius: 6px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a6155; }
+
+  img { max-width: 100%; }
 }
 
-body {
-  margin: 0;
-  background: var(--hangar);
-  color: var(--ink);
-  font-family: "IBM Plex Sans", sans-serif;
+/* ------------------------------------------------------------------ */
+/*  Components                                                         */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* Blueprint grid backgrounds */
+  .bg-blueprint {
+    background-image: theme("backgroundImage.grid");
+    background-size: 64px 64px;
+  }
+  .bg-blueprint-fine {
+    background-image: theme("backgroundImage.grid-fine"), theme("backgroundImage.grid");
+    background-size: 16px 16px, 64px 64px;
+  }
+  .mask-fade-y {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  }
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+
+  /* Matte surface with gloss highlight + soft specular */
+  .surface {
+    @apply relative bg-panel/70 border border-hairline shadow-gloss;
+    background-image: theme("backgroundImage.specular");
+  }
+  .surface-deep {
+    @apply relative bg-hangardeep/80 border border-hairline shadow-gloss;
+    background-image: theme("backgroundImage.specular");
+  }
+
+  /* Glass panel */
+  .glass {
+    @apply border border-white/[0.07] shadow-gloss;
+    background: linear-gradient(180deg, rgba(26, 52, 44, 0.72), rgba(12, 26, 23, 0.66));
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  /* Mono label ("01 / MISSION") */
+  .label {
+    @apply font-mono text-label uppercase text-inkdim;
+  }
+
+  /* Light sweep on hover — add `group` to the parent, .sweep to a child */
+  .sweep {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+  .sweep::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.10), transparent);
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  .group:hover .sweep::after,
+  .group:focus-visible .sweep::after {
+    animation: sweep 0.9s var(--ease-aero);
+  }
+
+  /* Crosshair corner marks (see components/ui/CornerMarks.jsx) */
+  .corner-mark {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: rgba(127, 200, 190, 0.7);
+    pointer-events: none;
+  }
+
+  /* Form controls */
+  .field {
+    @apply w-full rounded-[3px] border border-hairlinestrong bg-hangardeep/70 px-4 py-3 text-[0.95rem] text-ink shadow-gloss
+           placeholder:text-inkdim/60 transition-colors duration-300 ease-aero
+           hover:border-ink/30 focus:border-linecyan focus:outline-none focus-visible:outline-none;
+  }
+  .field[aria-invalid="true"] { @apply border-signal/70; }
+
+  /* Prose for long-form copy */
+  .prose-aero p { @apply text-inkdim leading-relaxed; }
+  .prose-aero p + p { @apply mt-4; }
+  .prose-aero strong { @apply text-ink font-medium; }
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* ------------------------------------------------------------------ */
+/*  Gallery grid — CSS-only masonry using row spans                     */
+/*  Rows are 1/24 of a column's width, so a tile spanning              */
+/*  round(24 * h / w) rows keeps its aspect ratio with no JS layout.   */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .gallery-wrap { container-type: inline-size; }
+  .gallery-grid {
+    --cols: 1;
+    --gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    column-gap: var(--gap);
+    row-gap: 0;
+    grid-auto-flow: row dense;
+    grid-auto-rows: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols) / 24);
+  }
+  @media (min-width: 640px)  { .gallery-grid { --cols: 2; --gap: 16px; } }
+  @media (min-width: 1024px) { .gallery-grid { --cols: 3; } }
+  @media (min-width: 1440px) { .gallery-grid[data-dense="true"] { --cols: 4; } }
+  .gallery-cell { padding-bottom: var(--gap); }
 }
 
-/* Blueprint-grid backdrop used behind hero/section headers.
-   Referenced by Hero.jsx and SectionHeader.jsx but never defined —
-   reconstructed here from the site's engineering/schematic aesthetic. */
-.blueprint-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(127, 200, 190, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(127, 200, 190, 0.06) 1px, transparent 1px);
-  background-size: 42px 42px;
-  mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+/* ------------------------------------------------------------------ */
+/*  Utilities                                                          */
+/* ------------------------------------------------------------------ */
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .will-transform { will-change: transform; }
+  .clip-reveal { clip-path: inset(0 0 0 0); }
 }
 
-.blueprint-grid-fine {
-  background-image:
-    linear-gradient(rgba(127, 200, 190, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(127, 200, 190, 0.05) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-/* Exploded-diagram parts (Drones/Aircraft pages) */
-.part {
-  fill: none;
-  stroke: var(--brass);
-  stroke-width: 2;
-  transition: transform 0.2s linear;
-}
-.part.accent {
-  stroke: var(--linecyan);
-}
-.part-label {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--inkdim);
-  background: var(--hangardeep);
-  border: 1px solid rgba(241, 236, 221, 0.12);
-  padding: 3px 7px;
-  border-radius: 3px;
-  white-space: nowrap;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-
-/* News ticker marquee */
-.ticker-track {
-  animation: ticker-scroll 28s linear infinite;
-}
-@keyframes ticker-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* Achievements timeline connector */
-@keyframes flow-line {
-  from {
-    background-position: 0 0;
-  }
-  to {
-    background-position: 0 32px;
-  }
-}
-
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* Desktop nav — gooey hover/active indicator (brass blob + cyan sparks) */
-.gooey-indicator {
-  position: absolute;
-  bottom: -1px;
-  height: 36px;
-  border-radius: 6px;
-  pointer-events: none;
-  transition:
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.25s ease;
-}
-.gooey-indicator-blob {
-  position: absolute;
-  inset: 0;
-  border-radius: 6px;
-  background: radial-gradient(ellipse at center, rgba(206, 158, 82, 0.22), rgba(206, 158, 82, 0.05) 70%, transparent 100%);
-  border-bottom: 2px solid var(--brass);
-}
-.gooey-indicator-particle {
-  position: absolute;
-  bottom: 3px;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--linecyan);
-  opacity: 0;
-  animation: gooey-spark 0.6s ease-out;
-}
-.gooey-indicator-particle.p1 {
-  left: 18%;
-  animation-delay: 0ms;
-}
-.gooey-indicator-particle.p2 {
-  left: 48%;
-  animation-delay: 70ms;
-}
-.gooey-indicator-particle.p3 {
-  left: 78%;
-  animation-delay: 140ms;
-}
-@keyframes gooey-spark {
-  0% {
-    opacity: 0;
-    transform: translateY(0) scale(0.6);
-  }
-  35% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-14px) scale(1);
-  }
-}
-
-/* Mobile nav — plain sliding indicator bar ("Option C" fallback, no
-   particle effect, lighter for touch) */
-.mobile-nav-indicator {
-  position: absolute;
-  left: 0;
-  width: 3px;
-  border-radius: 2px;
-  background: var(--brass);
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), height 0.3s ease, opacity 0.2s ease;
-}
-
-/* Propeller controls: blades sit still, only spin on hover/focus so the
-   motion answers the person's action rather than running continuously */
-.propeller-spin {
-  transform-origin: 50% 50%;
-}
-.group:hover .propeller-spin,
-.group:focus-visible .propeller-spin {
-  animation: propeller-spin 0.6s linear infinite;
-}
-@keyframes propeller-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gooey-indicator,
-  .gooey-indicator-particle,
-  .mobile-nav-indicator,
-  .propeller-spin {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-/* Easter eggs */
-.konami-plane {
-  offset-path: path("M -10 70 C 20 20, 60 90, 110 20");
-  animation: konami-fly 2.4s cubic-bezier(0.34, 0.02, 0.66, 0.98) forwards;
-}
-@keyframes konami-fly {
-  0% {
-    offset-distance: 0%;
-    opacity: 0;
-  }
-  8% {
-    opacity: 1;
-  }
-  92% {
-    opacity: 1;
-  }
-  100% {
-    offset-distance: 100%;
-    opacity: 0;
-  }
-}
-
-.takeoff-banner-text {
-  animation: takeoff-banner-pop 2.6s ease-out forwards;
-  text-shadow: 0 0 24px rgba(206, 158, 82, 0.5);
-}
-@keyframes takeoff-banner-pop {
-  0% {
-    opacity: 0;
-    transform: scale(0.85) translateY(10px);
-  }
-  15% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-.takeoff-particle {
-  top: 50%;
-  left: 50%;
-  opacity: 0;
-  animation: takeoff-particle-burst 1.8s ease-out forwards;
-}
-@keyframes takeoff-particle-burst {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) rotate(0deg) translateY(0) scale(0.5);
-  }
-  15% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) rotate(var(--tp-rot, 0deg)) translateY(-220px) scale(1);
-  }
-}
-.tp-0 { --tp-rot: 0deg; animation-delay: 0ms; }
-.tp-1 { --tp-rot: 45deg; animation-delay: 40ms; }
-.tp-2 { --tp-rot: 90deg; animation-delay: 80ms; }
-.tp-3 { --tp-rot: 135deg; animation-delay: 120ms; }
-.tp-4 { --tp-rot: 180deg; animation-delay: 160ms; }
-.tp-5 { --tp-rot: 225deg; animation-delay: 200ms; }
-.tp-6 { --tp-rot: 270deg; animation-delay: 240ms; }
-.tp-7 { --tp-rot: 315deg; animation-delay: 280ms; }
-
-@keyframes toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.animate-toast-in {
-  animation: toast-in 0.3s ease-out;
-}
-
-/* Keyboard-nav-mode hint badges (Navbar) */
-.kbd-hint {
-  position: absolute;
-  top: -9px;
-  right: -9px;
-  min-width: 15px;
-  height: 15px;
-  padding: 0 3px;
-  border-radius: 3px;
-  background: var(--signal);
-  color: #171006;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 9px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-  animation: kbd-hint-pop 0.18s ease-out;
-  pointer-events: none;
-}
-@keyframes kbd-hint-pop {
-  from {
-    transform: scale(0.5);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
+/* Touch devices: captions always visible (no hover) */
+@media (hover: none) {
+  .hover-reveal { opacity: 1 !important; transform: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .konami-plane,
-  .takeoff-banner-text,
-  .takeoff-particle,
-  .animate-toast-in,
-  .kbd-hint {
-    animation: none !important;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
-
-/* Turbulence shake on major-victory badges (Achievements) */
-.turbulence-badge:hover {
-  animation: turbulence-shake 0.15s linear infinite;
-}
-@keyframes turbulence-shake {
-  0% { transform: translate(0, 0) rotate(0deg); }
-  25% { transform: translate(-1px, 1px) rotate(-0.3deg); }
-  50% { transform: translate(1px, -1px) rotate(0.3deg); }
-  75% { transform: translate(-1px, -1px) rotate(-0.2deg); }
-  100% { transform: translate(1px, 1px) rotate(0.2deg); }
-}
-
-/* Premium logo treatment (Navbar) */
-.logo-mark {
-  filter: drop-shadow(0 0 0 rgba(206, 158, 82, 0));
-  animation: logo-breathe 3.6s ease-in-out infinite;
-}
-@keyframes logo-breathe {
-  0%, 100% { filter: drop-shadow(0 0 2px rgba(206, 158, 82, 0.15)); }
-  50% { filter: drop-shadow(0 0 7px rgba(206, 158, 82, 0.45)); }
-}
-.group:hover .logo-mark {
-  animation: none;
-  filter: drop-shadow(0 0 10px rgba(206, 158, 82, 0.65));
-}
-
-.logo-shine {
-  background: linear-gradient(115deg, var(--ink) 35%, #ffffff 50%, var(--ink) 65%);
-  background-size: 220% 100%;
-  background-position: 160% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  transition: background-position 0s;
-}
-.group:hover .logo-shine {
-  animation: logo-shine-sweep 0.9s ease;
-}
-@keyframes logo-shine-sweep {
-  from { background-position: 160% 0; }
-  to { background-position: -60% 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .turbulence-badge:hover,
-  .logo-mark,
-  .logo-shine {
-    animation: none !important;
-  }
-}
-

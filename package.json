@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "server": "node server/index.js",
-    "dev:all": "concurrently -n web,api -c blue,green \"npm:dev\" \"npm:server\""
+    "dev:all": "concurrently -n web,api -c blue,green \"npm:dev\" \"npm:server\"",
+    "images": "npx -y -p sharp@0.33 node scripts/make-variants.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.3.3",
