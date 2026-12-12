@@ -110,9 +110,9 @@ export const GALLERY = [
     id: "saeindia-southern-section-podium",
     src: "/images/gallery/competitions/saeindia-southern-section-podium-lg.webp",
     alt: "Team members and officials on stage in front of a SAEINDIA banner, holding certificates",
-    caption: "SAEINDIA event, Prathyusha Engineering College", // REPLACE: event name + result
+    caption: "AIR 1 at DDC 2026", // REPLACE: event name + result
     category: "competitions",
-    year: 2025, // REPLACE: confirm year
+    year: 2026, // REPLACE: confirm year
     width: 800,
     height: 600,
     color: "#3a2e2a",

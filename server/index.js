@@ -16,27 +16,34 @@ const PORT = process.env.PORT || 4000;
 // exactly one trusted proxy — adjust if your deployment differs.
 app.set("trust proxy", 1);
 
-// Restrict CORS to known origins instead of allowing any website to call
-// this endpoint from a visitor's browser (which lets third parties spend
-// your SMTP quota / rate-limit budget). Set ALLOWED_ORIGINS as a
-// comma-separated list in your env, e.g. "https://aerofcrit.com".
+// Same-host requests are accepted automatically. Set ALLOWED_ORIGINS as a
+// comma-separated list to permit additional cross-origin callers.
 const allowedOrigins = (process.env.ALLOWED_ORIGINS || "")
   .split(",")
   .map((o) => o.trim())
   .filter(Boolean);
 
-app.use(
-  cors({
-    origin(origin, callback) {
-      // Allow same-origin/non-browser requests (no Origin header) and
-      // requests from the configured allowlist.
-      if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-      return callback(new Error("Not allowed by CORS"));
-    },
-  })
-);
+function isSameOrigin(origin, host) {
+  if (!host) return false;
+  try {
+    return new URL(origin).host.toLowerCase() === host.toLowerCase();
+  } catch {
+    return false;
+  }
+}
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  const allowed =
+    !origin ||
+    allowedOrigins.length === 0 ||
+    isSameOrigin(origin, req.headers.host) ||
+    allowedOrigins.includes(origin);
+
+  if (!allowed) return res.status(403).json({ error: "Origin not allowed." });
+  if (!origin) return next();
+  return cors({ origin })(req, res, next);
+});
 app.use(express.json({ limit: "20kb" }));
 
 // Basic in-memory rate limiter: max 5 submissions per IP per 10 minutes.
@@ -132,7 +139,7 @@ app.post("/api/contact", async (req, res) => {
 
     await transporter.sendMail({
       from: `"Aero FCRIT Website" <${process.env.SMTP_USER}>`,
-      to: process.env.CONTACT_TO_EMAIL || process.env.SMTP_USER,
+      to: "aerofcrit0@gmail.com",
       replyTo: email,
       subject: `[Contact Form] ${subject?.slice(0, 120) || "New message from " + name}`,
       text:
