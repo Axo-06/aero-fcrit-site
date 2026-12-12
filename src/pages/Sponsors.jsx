@@ -69,18 +69,30 @@ export default function Sponsors() {
       <Section space="md" tone="deep" rule>
         <SectionHeading index="02" label="Current partners" title="Supported by" />
         <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[4px] border border-hairline bg-hairline sm:grid-cols-4">
-          {(SPONSORS.length ? SPONSORS : Array.from({ length: 4 }, () => null)).map((s, i) =>
-            s ? (
-              <a key={s.name} href={s.href} target="_blank" rel="noreferrer" className="flex h-32 items-center justify-center bg-hangardeep p-6 transition-colors hover:bg-panel">
-                <img src={s.logo} alt={s.name} className="max-h-12 w-auto opacity-80 transition-opacity hover:opacity-100" loading="lazy" />
+          {(SPONSORS.length ? SPONSORS : Array.from({ length: 4 }, () => null)).map((s, i) => {
+            if (!s) {
+              return (
+                <div key={i} className="flex h-32 items-center justify-center bg-hangardeep bg-blueprint-fine p-6">
+                  <span className="font-mono text-micro uppercase text-inkdim/60">Your logo here</span>
+                </div>
+              );
+            }
+
+            const image = (
+              <img src={s.logo} alt={s.name} className="max-h-12 w-auto opacity-80 transition-opacity hover:opacity-100" loading="lazy" />
+            );
+            const className = "flex h-32 items-center justify-center bg-hangardeep p-6 transition-colors hover:bg-panel";
+
+            return s.href ? (
+              <a key={s.name} href={s.href} target="_blank" rel="noreferrer" className={className}>
+                {image}
               </a>
             ) : (
-              // IMAGE: /images/sponsors/<name>.svg — add entries to SPONSORS in src/data/content.js
-              <div key={i} className="flex h-32 items-center justify-center bg-hangardeep bg-blueprint-fine p-6">
-                <span className="font-mono text-micro uppercase text-inkdim/60">Your logo here</span>
+              <div key={s.name} className={className}>
+                {image}
               </div>
-            )
-          )}
+            );
+          })}
         </div>
       </Section>
     </>

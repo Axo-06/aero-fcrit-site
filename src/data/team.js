@@ -32,7 +32,6 @@ export const ROSTER = [
   { name: "Dhruv Pancholi", role: "Member", division: "Design", team: "Team Thestral", photo: "/images/team/dhruv-pancholi.webp" },
   { name: "Shreya Pillai", role: "Member", division: "Propulsion", team: "Team Garuda", photo: "/images/team/shreya-pillai.webp" },
   { name: "Sashank Upadhyay", role: "Member", division: "Fabrication", team: "Team Garuda", photo: "/images/team/sashank-upadhyay.webp" },
-  { name: "Aditya Roman", role: "Member", division: "Propulsion", team: "Team Thestral", photo: "/images/team/aditya-roman.webp" },
   { name: "Mahi Dhok", role: "Member", division: "Avionics", team: "Team Thestral", photo: "/images/team/mahi-dhok.webp" },
   { name: "Shubhra Deshpande", role: "Member", division: "Propulsion", team: "Team Thestral", photo: "/images/team/shubhra-deshpande.webp" },
   { name: "Samiksha Chakane", role: "Member", division: "Structural", team: "Team Garuda", photo: "/images/team/samiksha-chakane.webp" },

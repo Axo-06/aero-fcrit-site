@@ -67,8 +67,17 @@ export const SPONSOR_TIERS = [
 ];
 
 // Current sponsors / partners. Add { name, logo, href } objects.
-// IMAGE: /images/sponsors/<name>.svg (or .png, transparent)
-export const SPONSORS = [];
+// Logos are stored in public/sponsors/ and referenced from the site root.
+export const SPONSORS = [
+  { name: "360 Cap Creator", logo: "/sponsors/360%20Cap%20Creator.jpg" },
+  { name: "ANSYS", logo: "/sponsors/Ansys.png" },
+  { name: "Artsgram", logo: "/sponsors/Artsgram.jpg" },
+  { name: "Direlectronics", logo: "/sponsors/Direlectronics.webp" },
+  { name: "EasyEDA", logo: "/sponsors/EasyEDA.jpg" },
+  { name: "JLC3DP", logo: "/sponsors/JLC3DP.jpg" },
+  { name: "Oerlikon Balzers", logo: "/sponsors/Oerlikon-Balzers.jpg" },
+  { name: "OnlyScrews", logo: "/sponsors/OnlyScrews.avif" },
+];
 
 export const NEWS_CATEGORIES = ["All", "Competitions", "Builds", "Sponsorship", "Events"];
 
