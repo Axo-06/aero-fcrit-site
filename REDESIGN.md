@@ -70,7 +70,7 @@ npm run build        # production build → dist/
 npm run preview      # serve the build locally
 ```
 
-**Vercel:** push to the connected repo; no config changes are needed. `api/contact.js` deploys as a serverless function. Keep these env vars set in the Vercel project: `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO_EMAIL`, and optionally `ALLOWED_ORIGINS`. Static files take precedence over the SPA rewrite, so missing images fall back to the placeholder tile rather than a broken icon.
+**Vercel:** push to the connected repo; no config changes are needed. `api/contact.js` deploys as a serverless function. Keep these env vars set in the Vercel project: `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, and `SMTP_PASS`. Contact submissions are sent to `aerofcrit0@gmail.com`; `ALLOWED_ORIGINS` is optional for additional cross-origin callers. Same-origin requests are accepted automatically. Static files take precedence over the SPA rewrite, so missing images fall back to the placeholder tile rather than a broken icon.
 
 ## 7. Checklist: things to customise before launch
 

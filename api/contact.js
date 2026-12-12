@@ -23,19 +23,30 @@ function getTransporter() {
 }
 
 // Restrict which origins may call this endpoint. Vercel serves this
-// function on the same origin as the site by default, so a same-origin
-// request has no Origin header (or one matching the site) — this only
-// blocks cross-site callers trying to spend your SMTP quota. Set
-// ALLOWED_ORIGINS as a comma-separated list in your Vercel env, e.g.
-// "https://aerofcrit.com".
+// function on the same origin as the site by default. Same-host requests
+// are always allowed; ALLOWED_ORIGINS can permit additional origins.
 const allowedOrigins = (process.env.ALLOWED_ORIGINS || "")
   .split(",")
   .map((o) => o.trim())
   .filter(Boolean);
 
+function isSameOrigin(origin, host) {
+  if (!host) return false;
+  try {
+    return new URL(origin).host.toLowerCase() === host.toLowerCase();
+  } catch {
+    return false;
+  }
+}
+
 function applyCors(req, res) {
   const origin = req.headers.origin;
-  if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
+  if (
+    !origin ||
+    allowedOrigins.length === 0 ||
+    isSameOrigin(origin, req.headers.host) ||
+    allowedOrigins.includes(origin)
+  ) {
     if (origin) res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Vary", "Origin");
     return true;
@@ -127,7 +138,7 @@ export default async function handler(req, res) {
 
     await getTransporter().sendMail({
       from: `"Aero FCRIT Website" <${process.env.SMTP_USER}>`,
-      to: process.env.CONTACT_TO_EMAIL || process.env.SMTP_USER,
+      to: "aerofcrit0@gmail.com",
       replyTo: email,
       subject: `[Contact Form] ${subject?.slice(0, 120) || "New message from " + name}`,
       text:
