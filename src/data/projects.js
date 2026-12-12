@@ -13,12 +13,12 @@
 // Values tagged  // FROM BUILD SHEET  come from the team's component list.
 // Values tagged  // PLACEHOLDER       are invented. Replace before launch.
 
-export const PROJECT_CATEGORIES = ["All", "Fixed-Wing", "Multirotor", "VTOL"];
+export const PROJECT_CATEGORIES = ["All", "Fixed-Wing", "Multirotor"];
 
 export const PROJECTS = [
   {
     slug: "thestral-aerothon-2026-quadrotor",
-    name: "AeroTHON 2026 Quadrotor",
+    name: "AeroTHON 2026",
     team: "Team Thestral",
     category: "Multirotor",
     year: 2026,
@@ -38,14 +38,13 @@ export const PROJECTS = [
       "Tethered winch delivery, passive release",
       "1.99 kg all-up weight",
     ],
-    // IMAGE: /images/projects/thestral-aerothon-2026-quadrotor/cover.webp
     cover: "/images/projects/thestral-aerothon-2026-quadrotor/cover.webp",
     color: "#3d4a3a",
-    specLine: { span: "450 mm", mtow: "1.99 kg", endurance: "18 min" }, // PLACEHOLDER values marked in specs below
+    specLine: { span: "450 mm", mtow: "1.99 kg", endurance: "15 min" }, // PLACEHOLDER values marked in specs below
     specs: [
       ["Configuration", "Quadrotor, X layout"],
       ["All-up weight", "1.99 kg (SLS frame)"], // FROM BUILD SHEET
-      ["Motor-to-motor", "450 mm"], // PLACEHOLDER
+      ["Motor-to-motor", "470 mm"], 
       ["Motors", "4× RCINPOWER SmooX 2806.5 1350 KV"], // FROM BUILD SHEET
       ["Propellers", "9.4 × 4.3 in bi-blade"], // FROM BUILD SHEET
       ["Battery", "3S3P Li-ion, Molicel P30B, 9000 mAh"], // FROM BUILD SHEET
@@ -53,14 +52,12 @@ export const PROJECTS = [
       ["Companion computer", "Raspberry Pi 5 + AI HAT+ 2"], // FROM BUILD SHEET
       ["Sensing", "LDROBOT STL-19P LiDAR, downward HQ camera, forward IMX708"], // FROM BUILD SHEET
       ["Links", "433 MHz telemetry, ELRS 2.4 GHz RC, 4G (SIM7600G-H)"], // FROM BUILD SHEET
-      ["Endurance", "18 min hover"], // PLACEHOLDER
+      ["Endurance", "15 min hover"], 
     ],
     gallery: [
       { src: "/images/gallery/builds/thestral-quadrotor-aerothon-2026-lg.webp", width: 1280, height: 1706, alt: "Thestral quadrotor on grass at the AeroTHON 2026 field", caption: "Competition configuration" },
       { src: "/images/gallery/competitions/aerothon-2026-winners-lg.webp", width: 1280, height: 960, alt: "Team Thestral on stage at the AeroTHON 2026 valedictory ceremony", caption: "AIR 1, AeroTHON 2026" },
-      // IMAGE: /images/projects/thestral-aerothon-2026-quadrotor/01.webp
-      { src: "/images/projects/thestral-aerothon-2026-quadrotor/01.webp", width: 2000, height: 1333, alt: "Payload winch mechanism, close-up", caption: "Payload winch" },
-      // IMAGE: /images/projects/thestral-aerothon-2026-quadrotor/02.webp
+      { src: "/images/projects/thestral-aerothon-2026-quadrotor/01.jpg", width: 2000, height: 1333, alt: "Payload winch mechanism, close-up", caption: "Payload winch" },
       { src: "/images/projects/thestral-aerothon-2026-quadrotor/02.webp", width: 2000, height: 1333, alt: "Avionics stack with companion computer", caption: "Avionics stack" },
     ],
   },
@@ -79,7 +76,6 @@ export const PROJECTS = [
       "Write about the mission requirements, how the wing was sized, the CFD studies that shaped the final geometry, and what changed between the first and final flights.", // REPLACE
     ],
     highlights: ["AIR 1 Overall, SAEISS DDC 2026", "AIR 3 Best CFD Analysis"],
-    // IMAGE: /images/projects/garuda-ddc-2026-fixed-wing/cover.webp
     cover: "/images/projects/garuda-ddc-2026-fixed-wing/cover.webp",
     color: "#2d3a52",
     specLine: { span: "1.8 m", mtow: "3.2 kg", endurance: "14 min" }, // PLACEHOLDER values marked in specs below
@@ -129,42 +125,11 @@ export const PROJECTS = [
     ],
   },
   {
-    slug: "thestral-tilt-vtol",
-    name: "Tri-Rotor Tilt VTOL",
-    team: "Team Thestral",
-    category: "VTOL",
-    year: 2026,
-    status: "Design study",
-    featured: false,
-    summary:
-      "Hybrid VTOL concept for the AeroTHON 2026 Track 2 design challenge: two tilting front rotors and a fixed rear rotor, transitioning from hover to wing-borne cruise.",
-    description: [
-      "A design study for the AeroTHON 2026 Track 2 Hybrid VTOL challenge. Two front rotors tilt from vertical to horizontal to move from hover into wing-borne cruise, while a fixed rear rotor provides pitch control in hover.",
-      "Add the transition strategy, sizing results and current status here.", // REPLACE
-    ],
-    // IMAGE: /images/projects/thestral-tilt-vtol/cover.webp
-    cover: "/images/projects/thestral-tilt-vtol/cover.webp",
-    color: "#1a342c",
-    specLine: { span: "2.0 m", mtow: "6.5 kg", endurance: "40 min" }, // PLACEHOLDER values marked in specs below
-    specs: [
-      ["Configuration", "Tri-rotor, front tilt"], // FROM BUILD SHEET
-      ["Front motors", "2× MN5008 340 KV, 18 × 6.1 in props"], // FROM BUILD SHEET
-      ["Rear motor", "MN4006 380 KV, 16 × 5.4 in prop"], // FROM BUILD SHEET
-      ["Battery", "6S4P Li-ion, Molicel P30B"], // FROM BUILD SHEET
-      ["Wingspan", "2.0 m"], // PLACEHOLDER
-      ["MTOW", "6.5 kg"], // PLACEHOLDER
-    ],
-    gallery: [
-      // IMAGE: /images/projects/thestral-tilt-vtol/01.webp
-      { src: "/images/projects/thestral-tilt-vtol/01.webp", width: 2000, height: 1250, alt: "CAD render of the tilt-rotor VTOL", caption: "CAD render" },
-    ],
-  },
-  {
     slug: "thestral-addc-quadrotor",
     name: "ADDC Quadrotor",
     team: "Team Thestral",
     category: "Multirotor",
-    year: 2025,
+    year: 2026,
     status: "Competition winner",
     featured: false,
     summary:
