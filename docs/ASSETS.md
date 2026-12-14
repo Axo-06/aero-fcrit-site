@@ -18,8 +18,8 @@ Vite serves `public/` from the site root: `public/images/gallery/builds/x-lg.web
 | `public/images/logo/aero-fcrit-mark.svg` | favicon source | 64×64 vector | 1:1 | Simplified line mark | ✅ in repo |
 | `public/media/hero/first-flight.mp4` | sections/Hero.jsx | 1280px wide, H.264, muted, 8–15 s, < 2 MB | ≈16:10 | Background flight footage (currently the onboard FPV clip from the old site, cropped and graded). Replace with a stabilised drone/aircraft shot when you have one | ✅ in repo |
 | `public/media/hero/first-flight-poster.webp` | sections/Hero.jsx | 1280px wide | same as video | First frame of the video; shown while loading, for reduced-motion users and on data saver | ✅ in repo |
-| `public/images/about/about-01.webp` | pages/About.jsx | 1600×1066 | 3:2 | Whole club group photo | ✅ in repo |
-| `public/images/about/about-02.webp` | pages/About.jsx | 1000×1250 | 4:5 | Lab / workshop scene with an airframe and faculty | ✅ in repo |
+| `public/images/about/about-01.jpeg` | pages/About.jsx | 5294×2684 | 1.97:1 | Whole club group photo | ✅ in repo |
+| `public/images/about/about-02.jpeg` | pages/About.jsx | 5712×4284 | 4:3 | Aero FCRIT members outside the institute building | ✅ in repo |
 | `public/images/about/about-03.webp` | (reserved, not yet used) | 1600×1066 | 3:2 | Workshop wide shot | ⬜ optional |
 | `public/images/achievements/2026-thestral-aerothon.webp` | pages/Achievements.jsx, sections/AchievementsPreview.jsx | 1200×800 | 3:2 | SAE AeroThon 2026, Team Thestral (AIR 1 (1st Place)). If missing, the card shows no image | ✅ in repo |
 | `public/images/achievements/2026-garuda-ddc.webp` | pages/Achievements.jsx | 1200×800 | 3:2 | SAEISS Drone Development Competition (DDC) 2026, Team Garuda (AIR 1 (1st Place)). If missing, the card shows no image | ⬜ optional |
@@ -38,7 +38,7 @@ Vite serves `public/` from the site root: `public/images/gallery/builds/x-lg.web
 | `public/images/achievements/2021-garuda-ddc.webp` | pages/Achievements.jsx | 1200×800 | 3:2 | SAEISS Drone Development Competition (DDC) 2021, Team Garuda (2nd Runner-Up). If missing, the card shows no image | ⬜ optional |
 | `public/images/achievements/2020-garuda-ddc.webp` | pages/Achievements.jsx | 1200×800 | 3:2 | SAEISS Drone Development Competition (DDC) 2020, Team Garuda (47th Overall). If missing, the card shows no image | ⬜ optional |
 | `public/images/projects/thestral-aerothon-2026-quadrotor/cover.webp` | sections/ProjectCard.jsx, pages/ProjectDetail.jsx | 1600×1000 | 16:10 | AeroTHON 2026 Quadrotor: clean 3/4 view of the airframe, uncluttered background | ✅ in repo |
-| `public/images/projects/thestral-aerothon-2026-quadrotor/01.webp` | pages/ProjectDetail.jsx (build log) | 2000×1333 | 1.50:1 | Payload winch mechanism, close-up | ⬜ needed |
+| `public/images/projects/thestral-aerothon-2026-quadrotor/thestral-aerothon-2026-quadrotor01.jpg` | pages/ProjectDetail.jsx (gallery) | 3072×4096 | 3:4 | Thestral quadrotor beneath the AeroTHON 2026 event arch | ✅ in repo |
 | `public/images/projects/thestral-aerothon-2026-quadrotor/02.webp` | pages/ProjectDetail.jsx (build log) | 2000×1333 | 1.50:1 | Avionics stack with companion computer | ⬜ needed |
 | `public/images/projects/garuda-ddc-2026-fixed-wing/cover.webp` | sections/ProjectCard.jsx, pages/ProjectDetail.jsx | 1600×1000 | 16:10 | DDC 2026 Fixed-Wing: clean 3/4 view of the airframe, uncluttered background | ✅ in repo |
 | `public/images/projects/garuda-ddc-2026-fixed-wing/01.webp` | pages/ProjectDetail.jsx (build log) | 2000×1333 | 1.50:1 | Wing structure during build | ⬜ needed |
@@ -46,7 +46,7 @@ Vite serves `public/` from the site root: `public/images/gallery/builds/x-lg.web
 | `public/images/projects/garuda-twin-boom-airframe/cover.webp` | sections/ProjectCard.jsx, pages/ProjectDetail.jsx | 1600×1000 | 16:10 | Twin-Boom Airframe: clean 3/4 view of the airframe, uncluttered background | ✅ in repo |
 | `public/images/projects/thestral-tilt-vtol/cover.webp` | sections/ProjectCard.jsx, pages/ProjectDetail.jsx | 1600×1000 | 16:10 | Tri-Rotor Tilt VTOL: clean 3/4 view of the airframe, uncluttered background | ⬜ needed |
 | `public/images/projects/thestral-tilt-vtol/01.webp` | pages/ProjectDetail.jsx (build log) | 2000×1250 | 8:5 | CAD render of the tilt-rotor VTOL | ⬜ needed |
-| `public/images/projects/thestral-addc-quadrotor/cover.webp` | sections/ProjectCard.jsx, pages/ProjectDetail.jsx | 1600×1000 | 16:10 | ADDC Quadrotor: clean 3/4 view of the airframe, uncluttered background | ✅ in repo |
+| `public/images/projects/thestral-addc-quadrotor/ADDC 24-25.jpeg` | sections/ProjectCard.jsx, pages/ProjectDetail.jsx | 1497×914 | 1.64:1 | ADDC 2024–25 team photo at FCRIT | ✅ in repo |
 | `public/images/projects/<slug>/03.webp … 06.webp` | pages/ProjectDetail.jsx | ≈2000 long edge | any | More build-log photos: add them to that project's `gallery` array | ⬜ optional |
 | `public/images/team/yuvraj-nalavde.webp` | pages/Team.jsx (leadership) | 800×1000 | 4:5 | Portrait of Yuvraj Nalavde: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
 | `public/images/team/vedang-vaishampayan.webp` | pages/Team.jsx (leadership) | 800×1000 | 4:5 | Portrait of Vedang Vaishampayan: head and shoulders, plain background, even light. Initials show until added | ⬜ needed |
@@ -107,7 +107,7 @@ Vite serves `public/` from the site root: `public/images/gallery/builds/x-lg.web
 
 - Lowercase, hyphen-separated, no spaces or special characters: `garuda-wing-layup-2026`, not `Wing Layup (final).JPG`.
 - Gallery photos come in three widths with a suffix: `name-sm.webp` (600w), `name-md.webp` (1200w), `name-lg.webp` (2000w). `gallery.js` points at the `-lg` file and the others are derived automatically.
-- Project folders use the project's `slug` from `src/data/projects.js`: `cover.webp`, then `01.webp`, `02.webp`, …
+- Project folders use the project's `slug` from `src/data/projects.js`; image filenames are set by each project's `cover` and `gallery` entries.
 - Team portraits: `firstname-lastname.webp`, matching the `photo` field in `src/data/team.js`.
 - Achievement photos: `<year>-<team>-<event>.webp`, e.g. `2026-garuda-ddc.webp`. Every result in `achievements.js` already has its exact file name in the `image` field. Drop the file in and it appears.
 - Hero video: replace `public/media/hero/first-flight.mp4` (and its poster) with a file of the same name, or change `HERO_VIDEO` in `Hero.jsx`. To make one from a phone clip: `ffmpeg -i clip.mov -an -vf "scale=1280:-2" -c:v libx264 -crf 26 -preset veryfast -movflags +faststart public/media/hero/first-flight.mp4`.

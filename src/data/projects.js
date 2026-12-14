@@ -1,8 +1,6 @@
 // Fleet / projects. One object per airframe.
 //
-// Images live in /public/images/projects/<slug>/
-//   cover.webp   1600x1000 (16:10)
-//   01.webp ... 06.webp   any aspect, ~2000px long edge
+// Images live in /public/images/projects/<slug>/; use each file's actual name.
 // Missing files render as blueprint placeholders, so you can add photos later.
 //
 // Text fields
@@ -57,7 +55,7 @@ export const PROJECTS = [
     gallery: [
       { src: "/images/gallery/builds/thestral-quadrotor-aerothon-2026-lg.webp", width: 1280, height: 1706, alt: "Thestral quadrotor on grass at the AeroTHON 2026 field", caption: "Competition configuration" },
       { src: "/images/gallery/competitions/aerothon-2026-winners-lg.webp", width: 1280, height: 960, alt: "Team Thestral on stage at the AeroTHON 2026 valedictory ceremony", caption: "AIR 1, AeroTHON 2026" },
-      { src: "/images/projects/thestral-aerothon-2026-quadrotor/01.jpg", width: 2000, height: 1333, alt: "Payload winch mechanism, close-up", caption: "Payload winch" },
+      { src: "/images/projects/thestral-aerothon-2026-quadrotor/thestral-aerothon-2026-quadrotor01.jpg", width: 3072, height: 4096, alt: "Thestral quadrotor beneath the AeroTHON 2026 event arch", caption: "AeroTHON 2026 field" },
       { src: "/images/projects/thestral-aerothon-2026-quadrotor/02.webp", width: 2000, height: 1333, alt: "Avionics stack with companion computer", caption: "Avionics stack" },
     ],
   },
@@ -73,7 +71,6 @@ export const PROJECTS = [
       "Team Garuda's SAEISS DDC 2026 aircraft, which won AIR 1 overall and AIR 3 in Best CFD Analysis. A conventional high-wing layout sized for payload and stable low-speed handling.",
     description: [
       "Team Garuda's entry for SAEISS DDC 2026 took AIR 1 in Overall Performance and AIR 3 in Best CFD Analysis.", // REPLACE / extend
-      "Write about the mission requirements, how the wing was sized, the CFD studies that shaped the final geometry, and what changed between the first and final flights.", // REPLACE
     ],
     highlights: ["AIR 1 Overall, SAEISS DDC 2026", "AIR 3 Best CFD Analysis"],
     cover: "/images/projects/garuda-ddc-2026-fixed-wing/cover.webp",
@@ -90,7 +87,6 @@ export const PROJECTS = [
     ],
     gallery: [
       { src: "/images/gallery/builds/garuda-fixed-wing-dusk-lg.webp", width: 800, height: 1066, alt: "Blue and red fixed-wing aircraft on a field at dusk", caption: "Field day" },
-      // IMAGE: /images/projects/garuda-ddc-2026-fixed-wing/01.webp
       { src: "/images/projects/garuda-ddc-2026-fixed-wing/01.webp", width: 2000, height: 1333, alt: "Wing structure during build", caption: "Wing build" },
       // IMAGE: /images/projects/garuda-ddc-2026-fixed-wing/02.webp
       { src: "/images/projects/garuda-ddc-2026-fixed-wing/02.webp", width: 2000, height: 1333, alt: "CFD pressure contour of the main wing", caption: "CFD study" },
@@ -129,7 +125,7 @@ export const PROJECTS = [
     name: "ADDC Quadrotor",
     team: "Team Thestral",
     category: "Multirotor",
-    year: 2026,
+    year: 2025,
     status: "Competition winner",
     featured: false,
     summary:
@@ -138,8 +134,8 @@ export const PROJECTS = [
       "Team Thestral's platform for SAEISS ADDC, the autonomous drone development competition: AIR 1 overall in 2025 and AIR 1 in Safe Design System in 2026.", // REPLACE / confirm
       "Describe the mission, the autonomy stack and the safety features that earned the Safe Design award.", // REPLACE
     ],
-    // IMAGE: /images/projects/thestral-addc-quadrotor/cover.webp
-    cover: "/images/projects/thestral-addc-quadrotor/cover.webp",
+    // IMAGE: /images/projects/thestral-addc-quadrotor/ADDC%2024-25.jpeg
+    cover: "/images/projects/thestral-addc-quadrotor/ADDC%2024-25.jpeg",
     color: "#5a5a58",
     specLine: { span: "550 mm", mtow: "2.6 kg", endurance: "15 min" }, // PLACEHOLDER values marked in specs below
     specs: [
