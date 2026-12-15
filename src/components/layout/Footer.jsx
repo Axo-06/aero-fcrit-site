@@ -78,7 +78,7 @@ export default function Footer() {
 
         {/* Oversized wordmark, cropped by the bottom edge */}
         <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden">
-          <p className="translate-y-[18%] text-center font-display text-[22vw] font-extrabold uppercase leading-[0.8] tracking-tight text-transparent [-webkit-text-stroke:1px_rgba(241,236,221,0.08)] lg:text-[17rem]">
+          <p className="translate-y-[18%] text-center font-display text-[22vw] font-extrabold uppercase leading-[0.8] tracking-tight text-transparent [-webkit-text-stroke:1px_rgb(var(--c-ink)/0.08)] lg:text-[17rem]">
             Aero FCRIT
           </p>
         </div>

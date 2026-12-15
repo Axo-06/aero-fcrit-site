@@ -33,7 +33,7 @@ export default function FilterBar({ options, value, onChange, label = "Filter", 
             <span className="relative z-[1] inline-flex items-center gap-2">
               {o.label}
               {typeof o.count === "number" && (
-                <span className={cn("tabular", active ? "text-hangardeep/70" : "text-inkdim/60")}>
+                <span className={cn("tabular", active ? "text-hangardeep/70" : "text-inkdim/80")}>
                   {String(o.count).padStart(2, "0")}
                 </span>
               )}

@@ -84,7 +84,7 @@ export function ImageFallback({ path, showPath = true, label }) {
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 text-center">
         <AirfoilIcon className="h-8 w-24 text-linecyan/50" />
         {showPath && path && (
-          <span className="max-w-full break-all font-mono text-[0.6rem] leading-snug tracking-wide text-inkdim/70">
+          <span className="max-w-full break-all font-mono text-[0.6rem] leading-snug tracking-wide text-inkdim/80">
             {path.replace(/-(lg|md|sm)\.webp$/, "-{sm,md,lg}.webp")}
           </span>
         )}

@@ -240,4 +240,9 @@ export const RECORD_STATS = {
 // Headline results for the home page
 export const HIGHLIGHTS = ALL.filter((e) => e.isMajorVictory).slice(0, 4);
 
+// Headline prize-money figure shown on the home page and the Achievements page.
+// Set by the club (not computed), so it can include awards not itemised above.
+// `lakh` drives the count-up animation; `text` is what's displayed.
+export const PRIZE_HEADLINE = { lakh: 4.5, text: "₹4.5L+" };
+
 export const formatINR = (n) => "₹" + new Intl.NumberFormat("en-IN").format(n);

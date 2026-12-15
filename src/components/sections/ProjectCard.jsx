@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "../../lib/utils.js";
+import { divisionBg, divisionText } from "../../lib/division.js";
 import { Badge } from "../ui/Badge.jsx";
 import { CornerMarks } from "../ui/CornerMarks.jsx";
 import { SmartImage } from "../ui/SmartImage.jsx";
@@ -16,6 +17,7 @@ export default function ProjectCard({ project, priority, className, large }) {
         className
       )}
     >
+      <span aria-hidden="true" className={cn("absolute inset-x-0 top-0 z-[3] h-[2px]", divisionBg(project.team))} />
       <div className="relative overflow-hidden">
         {/* IMAGE: /images/projects/<slug>/cover.webp (1600x1000) */}
         <SmartImage
@@ -39,7 +41,9 @@ export default function ProjectCard({ project, priority, className, large }) {
         <span className="sweep" aria-hidden="true" />
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="label text-[0.66rem]">{project.team} · {project.year}</p>
+            <p className="label text-[0.66rem]">
+              <span className={divisionText(project.team)}>{project.team}</span> · {project.year}
+            </p>
             <h3 className={cn("mt-2 uppercase", large ? "text-display-md" : "text-display-sm")}>{project.name}</h3>
           </div>
           <ArrowUpRight size={20} strokeWidth={1.25} className="mt-1 shrink-0 text-inkdim transition-[transform,color] duration-500 ease-aero group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brass" aria-hidden="true" />
@@ -51,7 +55,7 @@ export default function ProjectCard({ project, priority, className, large }) {
             ["Endur.", s.endurance],
           ].map(([k, v]) => (
             <div key={k}>
-              <dt className="font-mono text-micro uppercase text-inkdim/70">{k}</dt>
+              <dt className="font-mono text-micro uppercase text-inkdim/80">{k}</dt>
               <dd className="mt-1 font-mono text-[0.78rem] text-ink tabular">{v || "—"}</dd>
             </div>
           ))}

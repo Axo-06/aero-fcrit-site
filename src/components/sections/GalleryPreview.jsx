@@ -9,11 +9,11 @@ import { RevealGroup, RevealItem } from "../ui/Reveal.jsx";
 import { CATEGORY_LABEL } from "../gallery/GalleryTile.jsx";
 
 /** 6-image strip of `featured: true` photos, each deep-linking into the gallery lightbox. */
-export default function GalleryPreview() {
+export default function GalleryPreview({ index = "04" }) {
   return (
     <Section space="lg" tone="deep" rule>
       <SectionHeading
-        index="05"
+        index={index}
         label="Gallery"
         title="On the field"
         lede="Builds, flight tests and competition days."

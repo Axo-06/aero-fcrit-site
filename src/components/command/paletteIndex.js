@@ -27,8 +27,8 @@ export function buildIndex() {
       kind: "division",
       title: d.name,
       subtitle: `${d.kind} · since ${d.since}`,
-      to: `/?division=${d.id}#divisions`,
-      keywords: `division team ${d.text} inspector specs compare`,
+      to: "/about#divisions",
+      keywords: `division team ${d.text}`,
     });
   }
 
@@ -44,7 +44,7 @@ export function buildIndex() {
     add("Projects & 3D models", {
       kind: "model",
       title: `${p.name}: 3D CAD model`,
-      subtitle: p.modelUrl ? "Interactive 3D viewer" : "3D viewer · model coming soon",
+      subtitle: p.modelUrl ? "360° 3D CAD viewer" : "3D viewer · model coming soon",
       to: `/projects/${p.slug}#cad`,
       keywords: `3d cad model viewer glb ${p.team}`,
     });

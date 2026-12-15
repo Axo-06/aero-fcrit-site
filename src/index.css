@@ -6,7 +6,25 @@
 /*  Base                                                               */
 /* ------------------------------------------------------------------ */
 @layer base {
+  /* Site palette: "Stratos Navy" (Dec 2026). RGB channels, read by tailwind.config.js.
+     Hex values and contrast ratios: src/theme/palettes.js · docs/DESIGN-AUDIT.md.
+     /theme-preview overrides these on <html> to compare other palettes. */
   :root {
+    --c-ink: 238 242 248;        /* #eef2f8 primary text */
+    --c-inkdim: 169 182 200;     /* #a9b6c8 muted text */
+    --c-hangar: 11 18 32;        /* #0b1220 page background */
+    --c-hangardeep: 7 12 22;     /* #070c16 deep sections, text on accent */
+    --c-panel: 17 27 46;         /* #111b2e cards */
+    --c-panelhi: 24 37 61;       /* #18253d raised cards / hover */
+    --c-linecyan: 114 199 242;   /* #72c7f2 technical / data accent */
+    --c-brass: 244 180 64;       /* #f4b440 brand accent (CTAs) */
+    --c-brass-hi: 255 201 100;   /* #ffc964 CTA gradient top */
+    --c-brass-lo: 220 154 36;    /* #dc9a24 CTA gradient bottom */
+    --c-signal: 255 94 58;       /* #ff5e3a status / alerts */
+    --c-garuda: 255 143 69;      /* #ff8f45 Team Garuda (fixed-wing) */
+    --c-thestral: 79 224 198;    /* #4fe0c6 Team Thestral (multirotor) */
+    --c-scroll: 34 50 79;        /* #22324f scrollbar thumb */
+    --c-scroll-hi: 47 68 104;    /* #2f4468 scrollbar thumb hover */
     color-scheme: dark;
     --ease-aero: cubic-bezier(0.22, 1, 0.36, 1);
     --nav-h: 72px;
@@ -44,24 +62,24 @@
   p { text-wrap: pretty; }
 
   ::selection {
-    background: rgba(206, 158, 82, 0.35);
-    color: #f1ecdd;
+    background: rgb(var(--c-brass) / 0.35);
+    color: rgb(var(--c-ink));
   }
 
   /* Visible, consistent focus ring for keyboard users only */
   :focus { outline: none; }
   :focus-visible {
-    outline: 2px solid #7fc8be;
+    outline: 2px solid rgb(var(--c-linecyan));
     outline-offset: 3px;
     border-radius: 2px;
   }
 
   /* Scrollbar */
-  * { scrollbar-width: thin; scrollbar-color: #2b4c43 #0c1a17; }
+  * { scrollbar-width: thin; scrollbar-color: rgb(var(--c-scroll)) rgb(var(--c-hangardeep)); }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
-  ::-webkit-scrollbar-track { background: #0c1a17; }
-  ::-webkit-scrollbar-thumb { background: #2b4c43; border: 2px solid #0c1a17; border-radius: 6px; }
-  ::-webkit-scrollbar-thumb:hover { background: #3a6155; }
+  ::-webkit-scrollbar-track { background: rgb(var(--c-hangardeep)); }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--c-scroll)); border: 2px solid rgb(var(--c-hangardeep)); border-radius: 6px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-scroll-hi)); }
 
   img { max-width: 100%; }
 }
@@ -101,7 +119,7 @@
   /* Glass panel */
   .glass {
     @apply border border-white/[0.07] shadow-gloss;
-    background: linear-gradient(180deg, rgba(26, 52, 44, 0.72), rgba(12, 26, 23, 0.66));
+    background: linear-gradient(180deg, rgb(var(--c-panel) / 0.72), rgb(var(--c-hangardeep) / 0.66));
     -webkit-backdrop-filter: blur(14px) saturate(140%);
     backdrop-filter: blur(14px) saturate(140%);
   }
@@ -138,14 +156,14 @@
     position: absolute;
     width: 10px;
     height: 10px;
-    border-color: rgba(127, 200, 190, 0.7);
+    border-color: rgb(var(--c-linecyan) / 0.7);
     pointer-events: none;
   }
 
   /* Form controls */
   .field {
     @apply w-full rounded-[3px] border border-hairlinestrong bg-hangardeep/70 px-4 py-3 text-[0.95rem] text-ink shadow-gloss
-           placeholder:text-inkdim/60 transition-colors duration-300 ease-aero
+           placeholder:text-inkdim/80 transition-colors duration-300 ease-aero
            hover:border-ink/30 focus:border-linecyan focus:outline-none focus-visible:outline-none;
   }
   .field[aria-invalid="true"] { @apply border-signal/70; }

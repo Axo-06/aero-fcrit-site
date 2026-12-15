@@ -51,23 +51,26 @@ Pushing to `main` deploys on Vercel. Required Vercel env vars: `SMTP_HOST`, `SMT
    the Blog nav link, the Ctrl+K search entry and the sitemap entry all update automatically.
    (The Blog link and home section stay hidden until the first non-draft post exists.)
 
-## Add a 3D CAD model to a project
+## Add the 3D CAD models
 
-1. Export the airframe as **`.glb`** (preferred), `.gltf` or `.stl`, ideally under 5 MB.
-   See [`docs/CAD-MODELS.md`](docs/CAD-MODELS.md) for export and size-reduction tips.
-2. Put the file in `public/models/`, e.g. `public/models/thestral-aerothon-2026.glb`.
-3. In `src/data/projects.js`, set it on the project:
+Drop the exports in `public/models/` with these names and push:
 
-   ```js
-   modelUrl: "/models/thestral-aerothon-2026.glb",
-   modelUpAxis: "z",                               // only if it loads lying on its side
-   modelCaption: "Fusion 360 assembly, simplified for web",   // optional
-   ```
+- `public/models/thestral.glb`: Team Thestral drone (AeroTHON 2026 project page)
+- `public/models/garuda.glb`: Team Garuda plane (DDC 2026 Fixed-Wing project page)
 
-The project page then shows the interactive viewer (orbit / zoom / pan, Reset View, Auto-Rotate,
-Wireframe/Solid, Fullscreen). Without a `modelUrl` it shows the cover image with a
-"CAD model in preparation" note and an optional, clearly labelled placeholder-geometry preview.
-three.js is only downloaded on project pages, when the viewer is used.
+Until a file is there, the page shows the cover photo and a labelled placeholder preview.
+Using `.stl`, `.obj` or `.gltf`, a Z-up CAD export, or another project: change `modelUrl` /
+`modelUpAxis` / `modelRotation` in `src/data/projects.js`. Full guide: [`docs/CAD-MODELS.md`](docs/CAD-MODELS.md).
+
+The viewer rotates freely in every direction (no angle locks), pans, zooms, and has Reset View,
+Auto-Rotate (off by default), Wireframe/Solid and Fullscreen. three.js only downloads on project pages.
+
+## Colour theme
+
+The site uses the **Stratos Navy** palette: CSS variables in `:root` in `src/index.css`, read by
+Tailwind (`tailwind.config.js`). Division colours: `garuda` (`#ff8f45`) and `thestral` (`#4fe0c6`);
+use `divisionText()` / `divisionBg()` from `src/lib/division.js` or the Badge `tone="garuda"|"thestral"`.
+Compare other palettes at `/theme-preview` (palettes live in `src/theme/palettes.js`).
 
 ## Contact & sponsorship hub
 

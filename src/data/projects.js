@@ -8,11 +8,13 @@
 //   description   array of paragraphs — the "Overview" section on the project page
 //   highlights?   short bullet points shown beside the overview
 //
-// 3D CAD model (optional)
-//   modelUrl      path to a .glb / .gltf / .stl in /public/models/, e.g. "/models/thestral-aerothon-2026.glb"
-//                 null → the project page shows the cover image with a "CAD model in preparation" note
-//   modelUpAxis?  "z" if the export comes out lying on its side (common for SolidWorks / Fusion STL); default "y"
-//   modelCaption? one line shown under the viewer, e.g. "Fusion 360 assembly, simplified for web"
+// 3D CAD model (optional) — see docs/CAD-MODELS.md
+//   modelUrl       path to a .glb / .gltf / .stl / .obj in /public/models/
+//                  If the file isn't there yet (or modelUrl is null) the page shows the cover image
+//                  with a "CAD model in preparation" note and an optional placeholder preview.
+//   modelUpAxis?   "z" for CAD exports that load lying on their side (SolidWorks / Fusion / Onshape STL, OBJ); default "y"
+//   modelRotation? [x, y, z] degrees applied after modelUpAxis, e.g. [0, 180, 0] if the nose points backwards
+//   modelCaption?  one line shown under the viewer, e.g. "Fusion 360 assembly, simplified for web"
 //
 // Values tagged  // FROM BUILD SHEET  come from the team's component list.
 // Values tagged  // PLACEHOLDER       are invented. Replace before launch.
@@ -43,7 +45,7 @@ export const PROJECTS = [
       "1.99 kg all-up weight",
     ],
     cover: "/images/projects/thestral-aerothon-2026-quadrotor/cover.webp",
-    modelUrl: null, // e.g. "/models/<slug>.glb"
+    modelUrl: "/models/thestral.glb", // drop the export at public/models/thestral.glb (or change the path/extension)
     color: "#3d4a3a",
     specLine: { span: "450 mm", mtow: "1.99 kg", endurance: "15 min" }, // PLACEHOLDER values marked in specs below
     specs: [
@@ -81,7 +83,7 @@ export const PROJECTS = [
     ],
     highlights: ["AIR 1 Overall, SAEISS DDC 2026", "AIR 3 Best CFD Analysis"],
     cover: "/images/projects/garuda-ddc-2026-fixed-wing/cover.webp",
-    modelUrl: null, // e.g. "/models/<slug>.glb"
+    modelUrl: "/models/garuda.glb", // drop the export at public/models/garuda.glb (or change the path/extension)
     color: "#2d3a52",
     specLine: { span: "1.8 m", mtow: "3.2 kg", endurance: "14 min" }, // PLACEHOLDER values marked in specs below
     specs: [

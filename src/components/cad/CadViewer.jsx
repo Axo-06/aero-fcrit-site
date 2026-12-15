@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
 import { Box, Expand, Loader2, Minimize, RotateCcw, RotateCw, Shapes } from "lucide-react";
 import { cn } from "../../lib/utils.js";
 import { Badge } from "../ui/Badge.jsx";
@@ -17,12 +16,24 @@ const hasWebGL = () => {
 };
 
 /**
- * Interactive CAD viewer for a project.
- *  - project.modelUrl   → loads that .glb / .gltf / .stl when the viewer scrolls near view
- *  - no modelUrl        → cover-image fallback, with an optional placeholder-geometry preview
+ * Free-orbit CAD viewer for a project.
+ *  - project.modelUrl   → loads that .glb / .gltf / .stl / .obj when the viewer scrolls near view
+ *  - file not uploaded yet, or no modelUrl → cover-image fallback with an optional,
+ *    clearly labelled placeholder-geometry preview
+ *  - project.modelUpAxis ("z" for CAD exports) and project.modelRotation ([x, y, z] degrees) fix orientation
  */
+
+/** True if `url` serves a real file (the SPA rewrite answers missing files with index.html). */
+async function fileExists(url) {
+  try {
+    const res = await fetch(url, { method: "HEAD", cache: "no-store" });
+    const type = res.headers.get("content-type") || "";
+    return res.ok && !type.includes("text/html");
+  } catch {
+    return false;
+  }
+}
 export default function CadViewer({ project }) {
-  const reduceMotion = useReducedMotion();
   const shellRef = useRef(null);
   const stageRef = useRef(null);
   const api = useRef(null);
@@ -30,12 +41,13 @@ export default function CadViewer({ project }) {
   const hasModel = !!project.modelUrl;
   const placeholderKind = project.category === "Fixed-Wing" ? "fixed-wing" : "multirotor";
 
-  // idle | loading | ready | error
+  // idle | checking | missing | loading | ready | error
   const [status, setStatus] = useState("idle");
   const [source, setSource] = useState(null); // { url } | { placeholder }
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState("");
-  const [autoRotate, setAutoRotate] = useState(!reduceMotion);
+  // Off by default: the visitor's own mouse/touch control comes first. Any drag stops it.
+  const [autoRotate, setAutoRotate] = useState(false);
   const [wireframe, setWireframe] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [pseudoFull, setPseudoFull] = useState(false);
@@ -69,15 +81,26 @@ export default function CadViewer({ project }) {
       return;
     }
     const ctrl = new AbortController();
-    setStatus("loading");
     setProgress(0);
-    import("./cadEngine.js")
-      .then(({ createCadViewer }) =>
-        createCadViewer(stageRef.current, {
+    const exists = source.url ? (setStatus("checking"), fileExists(source.url)) : Promise.resolve(true);
+    exists
+      .then((ok) => {
+        if (ctrl.signal.aborted) return null;
+        if (!ok) {
+          setStatus("missing");
+          return null;
+        }
+        setStatus("loading");
+        return import("./cadEngine.js");
+      })
+      .then((mod) =>
+        mod?.createCadViewer(stageRef.current, {
           ...source,
-          upAxis: project.modelUpAxis || "y",
+          upAxis: source.url ? project.modelUpAxis || "y" : "y",
+          rotation: source.url ? project.modelRotation : undefined,
           autoRotate,
           signal: ctrl.signal,
+          onInteract: () => setAutoRotate(false),
           onProgress: (p) => setProgress(p),
           onError: (err) => {
             console.warn("[CadViewer]", err);
@@ -103,7 +126,7 @@ export default function CadViewer({ project }) {
       api.current = null;
     };
     // autoRotate / wireframe are applied through the api below, not by re-creating the scene
-  }, [source, project.modelUpAxis]);
+  }, [source, project.modelUpAxis, project.modelRotation]);
 
   useEffect(() => api.current?.setAutoRotate(autoRotate), [autoRotate]);
   useEffect(() => api.current?.setWireframe(wireframe), [wireframe]);
@@ -165,7 +188,7 @@ export default function CadViewer({ project }) {
           aria-roledescription={showStage ? "3D viewer" : undefined}
           aria-label={
             showStage
-              ? `${isPlaceholder ? "Placeholder" : "Interactive"} 3D model of ${project.name}. Drag to orbit, scroll or pinch to zoom, right-drag or arrow keys to pan.`
+              ? `${isPlaceholder ? "Placeholder" : "Interactive"} 3D model of ${project.name}. Drag to rotate in any direction, scroll or pinch to zoom, right-drag to pan. Keyboard: arrow keys rotate, Shift plus arrows pan, plus and minus zoom.`
               : undefined
           }
           aria-hidden={showStage ? undefined : true}
@@ -173,7 +196,7 @@ export default function CadViewer({ project }) {
         />
 
         {/* Loading */}
-        {status === "loading" && (
+        {(status === "loading" || status === "checking") && (
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3" role="status">
             <Loader2 size={22} strokeWidth={1.5} className="animate-spin text-linecyan" aria-hidden="true" />
             <p className="label tabular">Loading model {progress > 0 && progress < 1 ? `${Math.round(progress * 100)}%` : ""}</p>
@@ -184,7 +207,7 @@ export default function CadViewer({ project }) {
         )}
 
         {/* Fallback: no model yet, not started, or error */}
-        {!showStage && (
+        {!showStage && status !== "checking" && (
           <div className="absolute inset-0">
             {project.cover && (
               <SmartImage
@@ -209,7 +232,7 @@ export default function CadViewer({ project }) {
                     Try again
                   </Button>
                 </>
-              ) : hasModel ? (
+              ) : hasModel && status !== "missing" ? (
                 <>
                   <p className="font-display text-display-sm uppercase text-ink">3D CAD model available</p>
                   <Button size="sm" onClick={() => setSource({ url: project.modelUrl })}>
@@ -220,7 +243,7 @@ export default function CadViewer({ project }) {
                 <>
                   <p className="font-display text-display-sm uppercase text-ink">CAD model in preparation</p>
                   <p className="max-w-sm text-sm text-inkdim">
-                    The team hasn't published this airframe's 3D model yet. You can explore the viewer with generic
+                    The team hasn't published this airframe's 3D model yet. You can try the viewer with generic
                     {placeholderKind === "fixed-wing" ? " fixed-wing" : " multirotor"} placeholder geometry.
                   </p>
                   <Button variant="secondary" size="sm" onClick={() => setSource({ placeholder: placeholderKind })}>
@@ -243,7 +266,7 @@ export default function CadViewer({ project }) {
               )}
             </div>
             <p className="pointer-events-none absolute bottom-[4.25rem] left-4 hidden font-mono text-micro uppercase text-inkdim/80 sm:block">
-              Drag to orbit · Scroll to zoom · Right-drag to pan
+              Drag to rotate 360° · Scroll to zoom · Right-drag to pan
             </p>
           </>
         )}

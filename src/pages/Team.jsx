@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { divisionBg, divisionText } from "../lib/division.js";
 import { AnimatePresence, motion } from "motion/react";
 import { DIVISION_ORDER, LEADERSHIP, MEMBERS, ROSTER, TEAMS } from "../data/team.js";
 import { DIVISIONS, FACULTY } from "../data/site.js";
@@ -74,8 +75,9 @@ export default function Team() {
             </Card>
           ))}
           {DIVISIONS.map((d) => (
-            <Card key={d.id} tone="panel" className="p-6">
-              <p className="font-mono text-micro uppercase text-brass">{d.kind} · since {d.since}</p>
+            <Card key={d.id} tone="panel" className="overflow-hidden p-6">
+              <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-[2px] ${divisionBg(d.id)}`} />
+              <p className={`font-mono text-micro uppercase ${divisionText(d.id)}`}>{d.kind} · since {d.since}</p>
               <h2 className="mt-3 text-display-sm uppercase">{d.name}</h2>
               <p className="mt-2 text-sm leading-relaxed text-inkdim">{d.text}</p>
             </Card>
@@ -94,7 +96,7 @@ export default function Team() {
                 <div className="p-4">
                   <h3 className="font-display text-xl font-bold uppercase leading-tight">{m.name}</h3>
                   <p className="mt-1.5 text-[0.82rem] leading-snug text-inkdim">{m.role}</p>
-                  <p className="mt-3 font-mono text-micro uppercase text-linecyan/90">{m.team}</p>
+                  <p className={`mt-3 font-mono text-micro uppercase ${divisionText(m.team)}`}>{m.team}</p>
                 </div>
               </Card>
             </RevealItem>
@@ -135,7 +137,7 @@ export default function Team() {
                         <Portrait member={m} small />
                         <div className="p-3">
                           <p className="text-[0.92rem] font-medium leading-snug text-ink">{m.name}</p>
-                          <p className="mt-1 font-mono text-micro uppercase text-inkdim">{m.team.replace("Team ", "")}</p>
+                          <p className={`mt-1 font-mono text-micro uppercase ${divisionText(m.team, "text-inkdim")}`}>{m.team.replace("Team ", "")}</p>
                         </div>
                       </Card>
                     </motion.li>

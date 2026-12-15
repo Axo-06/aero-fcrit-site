@@ -143,7 +143,7 @@ export default function PaletteDialog({ open, onClose }) {
                 aria-autocomplete="list"
                 aria-label="Search pages, divisions, projects, articles, results and contact"
                 placeholder="Jump to a project, division, article…"
-                className="h-14 w-full bg-transparent text-[1rem] text-ink placeholder:text-inkdim/60 focus:outline-none focus-visible:outline-none"
+                className="h-14 w-full bg-transparent text-[1rem] text-ink placeholder:text-inkdim/80 focus:outline-none focus-visible:outline-none"
                 spellCheck={false}
                 autoComplete="off"
               />

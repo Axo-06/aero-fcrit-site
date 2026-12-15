@@ -1,5 +1,5 @@
 import { ROSTER } from "../../data/team.js";
-import { RECORD_STATS } from "../../data/achievements.js";
+import { PRIZE_HEADLINE, RECORD_STATS } from "../../data/achievements.js";
 import { CountUp } from "../ui/CountUp.jsx";
 import { Container } from "../ui/Container.jsx";
 import { RevealGroup, RevealItem } from "../ui/Reveal.jsx";
@@ -9,7 +9,8 @@ import { RevealGroup, RevealItem } from "../ui/Reveal.jsx";
 const STATS = [
   { value: ROSTER.length, label: "Active members", pad: 2 },
   { value: RECORD_STATS.air1, label: "First-place finishes", pad: 2 },
-  { value: RECORD_STATS.prize / 1000, label: "Prize money won", raw: true },
+  // counts up in tenths of a lakh, e.g. 45 → "₹4.5L+"
+  { value: Math.round(PRIZE_HEADLINE.lakh * 10), label: "Prize money won", raw: true },
   { value: RECORD_STATS.seasons, label: `Seasons competing, since ${RECORD_STATS.firstSeason}`, pad: 2 },
 ];
 
@@ -33,7 +34,7 @@ export default function CredibilityStrip() {
                 <CountUp
                   end={s.value}
                   pad={s.pad}
-                  format={s.raw ? (v) => `₹${(v / 100).toFixed(1)}L` : undefined}
+                  format={s.raw ? (v) => (v === Math.round(PRIZE_HEADLINE.lakh * 10) ? PRIZE_HEADLINE.text : `₹${(v / 10).toFixed(1)}L`) : undefined}
                 />
               </dd>
             </RevealItem>

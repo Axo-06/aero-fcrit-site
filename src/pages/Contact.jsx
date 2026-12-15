@@ -450,7 +450,7 @@ function ClubInfoPanel({ type }) {
 
 const SELECT_STYLE = {
   backgroundImage:
-    "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23afc0b6' stroke-width='1.2'><path d='M1 1l5 5 5-5'/></svg>\")",
+    "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23a9b6c8' stroke-width='1.2'><path d='M1 1l5 5 5-5'/></svg>\")",
 };
 
 function DynamicField({ field: f, value, onChange, onBlur, error }) {
@@ -464,7 +464,7 @@ function DynamicField({ field: f, value, onChange, onBlur, error }) {
             value={value}
             onChange={onChange}
             onBlur={onBlur}
-            className={cn(p.className, "appearance-none bg-[length:12px] bg-[right_1rem_center] bg-no-repeat pr-10", !value && "text-inkdim/70")}
+            className={cn(p.className, "appearance-none bg-[length:12px] bg-[right_1rem_center] bg-no-repeat pr-10", !value && "text-inkdim/80")}
             style={SELECT_STYLE}
           >
             <option value="" className="bg-hangardeep">Select…</option>
@@ -508,7 +508,7 @@ function Field({ label, error, hint, required, className, children }) {
             </span>
           )}
         </label>
-        {hint && <span className="font-mono text-micro text-inkdim/70 tabular">{hint}</span>}
+        {hint && <span className="font-mono text-micro text-inkdim/80 tabular">{hint}</span>}
       </div>
       {children({
         id,

@@ -4,11 +4,11 @@ import { EASE, inView } from "../../lib/motion.js";
 import { Section, SectionHeading } from "../ui/Section.jsx";
 import { RevealGroup, RevealItem } from "../ui/Reveal.jsx";
 
-export default function ProcessTimeline() {
+export default function ProcessTimeline({ index = "03" }) {
   return (
-    <Section space="lg" rule>
+    <Section space="lg">
       <SectionHeading
-        index="04"
+        index={index}
         label="Process"
         title="Concept to flight test"
         lede="A four-stage loop we run for every airframe, with a design review gate between each stage."
@@ -40,7 +40,7 @@ export default function ProcessTimeline() {
               <h3 className="mt-2 text-display-sm uppercase">{step.title}</h3>
               <p className="mt-3 max-w-[22rem] text-[0.94rem] leading-relaxed text-inkdim">{step.text}</p>
               {i < PROCESS.length - 1 && (
-                <span aria-hidden="true" className="absolute right-0 top-[3px] hidden font-mono text-[0.6rem] text-inkdim/50 md:block">
+                <span aria-hidden="true" className="absolute right-0 top-[3px] hidden font-mono text-[0.6rem] text-inkdim/80 md:block">
                   → GATE
                 </span>
               )}

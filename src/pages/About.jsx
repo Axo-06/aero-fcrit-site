@@ -1,4 +1,5 @@
 import { DIVISIONS, FACULTY, PRINCIPLES, SITE } from "../data/site.js";
+import { divisionBg, divisionText } from "../lib/division.js";
 import { usePageMeta } from "../lib/usePageMeta.js";
 import PageHeader from "../components/sections/PageHeader.jsx";
 import JoinCTA from "../components/sections/JoinCTA.jsx";
@@ -99,14 +100,15 @@ export default function About() {
         </RevealGroup>
       </Section>
 
-      <Section space="md" rule>
+      <Section space="md" rule id="divisions">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SectionHeading index="03" label="Divisions" title="Two specialised fleets" />
             <div className="grid gap-4 sm:grid-cols-2">
               {DIVISIONS.map((d) => (
-                <Card key={d.id} tone="deep" className="p-6">
-                  <p className="font-mono text-micro uppercase text-brass">{d.kind}</p>
+                <Card key={d.id} tone="deep" className="overflow-hidden p-6">
+                  <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-[2px] ${divisionBg(d.id)}`} />
+                  <p className={`font-mono text-micro uppercase ${divisionText(d.id)}`}>{d.kind}</p>
                   <h3 className="mt-3 text-display-sm uppercase">{d.name}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-inkdim">{d.text}</p>
                 </Card>

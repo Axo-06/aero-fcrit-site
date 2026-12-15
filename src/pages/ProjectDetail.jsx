@@ -14,6 +14,7 @@ import { SmartImage } from "../components/ui/SmartImage.jsx";
 import { Section, SectionHeading } from "../components/ui/Section.jsx";
 import { Reveal } from "../components/ui/Reveal.jsx";
 import CadViewer from "../components/cad/CadViewer.jsx";
+import { divisionOf } from "../lib/division.js";
 import NotFound from "./NotFound.jsx";
 
 const CATEGORY_TO_GALLERY = { "Fixed-Wing": "builds", Multirotor: "builds", VTOL: "builds" };
@@ -45,6 +46,7 @@ export default function ProjectDetail() {
     <>
       <PageHeader index={project.category.toUpperCase()} label={project.team} title={project.name} lede={project.summary}>
         <div className="flex flex-wrap gap-2">
+          <Badge tone={divisionOf(project.team) || "cyan"}>{project.team}</Badge>
           <Badge tone="cyan">{project.category}</Badge>
           <Badge dot={project.status === "Competition winner" ? "brass" : "cyan"}>{project.status}</Badge>
           <Badge>{project.year}</Badge>
@@ -88,7 +90,7 @@ export default function ProjectDetail() {
               title="Inspect the airframe"
               lede={
                 project.modelUrl
-                  ? "Orbit, zoom and pan the design model. Switch to wireframe to see the structure, or go fullscreen."
+                  ? "Drag to rotate the design model in any direction: over the top, under the belly, nose to tail. Zoom, pan, switch to wireframe, or go fullscreen."
                   : "An interactive 3D model will appear here once the team publishes this airframe's CAD export."
               }
               className="md:mb-0 md:flex-col md:items-start"

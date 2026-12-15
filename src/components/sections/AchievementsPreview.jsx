@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { HIGHLIGHTS, RECORD_STATS, formatINR } from "../../data/achievements.js";
+import { HIGHLIGHTS, PRIZE_HEADLINE, RECORD_STATS } from "../../data/achievements.js";
+import { divisionText } from "../../lib/division.js";
 import { Badge } from "../ui/Badge.jsx";
 import { Button } from "../ui/Button.jsx";
 import { Card } from "../ui/Card.jsx";
@@ -8,14 +9,14 @@ import { SmartImage } from "../ui/SmartImage.jsx";
 import { Section, SectionHeading } from "../ui/Section.jsx";
 import { Reveal, RevealGroup, RevealItem } from "../ui/Reveal.jsx";
 
-export default function AchievementsPreview() {
+export default function AchievementsPreview({ index = "05" }) {
   return (
     <Section space="lg">
       <SectionHeading
-        index="06"
+        index={index}
         label="Flight record"
         title="National results"
-        lede={`${RECORD_STATS.entries} recorded results across ${RECORD_STATS.seasons} seasons at SAEISS DDC, ADDC, SAE AeroTHON and more, with ${formatINR(RECORD_STATS.prize)} in prize money.`}
+        lede={`${RECORD_STATS.entries} recorded results across ${RECORD_STATS.seasons} seasons at SAEISS DDC, ADDC, SAE AeroTHON and more, with ${PRIZE_HEADLINE.text} in prize money.`}
         action={
           <Button asChild variant="secondary">
             <Link to="/achievements">
@@ -50,7 +51,7 @@ export default function AchievementsPreview() {
               <div>
                 <h3 className="text-display-sm uppercase leading-tight">{h.title}</h3>
                 <p className="mt-1.5 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-inkdim">
-                  Team {h.team} · {h.category}
+                  <span className={divisionText(h.team)}>Team {h.team}</span> · {h.category}
                 </p>
               </div>
               <div className="col-start-2 flex flex-wrap gap-2 sm:col-start-3 sm:justify-end">

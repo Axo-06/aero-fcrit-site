@@ -91,8 +91,8 @@ export default function Hero() {
       </motion.div>
 
       {/* Grade: darken for legibility, keep the footage readable on the right */}
-      <div aria-hidden="true" className="absolute inset-0 -z-20 bg-[linear-gradient(90deg,rgba(12,26,23,0.92)_0%,rgba(12,26,23,0.72)_36%,rgba(12,26,23,0.12)_70%,rgba(12,26,23,0.25)_100%)]" />
-      <div aria-hidden="true" className="absolute inset-0 -z-20 bg-[linear-gradient(180deg,rgba(12,26,23,0.6)_0%,transparent_20%,transparent_62%,#122420_100%)]" />
+      <div aria-hidden="true" className="absolute inset-0 -z-20 bg-[linear-gradient(90deg,rgb(var(--c-hangardeep)/0.92)_0%,rgb(var(--c-hangardeep)/0.72)_36%,rgb(var(--c-hangardeep)/0.12)_70%,rgb(var(--c-hangardeep)/0.25)_100%)]" />
+      <div aria-hidden="true" className="absolute inset-0 -z-20 bg-[linear-gradient(180deg,rgb(var(--c-hangardeep)/0.6)_0%,transparent_20%,transparent_62%,rgb(var(--c-hangar))_100%)]" />
       <motion.div aria-hidden="true" style={{ y: gridY }} className="bg-blueprint absolute inset-x-0 -top-[10%] -z-10 h-[130%] opacity-40 mask-fade-y" />
 
       <Container className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
@@ -166,7 +166,7 @@ export default function Hero() {
                 ["Base", "Vashi"],
               ].map(([k, v]) => (
                 <div key={k}>
-                  <dt className="font-mono text-micro uppercase text-inkdim/70">{k}</dt>
+                  <dt className="font-mono text-micro uppercase text-inkdim/80">{k}</dt>
                   <dd className="mt-1 font-mono text-[0.8rem] text-ink">{v}</dd>
                 </div>
               ))}
@@ -190,9 +190,9 @@ export default function Hero() {
       {/* Coordinates + scroll cue */}
       <div className="pointer-events-none absolute bottom-6 left-0 right-0 hidden md:block">
         <Container className="flex items-end justify-between">
-          <motion.p {...rise(1)} className="label text-inkdim/70">{SITE.coords}</motion.p>
+          <motion.p {...rise(1)} className="label text-inkdim/80">{SITE.coords}</motion.p>
           <motion.div {...rise(1.1)} className="flex items-center gap-3">
-            <span className="label text-inkdim/70">Scroll</span>
+            <span className="label text-inkdim/80">Scroll</span>
             <span className="relative h-10 w-px overflow-hidden bg-hairline">
               <motion.span
                 className="absolute inset-x-0 top-0 h-1/2 bg-brass"

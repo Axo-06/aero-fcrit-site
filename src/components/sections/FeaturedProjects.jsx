@@ -6,12 +6,12 @@ import { Section, SectionHeading } from "../ui/Section.jsx";
 import { RevealGroup, RevealItem } from "../ui/Reveal.jsx";
 import ProjectCard from "./ProjectCard.jsx";
 
-export default function FeaturedProjects() {
+export default function FeaturedProjects({ index = "02" }) {
   const featured = PROJECTS.filter((p) => p.featured).slice(0, 3);
   return (
     <Section space="lg" tone="deep" rule>
       <SectionHeading
-        index="02"
+        index={index}
         label="The fleet"
         title="Airframes we've flown"
         lede="Competition aircraft and research platforms, each with a spec sheet and build record."

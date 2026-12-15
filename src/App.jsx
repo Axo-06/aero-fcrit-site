@@ -22,6 +22,8 @@ const FAQ = lazy(() => import("./pages/FAQ.jsx"));
 const Contact = lazy(() => import("./pages/Contact.jsx"));
 const Blog = lazy(() => import("./pages/Blog.jsx"));
 const BlogPost = lazy(() => import("./pages/BlogPost.jsx"));
+// Design review only: palette switcher over the full proposed homepage (noindex, not linked)
+const ThemePreview = lazy(() => import("./pages/ThemePreview.jsx"));
 const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 
 function RouteFallback() {
@@ -77,6 +79,7 @@ function AnimatedRoutes() {
             <Route path="/faq" element={<FAQ />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="/theme-preview" element={<ThemePreview />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/join" element={<Navigate to="/contact?type=general" replace />} />
             <Route path="*" element={<NotFound />} />

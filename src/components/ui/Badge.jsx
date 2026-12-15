@@ -9,6 +9,8 @@ export const badgeVariants = cva(
         default: "border-hairlinestrong bg-white/[0.03] text-inkdim",
         cyan: "border-linecyan/30 bg-linecyan/[0.07] text-linecyan",
         brass: "border-brass/35 bg-brass/[0.08] text-brass",
+        garuda: "border-garuda/35 bg-garuda/[0.08] text-garuda",
+        thestral: "border-thestral/35 bg-thestral/[0.08] text-thestral",
         solid: "border-transparent bg-brass text-hangardeep",
       },
       size: { sm: "px-2 py-1", md: "px-2.5 py-1.5" },

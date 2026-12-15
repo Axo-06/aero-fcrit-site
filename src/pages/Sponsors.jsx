@@ -73,7 +73,7 @@ export default function Sponsors() {
             if (!s) {
               return (
                 <div key={i} className="flex h-32 items-center justify-center bg-hangardeep bg-blueprint-fine p-6">
-                  <span className="font-mono text-micro uppercase text-inkdim/60">Your logo here</span>
+                  <span className="font-mono text-micro uppercase text-inkdim/80">Your logo here</span>
                 </div>
               );
             }

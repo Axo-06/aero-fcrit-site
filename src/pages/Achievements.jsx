@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { RECORDS, formatINR, parsePrize } from "../data/achievements.js";
+import { divisionText } from "../lib/division.js";
+import { PRIZE_HEADLINE, RECORDS, formatINR, parsePrize } from "../data/achievements.js";
 import { useImageStatus } from "../lib/image.js";
 import { EASE } from "../lib/motion.js";
 import { usePageMeta } from "../lib/usePageMeta.js";
@@ -38,10 +39,16 @@ export default function Achievements() {
     return [
       { label: "Results recorded", end: all.length, pad: 2 },
       { label: "Major victories", end: all.filter((e) => e.isMajorVictory).length, pad: 2 },
-      { label: "Prize money", end: all.reduce((s, e) => s + parsePrize(e.prize), 0), format: formatINR },
+      team === "all"
+        ? {
+            label: "Prize money",
+            end: Math.round(PRIZE_HEADLINE.lakh * 10),
+            format: (v) => (v === Math.round(PRIZE_HEADLINE.lakh * 10) ? PRIZE_HEADLINE.text : `₹${(v / 10).toFixed(1)}L`),
+          }
+        : { label: "Prize money", end: all.reduce((s, e) => s + parsePrize(e.prize), 0), format: formatINR },
       { label: "Seasons", end: years.length, pad: 2 },
     ];
-  }, [years]);
+  }, [years, team]);
 
   return (
     <>
@@ -121,7 +128,7 @@ function ResultCard({ entry: e, year }) {
       <div className={hasImg ? "grid sm:grid-cols-[1fr_16rem]" : ""}>
         <div className="p-5 md:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="font-mono text-micro uppercase text-linecyan">
+            <p className={`font-mono text-micro uppercase ${divisionText(e.team)}`}>
               Team {e.team} <span className="text-inkdim">/ {e.category}</span>
             </p>
             <Badge tone={e.isMajorVictory ? "solid" : "default"} className="whitespace-normal">{e.rank}</Badge>

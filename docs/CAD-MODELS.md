@@ -1,33 +1,52 @@
 # 3D CAD models
 
-Drop web-ready 3D files into `public/models/`, then point a project at them in `src/data/projects.js`:
+Each project page has a free-orbit 3D viewer: drag to rotate in **any** direction (over the
+top, under the belly, nose to tail, no angle locks), right-drag / two-finger drag to pan,
+scroll / pinch to zoom, with inertia. Toolbar: Reset View, Auto-Rotate (off by default;
+any drag switches it off), Wireframe / Solid, Fullscreen.
+Keyboard (click the viewer first): arrows rotate, Shift + arrows pan, + / - zoom.
+
+## The two division models
+
+| Division | Project | File to add |
+| --- | --- | --- |
+| Team Thestral (multirotor) | AeroTHON 2026 | `public/models/thestral.glb` |
+| Team Garuda (fixed-wing) | DDC 2026 Fixed-Wing | `public/models/garuda.glb` |
+
+Both are already wired in `src/data/projects.js`. **Until a file exists, the page shows the
+cover photo with "CAD model in preparation"** and a clearly labelled placeholder preview, so
+nothing breaks. Drop the file in, push, and the real model appears.
+
+## Using a different file type or another project
+
+In `src/data/projects.js`, on the project:
 
 ```js
-modelUrl: "/models/thestral-aerothon-2026.glb",
-modelUpAxis: "z",          // only if it loads lying on its side (common for STL from CAD)
-modelCaption: "Fusion 360 assembly, simplified for web",
+modelUrl: "/models/garuda.stl",   // .glb (best) · .gltf · .stl · .obj
+modelUpAxis: "z",                 // set for CAD exports that load lying on their side
+modelRotation: [0, 180, 0],       // optional extra turn in degrees [x, y, z], e.g. if the nose faces backwards
+modelCaption: "Fusion 360 assembly, simplified for web",   // optional line under the viewer
 ```
 
-The project page picks it up automatically: orbit / zoom / pan, reset view,
-auto-rotate, wireframe and fullscreen. Projects with `modelUrl: null` show the
-cover image and a "CAD model in preparation" note instead.
+**Orientation:** glTF/GLB is Y-up and usually loads correctly. SolidWorks, Fusion 360 and
+Onshape STL/OBJ exports are normally **Z-up**, so add `modelUpAxis: "z"`. If the nose then
+points the wrong way, use `modelRotation` (90 / 180 / 270 around Y). The viewer centres the
+model, sits it on the grid and frames the camera automatically; units don't matter.
 
 ## Formats
 
-| Format | Use it for |
+| Format | Notes |
 | --- | --- |
-| `.glb` (preferred) | One file, keeps colours/materials, smallest. |
-| `.gltf` | Works, but keep any `.bin` / textures next to it with the same relative paths. |
-| `.stl` | Fine for single parts or small assemblies. No colours; shown in a neutral grey. |
+| `.glb` (preferred) | One file, keeps colours/materials, smallest. Meshopt compression supported. |
+| `.gltf` | Keep any `.bin` / textures next to it with the same relative paths. |
+| `.stl` | Single parts or simple assemblies. No colours; shown in neutral grey. |
+| `.obj` | Geometry only (an `.mtl` is ignored); shown in neutral grey. |
 
 ## Keep it light (aim for < 5 MB, ideally < 2 MB)
 
-1. Export from SolidWorks / Fusion 360 / Onshape as STEP, then convert to GLB
-   (e.g. Blender: *File → Import STEP/STL → File → Export glTF 2.0 (.glb)*).
-2. Remove fasteners, internal wiring and anything not visible from outside.
-3. Reduce triangles (Blender *Decimate* modifier at 0.2–0.5 is usually invisible).
-4. Optional: `npx @gltf-transform/cli optimize in.glb out.glb --compress meshopt`
-   gives big savings. (Draco compression is **not** enabled in the viewer; use meshopt
-   or none.)
-
-Units don't matter: the viewer centres and scales every model to fit.
+1. Export STEP from CAD, then convert to GLB (e.g. Blender: *File → Import → STL/OBJ*, or the
+   STEP importer add-on → *File → Export → glTF 2.0 (.glb)*).
+2. Delete fasteners, wiring and hidden internals.
+3. Reduce triangles (Blender *Decimate* modifier 0.2–0.5 is usually invisible).
+4. Optional: `npx @gltf-transform/cli optimize in.glb out.glb --compress meshopt`.
+   (Draco compression is not enabled in the viewer; use meshopt or none.)

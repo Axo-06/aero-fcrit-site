@@ -33,4 +33,4 @@ export function formatDate(d) {
   return date.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 }
 
-export const categoryTone = (c) => (c === "Team Garuda" || c === "Team Thestral" ? "brass" : "cyan");
+export const categoryTone = (c) => (c === "Team Garuda" ? "garuda" : c === "Team Thestral" ? "thestral" : "cyan");

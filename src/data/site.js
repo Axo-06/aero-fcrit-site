@@ -75,30 +75,6 @@ export const DIVISIONS = [
   },
 ];
 
-// Division Inspector (home page): which airframe represents each division, and
-// which spec-sheet rows to show. Values are read live from src/data/projects.js,
-// so editing a project's spec sheet updates the inspector too.
-//   compare: shared metrics drawn as bars across both divisions ({ id, label, spec: { garuda, thestral } })
-export const INSPECTOR = {
-  garuda: {
-    flagship: "garuda-ddc-2026-fixed-wing",
-    role: "Fixed-wing endurance",
-    mission: "Lift-efficient airframes that carry payload over distance: long-span wings, stable low-speed handling and structures that survive hard landings.",
-    systems: ["Configuration", "Airfoil", "Propulsion", "Construction"],
-  },
-  thestral: {
-    flagship: "thestral-aerothon-2026-quadrotor",
-    role: "Multirotor autonomy",
-    mission: "Precision hover and autonomous missions: tuned flight control, onboard compute for vision, and payload delivery in tight spaces.",
-    systems: ["Motors", "Battery", "Flight controller", "Companion computer", "Sensing"],
-  },
-  compare: [
-    { id: "size", label: "Span / frame", spec: { garuda: "Wingspan", thestral: "Motor-to-motor" } },
-    { id: "mass", label: "Take-off mass", spec: { garuda: "MTOW", thestral: "All-up weight" } },
-    { id: "endurance", label: "Endurance", spec: { garuda: "Endurance", thestral: "Endurance" } },
-  ],
-};
-
 export const CAPABILITIES = [
   {
     index: "01",

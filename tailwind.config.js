@@ -5,6 +5,9 @@
 const NOISE_SVG =
   "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")";
 
+// Tailwind colour backed by a CSS variable, with opacity-modifier support (bg-panel/70)
+const c = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
+
 export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
@@ -14,21 +17,25 @@ export default {
       screens: { "2xl": "1320px" },
     },
     extend: {
+      // Colours are CSS variables (space-separated RGB channels, defined in
+      // src/index.css :root) so the palette can be swapped at runtime, e.g. by
+      // /theme-preview. The :root defaults are the live "Hangar" palette.
       colors: {
-        // Existing identity (unchanged)
-        ink: "#f1ecdd",
-        inkdim: "#afc0b6",
-        hangar: "#122420",
-        hangardeep: "#0c1a17",
-        linecyan: "#7fc8be",
-        brass: "#ce9e52",
-        signal: "#e2572b",
-        panel: "#1a342c",
-        // One added, lighter surface tier for raised cards / hover states
-        panelhi: "#213f36",
+        ink: c("ink"),
+        inkdim: c("inkdim"),
+        hangar: c("hangar"),
+        hangardeep: c("hangardeep"),
+        linecyan: c("linecyan"),
+        brass: c("brass"),
+        signal: c("signal"),
+        panel: c("panel"),
+        panelhi: c("panelhi"),
+        // Division accents (Team Garuda / Team Thestral)
+        garuda: c("garuda"),
+        thestral: c("thestral"),
         // Hairline helpers (ink at low alpha)
-        hairline: "rgba(241, 236, 221, 0.10)",
-        hairlinestrong: "rgba(241, 236, 221, 0.18)",
+        hairline: "rgb(var(--c-ink) / 0.10)",
+        hairlinestrong: "rgb(var(--c-ink) / 0.18)",
       },
       fontFamily: {
         body: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
@@ -60,17 +67,17 @@ export default {
         gloss: "inset 0 1px 0 rgba(255,255,255,0.06)",
         "gloss-lg": "inset 0 1px 0 rgba(255,255,255,0.08), 0 1px 0 rgba(0,0,0,0.35), 0 24px 48px -24px rgba(0,0,0,0.55)",
         lift: "inset 0 1px 0 rgba(255,255,255,0.08), 0 18px 40px -20px rgba(0,0,0,0.7)",
-        brass: "inset 0 1px 0 rgba(255,255,255,0.28), 0 8px 24px -10px rgba(206,158,82,0.55)",
-        focus: "0 0 0 2px #0c1a17, 0 0 0 4px #7fc8be",
+        brass: "inset 0 1px 0 rgba(255,255,255,0.28), 0 8px 24px -10px rgb(var(--c-brass) / 0.55)",
+        focus: "0 0 0 2px rgb(var(--c-hangardeep)), 0 0 0 4px rgb(var(--c-linecyan))",
       },
       backgroundImage: {
         noise: NOISE_SVG,
-        grid: "linear-gradient(to right, rgba(127,200,190,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(127,200,190,0.07) 1px, transparent 1px)",
+        grid: "linear-gradient(to right, rgb(var(--c-linecyan) / 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgb(var(--c-linecyan) / 0.07) 1px, transparent 1px)",
         "grid-fine":
-          "linear-gradient(to right, rgba(127,200,190,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(127,200,190,0.045) 1px, transparent 1px)",
+          "linear-gradient(to right, rgb(var(--c-linecyan) / 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgb(var(--c-linecyan) / 0.045) 1px, transparent 1px)",
         specular: "linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.0) 38%)",
-        "specular-brass": "linear-gradient(180deg, #ddb46f 0%, #ce9e52 55%, #b98a42 100%)",
-        vignette: "radial-gradient(ellipse at 50% 0%, rgba(127,200,190,0.08), transparent 60%)",
+        "specular-brass": "linear-gradient(180deg, rgb(var(--c-brass-hi)) 0%, rgb(var(--c-brass)) 55%, rgb(var(--c-brass-lo)) 100%)",
+        vignette: "radial-gradient(ellipse at 50% 0%, rgb(var(--c-linecyan) / 0.08), transparent 60%)",
       },
       backgroundSize: {
         grid: "64px 64px",

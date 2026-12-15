@@ -12,11 +12,11 @@ const ICONS = {
   Research: <path d="M16 4 a12 12 0 1 0 0.01 0 M16 10 a6 6 0 1 0 0.01 0 M16 2 v6 M16 24 v6 M2 16 h6 M24 16 h6" />,
 };
 
-export default function Capabilities() {
+export default function Capabilities({ index = "01" }) {
   return (
     <Section space="lg">
       <SectionHeading
-        index="01"
+        index={index}
         label="Capabilities"
         title="From sketch to sortie"
         lede="Every airframe moves through the same disciplined loop. Students own each stage, from first sizing calculations to the last line of a flight log."
