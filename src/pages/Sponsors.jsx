@@ -8,7 +8,8 @@ import { Badge } from "../components/ui/Badge.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Card } from "../components/ui/Card.jsx";
 import { Section, SectionHeading } from "../components/ui/Section.jsx";
-import { RevealGroup, RevealItem } from "../components/ui/Reveal.jsx";
+import { Reveal, RevealGroup, RevealItem } from "../components/ui/Reveal.jsx";
+import SponsorLogos from "../components/sections/SponsorLogos.jsx";
 
 export default function Sponsors() {
   usePageMeta({
@@ -37,8 +38,21 @@ export default function Sponsors() {
         </div>
       </PageHeader>
 
-      <Section space="md">
-        <SectionHeading index="01" label="Tiers" title="Partnership tiers" />
+      <Section space="md" rule>
+        <SectionHeading
+          index="01"
+          label="Current partners"
+          title="Supported by"
+          lede="Companies that have backed our teams with components, software, manufacturing and funding."
+          action={<p className="label tabular">{String(SPONSORS.length).padStart(2, "0")} partners</p>}
+        />
+        <Reveal>
+          <SponsorLogos size="lg" className="border border-hairline" />
+        </Reveal>
+      </Section>
+
+      <Section space="md" rule>
+        <SectionHeading index="02" label="Tiers" title="Partnership tiers" />
         <RevealGroup className="grid items-start gap-4 lg:grid-cols-3">
           {SPONSOR_TIERS.map((t) => (
             <RevealItem key={t.name}>
@@ -66,35 +80,6 @@ export default function Sponsors() {
         </RevealGroup>
       </Section>
 
-      <Section space="md" tone="deep" rule>
-        <SectionHeading index="02" label="Current partners" title="Supported by" />
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[4px] border border-hairline bg-hairline sm:grid-cols-4">
-          {(SPONSORS.length ? SPONSORS : Array.from({ length: 4 }, () => null)).map((s, i) => {
-            if (!s) {
-              return (
-                <div key={i} className="flex h-32 items-center justify-center bg-hangardeep bg-blueprint-fine p-6">
-                  <span className="font-mono text-micro uppercase text-inkdim/80">Your logo here</span>
-                </div>
-              );
-            }
-
-            const image = (
-              <img src={s.logo} alt={s.name} className="max-h-12 w-auto opacity-80 transition-opacity hover:opacity-100" loading="lazy" />
-            );
-            const className = "flex h-32 items-center justify-center bg-hangardeep p-6 transition-colors hover:bg-panel";
-
-            return s.href ? (
-              <a key={s.name} href={s.href} target="_blank" rel="noreferrer" className={className}>
-                {image}
-              </a>
-            ) : (
-              <div key={s.name} className={className}>
-                {image}
-              </div>
-            );
-          })}
-        </div>
-      </Section>
     </>
   );
 }

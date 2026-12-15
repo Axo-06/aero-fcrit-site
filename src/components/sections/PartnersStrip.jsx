@@ -4,6 +4,7 @@ import { SPONSORS, SPONSOR_DECK, SPONSOR_TIERS } from "../../data/content.js";
 import { cn } from "../../lib/utils.js";
 import { Button } from "../ui/Button.jsx";
 import { Section, SectionHeading } from "../ui/Section.jsx";
+import SponsorLogos from "./SponsorLogos.jsx";
 
 /** Home: current partners (logo wall), deck download and the three sponsorship tiers. */
 export default function PartnersStrip({ index = "06" }) {
@@ -38,16 +39,7 @@ export default function PartnersStrip({ index = "06" }) {
         aria-label={`All ${SPONSORS.length} partners on the sponsors page`}
         className="group block rounded-[4px] border border-hairline transition-colors duration-500 hover:border-hairlinestrong"
       >
-        <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[4px] bg-hairline sm:grid-cols-4" >
-          {SPONSORS.map((s) => (
-            <li key={s.name} className="flex flex-col items-center justify-center gap-3 bg-hangar px-4 py-5 sm:px-6">
-              <span className="flex h-16 w-full max-w-[11rem] items-center justify-center rounded-[3px] bg-[#f4f6f9] px-4 py-2 shadow-gloss">
-                <img src={s.logo} alt={s.name} loading="lazy" decoding="async" className="max-h-11 max-w-full object-contain" />
-              </span>
-              <span className="text-center font-mono text-micro uppercase text-inkdim">{s.name}</span>
-            </li>
-          ))}
-        </ul>
+        <SponsorLogos />
       </Link>
       <p className="mt-4 flex justify-end">
         <Link to="/sponsors" className="label group inline-flex items-center gap-1.5 text-ink hover:text-brass">
