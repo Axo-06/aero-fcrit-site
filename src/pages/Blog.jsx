@@ -1,78 +1,118 @@
-// Blog.jsx
-// Reconstructed from the bundle's `P2` component. The bundle's own
-// copy here was placeholder content (marked as such), so this keeps
-// the same placeholder posts — swap in real write-ups when ready.
+import { useMemo } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowRight, PenLine } from "lucide-react";
+import { CATEGORIES, POSTS } from "../lib/blog.js";
+import { EASE } from "../lib/motion.js";
+import { usePageMeta } from "../lib/usePageMeta.js";
+import PageHeader from "../components/sections/PageHeader.jsx";
+import FilterBar from "../components/gallery/FilterBar.jsx";
+import BlogCard from "../components/blog/BlogCard.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Card } from "../components/ui/Card.jsx";
+import { Section } from "../components/ui/Section.jsx";
 
-import SectionHeader from "../components/SectionHeader.jsx";
-
-const FEATURED = {
-  title: "How we cut our drone build cycle from 6 weeks to 3",
-  excerpt:
-    "Placeholder featured post — replace with a real write-up of a recent build, decision, or lesson learned.",
-  tag: "Build log",
-  date: "Placeholder date",
-};
-
-const POSTS = [
-  { title: "Choosing a flight controller for a first UAV build", tag: "Avionics", date: "Placeholder date" },
-  { title: "Balsa vs. foam core: what we learned the hard way", tag: "Structures", date: "Placeholder date" },
-  { title: "Prepping for an inter-college flight competition", tag: "Events", date: "Placeholder date" },
-  { title: "A beginner guide to propeller pitch and diameter", tag: "Propulsion", date: "Placeholder date" },
-  { title: "What we would do differently on our next glider", tag: "Build log", date: "Placeholder date" },
-  { title: "Setting up a battery safety routine in the workshop", tag: "Safety", date: "Placeholder date" },
-];
+const ALL = "All";
+const toId = (c) => c.toLowerCase().replace(/\s+/g, "-");
 
 export default function Blog() {
+  usePageMeta({
+    title: "Aero Blog",
+    description: "Articles on aerospace, aviation, UAV technology, aeromodelling and club life from Aero FCRIT.",
+    path: "/blog",
+  });
+
+  const [params, setParams] = useSearchParams();
+  const active = CATEGORIES.find((c) => toId(c) === params.get("category")) || ALL;
+
+  const options = useMemo(
+    () => [
+      { id: ALL, label: "All", count: POSTS.length },
+      ...CATEGORIES.map((c) => ({ id: c, label: c, count: POSTS.filter((p) => p.category === c).length })),
+    ],
+    []
+  );
+
+  const filtered = active === ALL ? POSTS : POSTS.filter((p) => p.category === active);
+  const featured = active === ALL ? filtered.find((p) => p.featured) || filtered[0] : null;
+  const rest = featured ? filtered.filter((p) => p !== featured) : filtered;
+
+  const setCategory = (c) => {
+    const next = new URLSearchParams(params);
+    if (c === ALL) next.delete("category");
+    else next.set("category", toId(c));
+    setParams(next, { replace: true });
+  };
+
   return (
     <>
-      <SectionHeader
-        eyebrow="Club Blog"
-        title="Build logs & write-ups"
-        description="Placeholder posts — swap in real build logs, lessons learned, and behind-the-scenes write-ups."
+      <PageHeader
+        index="06"
+        label="Aero Blog"
+        title={["Notes from", "the hangar"]}
+        lede="Aerospace, aviation and UAV engineering, explained by the students who design, build and fly them."
       />
-      <section className="py-16">
-        <div className="max-w-[1180px] mx-auto px-5 sm:px-7">
-          <a
-            href="#"
-            className="group block rounded border border-ink/10 bg-panel p-8 sm:p-10 hover:border-brass/50 transition-colors mb-12"
-          >
-            <span className="font-mono text-[0.7rem] tracking-wider uppercase text-signal">
-              {FEATURED.tag} · {FEATURED.date}
-            </span>
-            <h2 className="font-display font-extrabold uppercase text-2xl sm:text-3xl mt-3 mb-3 max-w-2xl">
-              {FEATURED.title}
-            </h2>
-            <p className="text-inkdim max-w-xl">{FEATURED.excerpt}</p>
-            <span className="inline-block mt-6 font-mono text-[0.72rem] uppercase tracking-wider text-brass group-hover:translate-x-1 transition-transform">
-              Read post →
-            </span>
-          </a>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {POSTS.map((p) => (
-              <a
-                key={p.title}
-                href="#"
-                className="group flex flex-col rounded border border-ink/10 bg-hangardeep p-6 hover:border-brass/50 transition-colors"
+      <Section space="md">
+        {POSTS.length === 0 ? (
+          <EmptyState />
+        ) : (
+          <>
+            <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <FilterBar options={options} value={active} onChange={setCategory} label="Filter articles by category" id="blog" />
+              <p className="label tabular" aria-live="polite">
+                {String(filtered.length).padStart(2, "0")} {filtered.length === 1 ? "article" : "articles"}
+              </p>
+            </div>
+
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={active}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.45, ease: EASE }}
               >
-                <span className="font-mono text-[0.66rem] tracking-wider uppercase text-linecyan mb-3">
-                  {p.tag} · {p.date}
-                </span>
-                <h3 className="font-display font-bold uppercase text-lg leading-snug mb-4 flex-1">{p.title}</h3>
-                <span className="font-mono text-[0.68rem] uppercase tracking-wider text-brass group-hover:translate-x-1 transition-transform">
-                  Read post →
-                </span>
-              </a>
-            ))}
-          </div>
-
-          <p className="font-mono text-[0.72rem] text-inkdim mt-10">
-            <span className="text-signal">⚠ </span>
-            Placeholder posts link nowhere yet — connect this page to your CMS or markdown source
-            when you have real content.
-          </p>
-        </div>
-      </section>
+                {featured && <BlogCard post={featured} feature priority className="mb-5" />}
+                {rest.length > 0 && (
+                  <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    {rest.map((p) => (
+                      <BlogCard key={p.slug} post={p} />
+                    ))}
+                  </div>
+                )}
+                {filtered.length === 0 && (
+                  <Card tone="deep" className="p-10 text-center">
+                    <p className="label">No {active} articles yet</p>
+                    <Button variant="secondary" className="mt-6" onClick={() => setCategory(ALL)}>
+                      Show all articles
+                    </Button>
+                  </Card>
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </>
+        )}
+      </Section>
     </>
+  );
+}
+
+function EmptyState() {
+  return (
+    <Card tone="deep" marks className="mx-auto max-w-2xl p-10 text-center md:p-14">
+      <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-linecyan/40 text-linecyan">
+        <PenLine size={20} strokeWidth={1.5} aria-hidden="true" />
+      </span>
+      <h2 className="mt-6 text-display-md uppercase">First articles are on the way</h2>
+      <p className="mx-auto mt-3 max-w-md text-inkdim">
+        The team is writing up aerodynamics explainers, build stories and competition notes. Check back soon.
+      </p>
+      <Button asChild variant="secondary" className="mt-8">
+        <Link to="/projects">
+          Explore the fleet <ArrowRight size={15} strokeWidth={1.5} />
+        </Link>
+      </Button>
+    </Card>
   );
 }

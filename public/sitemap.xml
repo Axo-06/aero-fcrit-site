@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- REPLACE https://aerofcrit.vercel.app with the production domain -->
+<!-- REPLACE https://aerofcrit.vercel.app with the production domain.
+     /blog and every published post URL are appended automatically at build time (vite-plugin-blog.js). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://aerofcrit.vercel.app/</loc></url>
   <url><loc>https://aerofcrit.vercel.app/projects</loc></url>
@@ -14,6 +15,5 @@
   <url><loc>https://aerofcrit.vercel.app/projects/thestral-aerothon-2026-quadrotor</loc></url>
   <url><loc>https://aerofcrit.vercel.app/projects/garuda-ddc-2026-fixed-wing</loc></url>
   <url><loc>https://aerofcrit.vercel.app/projects/garuda-twin-boom-airframe</loc></url>
-  <url><loc>https://aerofcrit.vercel.app/projects/thestral-tilt-vtol</loc></url>
   <url><loc>https://aerofcrit.vercel.app/projects/thestral-addc-quadrotor</loc></url>
 </urlset>

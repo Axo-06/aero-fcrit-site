@@ -1,8 +1,12 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import { CONTACT, NAV, NAV_SECONDARY, SITE, DIVISIONS } from "../../data/site.js";
+import { CONTACT, NAV as NAV_ALL, NAV_SECONDARY, SITE, DIVISIONS } from "../../data/site.js";
+import { HAS_POSTS } from "../../lib/blog.js";
 import { Container } from "../ui/Container.jsx";
 import { Logo } from "./Logo.jsx";
+
+const NAV = NAV_ALL.filter((n) => !n.requiresPosts || HAS_POSTS);
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -18,7 +22,7 @@ export default function Footer() {
               {" "}
               {DIVISIONS.map((d) => d.name).join(" and ")}.
             </p>
-            <p className="label mt-8 text-linecyan/80">{SITE.coords}</p>
+            <p className="label mt-8 text-linecyan/80">{SITE.instituteShort}</p>
           </div>
 
           <nav aria-label="Footer" className="grid grid-cols-2 gap-8 md:col-span-4">
@@ -81,9 +85,50 @@ export default function Footer() {
 
         <div className="flex flex-col gap-3 border-t border-hairline py-6 text-xs text-inkdim/80 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} {SITE.name}. Student-run since {SITE.founded}.</p>
-          <p className="font-mono uppercase tracking-[0.14em]">{SITE.instituteShort}</p>
+          <StatusStrip />
         </div>
       </Container>
     </footer>
+  );
+}
+
+/** Footer telemetry: status light, campus coordinates and local (IST) time. The clock only ticks while visible. */
+function StatusStrip() {
+  const ref = useRef(null);
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+    let timer = null;
+    const tick = () => setTime(fmt.format(new Date()));
+    const io = new IntersectionObserver(([e]) => {
+      clearInterval(timer);
+      if (e.isIntersecting) {
+        tick();
+        timer = setInterval(tick, 1000);
+      }
+    });
+    if (ref.current) io.observe(ref.current);
+    return () => {
+      io.disconnect();
+      clearInterval(timer);
+    };
+  }, []);
+  return (
+    <p ref={ref} className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono uppercase tracking-[0.14em]">
+      <span className="inline-flex items-center gap-2 text-ink/80">
+        <span aria-hidden="true" className="relative flex h-1.5 w-1.5">
+          <span className="absolute inset-0 animate-ping rounded-full bg-linecyan/60 motion-reduce:hidden" />
+          <span className="relative h-1.5 w-1.5 rounded-full bg-linecyan" />
+        </span>
+        Hangar online
+      </span>
+      <span>
+        <span className="sr-only">Campus coordinates </span>
+        {SITE.coords}
+      </span>
+      <span className="tabular">
+        <abbr title="India Standard Time (Navi Mumbai)" className="no-underline">IST</abbr> {time || "--:--:--"}
+      </span>
+    </p>
   );
 }

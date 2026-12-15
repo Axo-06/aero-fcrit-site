@@ -13,6 +13,7 @@ import { Container } from "../components/ui/Container.jsx";
 import { SmartImage } from "../components/ui/SmartImage.jsx";
 import { Section, SectionHeading } from "../components/ui/Section.jsx";
 import { Reveal } from "../components/ui/Reveal.jsx";
+import CadViewer from "../components/cad/CadViewer.jsx";
 import NotFound from "./NotFound.jsx";
 
 const CATEGORY_TO_GALLERY = { "Fixed-Wing": "builds", Multirotor: "builds", VTOL: "builds" };
@@ -78,11 +79,32 @@ export default function ProjectDetail() {
         </div>
       </Section>
 
+      <Section space="md" rule id="cad">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <SectionHeading
+              index="01"
+              label="CAD model"
+              title="Inspect the airframe"
+              lede={
+                project.modelUrl
+                  ? "Orbit, zoom and pan the design model. Switch to wireframe to see the structure, or go fullscreen."
+                  : "An interactive 3D model will appear here once the team publishes this airframe's CAD export."
+              }
+              className="md:mb-0 md:flex-col md:items-start"
+            />
+          </div>
+          <Reveal className="lg:col-span-8">
+            <CadViewer project={project} />
+          </Reveal>
+        </div>
+      </Section>
+
       {project.description?.length > 0 && (
         <Section space="md" rule>
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <SectionHeading index="01" label="Overview" title="About this airframe" className="md:mb-0" />
+              <SectionHeading index="02" label="Overview" title="About this airframe" className="md:mb-0" />
             </div>
             <Reveal className="lg:col-span-8">
               <div className="prose-aero max-w-prose text-[1.02rem]">
@@ -106,7 +128,7 @@ export default function ProjectDetail() {
       )}
 
       <Section space="md" rule>
-        <SectionHeading index="02" label="Build log" title="Photos" lede="Select a photo to view it full screen." />
+        <SectionHeading index="03" label="Build log" title="Photos" lede="Select a photo to view it full screen." />
         <GalleryGrid items={items} onOpen={(it) => setIndex(items.findIndex((x) => x.id === it.id))} scope="p" dense={false} />
         <Lightbox items={items} index={index} onIndexChange={setIndex} onClose={() => setIndex(null)} scope="p" />
       </Section>

@@ -29,7 +29,7 @@ export default function JoinCTA() {
               <div className="flex flex-col gap-3 sm:flex-row md:col-span-4 md:flex-col md:items-stretch">
                 <Magnetic className="flex">
                   <Button asChild size="lg" className="w-full">
-                    <Link to="/contact">
+                    <Link to="/contact?type=general">
                       Apply to join <ArrowRight size={16} strokeWidth={1.5} />
                     </Link>
                   </Button>

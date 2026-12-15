@@ -4,6 +4,7 @@
 // Deployed automatically at POST /api/contact.
 
 import nodemailer from "nodemailer";
+import { buildContactEmail } from "./_lib/contactEmail.js";
 
 // Reused across warm invocations of the same function instance.
 let transporter;
@@ -70,24 +71,6 @@ function isRateLimited(ip) {
   return timestamps.length > MAX_PER_WINDOW;
 }
 
-function escapeHtml(str = "") {
-  return str
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-}
-
-// Strips CR/LF and other control characters so user input can never
-// inject extra headers (e.g. "Bcc:") into the outgoing email.
-function sanitizeHeaderValue(str = "") {
-  return String(str)
-    .replace(/[\r\n]+/g, " ")
-    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "")
-    .trim();
-}
-
 export default async function handler(req, res) {
   if (!applyCors(req, res)) {
     return res.status(403).json({ error: "Origin not allowed." });
@@ -111,48 +94,13 @@ export default async function handler(req, res) {
       return res.status(429).json({ error: "Too many submissions. Please try again later." });
     }
 
-    let { name, email, subject, message, company } = req.body || {};
-
-    // Honeypot — hidden field real users never fill in.
-    if (company) {
-      return res.status(200).json({ ok: true });
-    }
-
-    if (!name || !email || !message) {
-      return res.status(400).json({ error: "Name, email, and message are required." });
-    }
-    if (name.length > 200 || (subject && subject.length > 200)) {
-      return res.status(400).json({ error: "Input is too long." });
-    }
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(email)) {
-      return res.status(400).json({ error: "Please provide a valid email address." });
-    }
-    if (message.length > 5000) {
-      return res.status(400).json({ error: "Message is too long." });
-    }
-
-    // Sanitize anything that lands in a header.
-    name = sanitizeHeaderValue(name);
-    subject = subject ? sanitizeHeaderValue(subject) : subject;
+    const result = buildContactEmail(req.body || {});
+    if (result.honeypot) return res.status(200).json({ ok: true });
+    if (result.error) return res.status(result.status).json({ error: result.error });
 
     await getTransporter().sendMail({
       from: `"Aero FCRIT Website" <${process.env.SMTP_USER}>`,
-      to: "aerofcrit0@gmail.com",
-      replyTo: email,
-      subject: `[Contact Form] ${subject?.slice(0, 120) || "New message from " + name}`,
-      text:
-        `New contact form submission\n\n` +
-        `Name: ${name}\n` +
-        `Email: ${email}\n` +
-        `Subject: ${subject || "(none)"}\n\n` +
-        `Message:\n${message}`,
-      html:
-        `<h2>New contact form submission</h2>` +
-        `<p><strong>Name:</strong> ${escapeHtml(name)}</p>` +
-        `<p><strong>Email:</strong> ${escapeHtml(email)}</p>` +
-        `<p><strong>Subject:</strong> ${escapeHtml(subject || "(none)")}</p>` +
-        `<p><strong>Message:</strong><br/>${escapeHtml(message).replace(/\n/g, "<br/>")}</p>`,
+      ...result.mail,
     });
 
     return res.status(200).json({ ok: true });

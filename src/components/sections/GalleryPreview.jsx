@@ -13,7 +13,7 @@ export default function GalleryPreview() {
   return (
     <Section space="lg" tone="deep" rule>
       <SectionHeading
-        index="04"
+        index="05"
         label="Gallery"
         title="On the field"
         lede="Builds, flight tests and competition days."

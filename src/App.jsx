@@ -1,10 +1,12 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AnimatePresence, MotionConfig } from "motion/react";
 import Navbar from "./components/layout/Navbar.jsx";
 import Footer from "./components/layout/Footer.jsx";
 import PageTransition from "./components/layout/PageTransition.jsx";
 import ScrollProgress from "./components/layout/ScrollProgress.jsx";
+import CommandPalette from "./components/command/CommandPalette.jsx";
+import { Toaster } from "./components/ui/Toast.jsx";
 import { EASE } from "./lib/motion.js";
 
 const Home = lazy(() => import("./pages/Home.jsx"));
@@ -18,6 +20,8 @@ const Sponsors = lazy(() => import("./pages/Sponsors.jsx"));
 const News = lazy(() => import("./pages/News.jsx"));
 const FAQ = lazy(() => import("./pages/FAQ.jsx"));
 const Contact = lazy(() => import("./pages/Contact.jsx"));
+const Blog = lazy(() => import("./pages/Blog.jsx"));
+const BlogPost = lazy(() => import("./pages/BlogPost.jsx"));
 const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 
 function RouteFallback() {
@@ -28,10 +32,35 @@ function RouteFallback() {
   );
 }
 
+/** After a route change, scroll to #hash targets (e.g. /projects/x#cad) once the page has rendered. */
+function useHashScroll(location) {
+  useEffect(() => {
+    if (!location.hash) return;
+    const id = decodeURIComponent(location.hash.slice(1));
+    let tries = 0;
+    let timer;
+    // wait for the outgoing page's exit animation (0.25s) so we don't match an element on the old page
+    const start = setTimeout(() => {
+      timer = setInterval(() => {
+        const el = document.getElementById(id);
+        if (el || ++tries > 30) {
+          clearInterval(timer);
+          el?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        }
+      }, 100);
+    }, 350);
+    return () => {
+      clearTimeout(start);
+      clearInterval(timer);
+    };
+  }, [location.key, location.hash]);
+}
+
 function AnimatedRoutes() {
   const location = useLocation();
+  useHashScroll(location);
   return (
-    <AnimatePresence mode="wait" initial={false} onExitComplete={() => window.scrollTo(0, 0)}>
+    <AnimatePresence mode="wait" initial={false} onExitComplete={() => !window.location.hash && window.scrollTo(0, 0)}>
       <PageTransition key={location.pathname}>
         <Suspense fallback={<RouteFallback />}>
           <Routes location={location}>
@@ -46,8 +75,10 @@ function AnimatedRoutes() {
             <Route path="/sponsors" element={<Sponsors />} />
             <Route path="/news" element={<News />} />
             <Route path="/faq" element={<FAQ />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/join" element={<Navigate to="/contact" replace />} />
+            <Route path="/join" element={<Navigate to="/contact?type=general" replace />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
@@ -72,6 +103,8 @@ export default function App() {
           <AnimatedRoutes />
         </main>
         <Footer />
+        <CommandPalette />
+        <Toaster />
       </MotionConfig>
     </BrowserRouter>
   );

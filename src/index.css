@@ -154,6 +154,49 @@
   .prose-aero p { @apply text-inkdim leading-relaxed; }
   .prose-aero p + p { @apply mt-4; }
   .prose-aero strong { @apply text-ink font-medium; }
+
+  /* Long-form blog article (rendered Markdown) */
+  .article { @apply text-[1.05rem] leading-[1.75] text-inkdim; }
+  .article > * + * { margin-top: 1.25rem; }
+  .article h2, .article h3 { @apply relative uppercase text-ink; scroll-margin-top: calc(var(--nav-h) + 24px); }
+  .article h2 { @apply mt-14 font-display text-display-md tracking-tight; }
+  .article h3 { @apply mt-10 font-display text-display-sm; }
+  .article h4 { @apply mt-8 font-mono text-label uppercase text-linecyan; }
+  .article .anchor {
+    @apply absolute -left-6 top-0 hidden font-mono text-base text-linecyan/0 no-underline transition-colors md:block;
+  }
+  .article h2:hover .anchor, .article h3:hover .anchor { @apply text-linecyan/70; }
+  .article p strong, .article li strong { @apply font-medium text-ink; }
+  .article a { @apply text-ink underline decoration-brass/50 underline-offset-4 transition-colors hover:text-brass hover:decoration-brass; }
+  .article ul, .article ol { @apply space-y-2 pl-6; }
+  .article ul { list-style: none; }
+  .article ul > li { @apply relative; }
+  .article ul > li::before {
+    content: ""; @apply absolute -left-5 top-[0.72em] h-px w-2.5 bg-linecyan/70;
+  }
+  .article ol { @apply list-decimal marker:font-mono marker:text-[0.85em] marker:text-linecyan; }
+  .article blockquote { @apply border-l-2 border-brass/60 pl-5 font-display text-display-sm uppercase leading-snug text-ink; }
+  .article hr { @apply my-12 border-hairline; }
+  .article code { @apply rounded-[2px] bg-hangardeep px-1.5 py-0.5 font-mono text-[0.85em] text-linecyan; }
+  .article pre { @apply overflow-x-auto rounded-[4px] border border-hairline bg-hangardeep p-5 font-mono text-[0.85rem] leading-relaxed text-ink; }
+  .article pre code { @apply bg-transparent p-0 text-inherit; }
+  .article figure { @apply my-10; }
+  .article figure img, .article figure svg { @apply w-full rounded-[4px] border border-hairline bg-panel; }
+  .article figcaption { @apply mt-3 flex gap-2 font-mono text-[0.72rem] uppercase leading-relaxed tracking-[0.08em] text-inkdim/80; }
+  .article figcaption::before { content: "◢"; @apply text-linecyan/70; }
+  .article .table-wrap { @apply overflow-x-auto rounded-[4px] border border-hairline; }
+  .article table { @apply w-full border-collapse text-left text-[0.92rem]; }
+  .article th { @apply border-b border-hairlinestrong bg-hangardeep/80 px-4 py-3 font-mono text-micro uppercase text-linecyan; }
+  .article td { @apply border-b border-hairline px-4 py-3 tabular text-ink/90; }
+  .article .callout { @apply relative my-8 rounded-[4px] border border-linecyan/25 bg-linecyan/[0.05] px-5 py-4 text-[0.98rem] shadow-gloss; }
+  .article .callout > * + * { margin-top: 0.6rem; }
+  .article .callout-label { @apply font-mono text-label uppercase text-linecyan; }
+  .article .callout-tip { @apply border-brass/30 bg-brass/[0.06]; }
+  .article .callout-tip .callout-label { @apply text-brass; }
+  .article .callout-key { @apply border-brass/40 bg-brass/[0.08]; }
+  .article .callout-key .callout-label { @apply text-brass; }
+  .article .callout-warning { @apply border-signal/40 bg-signal/[0.06]; }
+  .article .callout-warning .callout-label { @apply text-signal; }
 }
 
 /* ------------------------------------------------------------------ */

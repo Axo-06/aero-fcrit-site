@@ -8,6 +8,12 @@
 //   description   array of paragraphs — the "Overview" section on the project page
 //   highlights?   short bullet points shown beside the overview
 //
+// 3D CAD model (optional)
+//   modelUrl      path to a .glb / .gltf / .stl in /public/models/, e.g. "/models/thestral-aerothon-2026.glb"
+//                 null → the project page shows the cover image with a "CAD model in preparation" note
+//   modelUpAxis?  "z" if the export comes out lying on its side (common for SolidWorks / Fusion STL); default "y"
+//   modelCaption? one line shown under the viewer, e.g. "Fusion 360 assembly, simplified for web"
+//
 // Values tagged  // FROM BUILD SHEET  come from the team's component list.
 // Values tagged  // PLACEHOLDER       are invented. Replace before launch.
 
@@ -37,6 +43,7 @@ export const PROJECTS = [
       "1.99 kg all-up weight",
     ],
     cover: "/images/projects/thestral-aerothon-2026-quadrotor/cover.webp",
+    modelUrl: null, // e.g. "/models/<slug>.glb"
     color: "#3d4a3a",
     specLine: { span: "450 mm", mtow: "1.99 kg", endurance: "15 min" }, // PLACEHOLDER values marked in specs below
     specs: [
@@ -74,6 +81,7 @@ export const PROJECTS = [
     ],
     highlights: ["AIR 1 Overall, SAEISS DDC 2026", "AIR 3 Best CFD Analysis"],
     cover: "/images/projects/garuda-ddc-2026-fixed-wing/cover.webp",
+    modelUrl: null, // e.g. "/models/<slug>.glb"
     color: "#2d3a52",
     specLine: { span: "1.8 m", mtow: "3.2 kg", endurance: "14 min" }, // PLACEHOLDER values marked in specs below
     specs: [
@@ -107,6 +115,7 @@ export const PROJECTS = [
     ],
     // IMAGE: /images/projects/garuda-twin-boom-airframe/cover.webp
     cover: "/images/projects/garuda-twin-boom-airframe/cover.webp",
+    modelUrl: null, // e.g. "/models/<slug>.glb"
     color: "#4d5a46",
     specLine: { span: "1.6 m", mtow: "2.4 kg", endurance: "12 min" }, // PLACEHOLDER values marked in specs below
     specs: [
@@ -136,6 +145,7 @@ export const PROJECTS = [
     ],
     // IMAGE: /images/projects/thestral-addc-quadrotor/ADDC%2024-25.jpeg
     cover: "/images/projects/thestral-addc-quadrotor/ADDC%2024-25.jpeg",
+    modelUrl: null, // e.g. "/models/<slug>.glb"
     color: "#5a5a58",
     specLine: { span: "550 mm", mtow: "2.6 kg", endurance: "15 min" }, // PLACEHOLDER values marked in specs below
     specs: [

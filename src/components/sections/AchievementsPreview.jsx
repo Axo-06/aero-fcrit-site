@@ -12,7 +12,7 @@ export default function AchievementsPreview() {
   return (
     <Section space="lg">
       <SectionHeading
-        index="05"
+        index="06"
         label="Flight record"
         title="National results"
         lede={`${RECORD_STATS.entries} recorded results across ${RECORD_STATS.seasons} seasons at SAEISS DDC, ADDC, SAE AeroTHON and more, with ${formatINR(RECORD_STATS.prize)} in prize money.`}

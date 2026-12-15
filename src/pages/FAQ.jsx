@@ -69,7 +69,7 @@ export default function FAQ() {
           <div className="flex flex-col items-start gap-4 pt-12 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-inkdim">Still have a question?</p>
             <Button asChild variant="secondary">
-              <Link to="/contact">Contact the team</Link>
+              <Link to="/contact?type=general">Contact the team</Link>
             </Button>
           </div>
         </div>

@@ -9,14 +9,16 @@ The site now reads as an engineering organisation rather than a club page. Hanga
 ## 2. What changed
 
 **Routes** (all lazy-loaded, per-page title/description/OG/canonical):
-`/` · `/projects` · `/projects/:slug` · `/gallery` (supports `?photo=<id>`) · `/achievements` · `/team` · `/about` · `/sponsors` · `/news` · `/faq` · `/contact` · 404.
-Redirects: `/join` → `/contact`, `/fleet` → `/projects`. Existing URLs are unchanged.
+`/` · `/projects` · `/projects/:slug` · `/gallery` (supports `?photo=<id>`) · `/achievements` · `/team` · `/about` · `/sponsors` · `/news` · `/faq` · `/blog` · `/blog/:slug` · `/contact` (supports `?type=`) · 404.
+Redirects: `/join` → `/contact?type=general`, `/fleet` → `/projects`.
+
+> **Dec 2026 additions** (blog, 3D CAD viewer, inquiry hub, Ctrl+K search, division inspector): see [`README.md`](README.md). Existing URLs are unchanged.
 
 **Kept as-is:** the Express + Nodemailer backend (`server/`, `api/contact.js`), the contact payload shape (`name, email, subject, message, company` honeypot), the `vercel.json` SPA rewrite (cache headers added), fonts, palette, sponsorship deck PDF, member-portal link.
 
 **Carried over verbatim into data files:** the full competition record, the 35-person roster, faculty, sponsor tiers, FAQ, news.
 
-**Removed** (still in git history): the news ticker, contrail cursor, click sounds, flight-sim/keyboard easter eggs, console art, black-hole/liquid-glass demo components, the auto-hiding hero, and the already-hidden Aircraft/Drones/Alumni/Blog pages. These were the "gimmick" layer the brief asked to drop. The photos from `src/assets/` now live, optimised, in `public/images/`. The two videos (`first_flight.mp4`, `Special_Clip.mp4`) are no longer used. They remain in git history: `git checkout HEAD -- src/assets/first_flight.mp4` restores one.
+**Removed** (still in git history): the news ticker, contrail cursor, click sounds, flight-sim/keyboard easter eggs, console art, black-hole/liquid-glass demo components, the auto-hiding hero, and the already-hidden Aircraft/Drones/Alumni pages. (The Blog page was later rebuilt; see README.) The unused legacy component files were deleted in Dec 2026. These were the "gimmick" layer the brief asked to drop. The photos from `src/assets/` now live, optimised, in `public/images/`. The two videos (`first_flight.mp4`, `Special_Clip.mp4`) are no longer used. They remain in git history: `git checkout HEAD -- src/assets/first_flight.mp4` restores one.
 
 ## 3. File tree
 

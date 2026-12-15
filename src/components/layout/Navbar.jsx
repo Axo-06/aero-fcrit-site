@@ -1,13 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
-import { NAV, NAV_SECONDARY, CONTACT } from "../../data/site.js";
+import { ArrowUpRight, Menu, Search, X } from "lucide-react";
+import { NAV as NAV_ALL, NAV_SECONDARY, CONTACT } from "../../data/site.js";
+import { HAS_POSTS } from "../../lib/blog.js";
+import { isMac, openCommandPalette } from "../command/CommandPalette.jsx";
 import { EASE } from "../../lib/motion.js";
 import { cn } from "../../lib/utils.js";
 import { Logo } from "./Logo.jsx";
 import { Button } from "../ui/Button.jsx";
 import { Magnetic } from "../ui/Magnetic.jsx";
+
+const NAV = NAV_ALL.filter((n) => !n.requiresPosts || HAS_POSTS);
 
 export default function Navbar() {
   const { scrollY } = useScroll();
@@ -16,6 +20,8 @@ export default function Navbar() {
   const { pathname } = useLocation();
   const menuBtn = useRef(null);
   const panel = useRef(null);
+  const [shortcut, setShortcut] = useState("Ctrl K");
+  useEffect(() => setShortcut(isMac() ? "⌘K" : "Ctrl K"), []);
 
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 24));
   useEffect(() => setOpen(false), [pathname]);
@@ -94,9 +100,21 @@ export default function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={openCommandPalette}
+              aria-label={`Search the site (${shortcut})`}
+              aria-keyshortcuts="Control+K Meta+K"
+              className="group inline-flex h-10 items-center gap-2 rounded-[3px] border border-hairlinestrong px-2.5 text-inkdim transition-colors hover:bg-white/[0.04] hover:text-ink xl:px-3"
+            >
+              <Search size={16} strokeWidth={1.5} aria-hidden="true" />
+              <kbd className="hidden rounded-[2px] border border-hairline px-1.5 py-0.5 font-mono text-micro text-inkdim/80 transition-colors group-hover:text-ink xl:inline">
+                {shortcut}
+              </kbd>
+            </button>
             <Magnetic className="hidden sm:inline-flex">
               <Button asChild size="sm">
-                <Link to="/contact">Join the club</Link>
+                <Link to="/contact?type=general">Join the club</Link>
               </Button>
             </Magnetic>
             <button
@@ -152,7 +170,7 @@ export default function Navbar() {
             </ul>
             <div className="relative flex flex-col gap-3 px-5 py-8 sm:px-6">
               <Button asChild size="lg">
-                <Link to="/contact">Join the club</Link>
+                <Link to="/contact?type=general">Join the club</Link>
               </Button>
               <a href={CONTACT.opsPortal} className="label inline-flex items-center gap-1.5 py-2 hover:text-ink">
                 Member portal <ArrowUpRight size={14} strokeWidth={1.5} />

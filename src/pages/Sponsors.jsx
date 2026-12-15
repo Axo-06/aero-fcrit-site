@@ -27,7 +27,7 @@ export default function Sponsors() {
       >
         <div className="flex flex-wrap gap-3">
           <Button asChild size="lg">
-            <Link to="/contact">Become a sponsor</Link>
+            <Link to="/contact?type=sponsorship">Become a sponsor</Link>
           </Button>
           <Button asChild size="lg" variant="secondary">
             <a href={SPONSOR_DECK} download>
@@ -58,7 +58,7 @@ export default function Sponsors() {
                   ))}
                 </ul>
                 <Button asChild variant={t.featured ? "primary" : "secondary"} className="mt-8">
-                  <Link to="/contact">Enquire</Link>
+                  <Link to={`/contact?type=sponsorship&tier=${encodeURIComponent(t.name)}`}>Enquire</Link>
                 </Button>
               </Card>
             </RevealItem>

@@ -133,7 +133,7 @@ export default function Hero() {
               </Button>
             </Magnetic>
             <Button asChild size="lg" variant="secondary">
-              <Link to="/contact">Join the club</Link>
+              <Link to="/contact?type=general">Join the club</Link>
             </Button>
           </motion.div>
         </div>

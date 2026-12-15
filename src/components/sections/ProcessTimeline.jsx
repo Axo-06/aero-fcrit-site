@@ -6,9 +6,9 @@ import { RevealGroup, RevealItem } from "../ui/Reveal.jsx";
 
 export default function ProcessTimeline() {
   return (
-    <Section space="lg">
+    <Section space="lg" rule>
       <SectionHeading
-        index="03"
+        index="04"
         label="Process"
         title="Concept to flight test"
         lede="A four-stage loop we run for every airframe, with a design review gate between each stage."
