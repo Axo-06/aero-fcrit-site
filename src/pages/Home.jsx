@@ -2,6 +2,7 @@ import { usePageMeta } from "../lib/usePageMeta.js";
 import { HAS_POSTS } from "../lib/blog.js";
 import Hero from "../components/sections/Hero.jsx";
 import CredibilityStrip from "../components/sections/CredibilityStrip.jsx";
+import DivisionsShowcase from "../components/sections/DivisionsShowcase.jsx";
 import Capabilities from "../components/sections/Capabilities.jsx";
 import FeaturedProjects from "../components/sections/FeaturedProjects.jsx";
 import ProcessTimeline from "../components/sections/ProcessTimeline.jsx";
@@ -15,6 +16,7 @@ import JoinCTA from "../components/sections/JoinCTA.jsx";
 // Numbered sections in order. Section numbers ("01 / Capabilities") are assigned
 // from this list, so hiding the blog (no posts yet) never leaves a gap.
 const SECTIONS = [
+  { key: "divisions", C: DivisionsShowcase },
   { key: "capabilities", C: Capabilities },
   { key: "fleet", C: FeaturedProjects },
   { key: "process", C: ProcessTimeline },

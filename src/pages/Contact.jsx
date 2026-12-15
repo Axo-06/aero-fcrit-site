@@ -334,7 +334,7 @@ function InquiryTabs({ value, onChange }) {
               />
             )}
             <span className="relative z-[1] flex items-center gap-3">
-              <span className={cn("font-mono text-micro tabular", active ? "text-hangardeep/60" : "text-linecyan")}>
+              <span className={cn("font-mono text-micro tabular", active ? "text-hangardeep/80" : "text-linecyan")}>
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="whitespace-nowrap font-mono text-[0.72rem] uppercase tracking-[0.12em]">

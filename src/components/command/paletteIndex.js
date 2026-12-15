@@ -37,7 +37,7 @@ export function buildIndex() {
     add("Projects & 3D models", {
       kind: "project",
       title: p.name,
-      subtitle: `${p.team} · ${p.category} · ${p.year}`,
+      subtitle: [p.team, p.category, p.year].filter(Boolean).join(" · "),
       to: `/projects/${p.slug}`,
       keywords: `project airframe fleet ${p.summary} ${p.status}`,
     });

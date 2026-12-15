@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { PROJECTS, PROJECT_CATEGORIES } from "../data/projects.js";
 import { EASE } from "../lib/motion.js";
@@ -12,10 +13,19 @@ import { Section } from "../components/ui/Section.jsx";
 export default function Projects() {
   usePageMeta({
     title: "Fleet",
-    description: "Fixed-wing aircraft, autonomous multirotors and VTOL concepts designed and flown by Aero FCRIT, with spec sheets.",
+    description: "Fixed-wing aircraft and autonomous multirotors designed and flown by Aero FCRIT, with spec sheets.",
     path: "/projects",
   });
-  const [cat, setCat] = useState("All");
+  // ?category=fixed-wing | multirotor (used by the division links on the home page)
+  const [params, setParams] = useSearchParams();
+  const toId = (c) => c.toLowerCase();
+  const cat = PROJECT_CATEGORIES.find((c) => c !== "All" && toId(c) === params.get("category")) || "All";
+  const setCat = (c) => {
+    const next = new URLSearchParams(params);
+    if (c === "All") next.delete("category");
+    else next.set("category", toId(c));
+    setParams(next, { replace: true });
+  };
   const list = useMemo(() => (cat === "All" ? PROJECTS : PROJECTS.filter((p) => p.category === cat)), [cat]);
   const options = PROJECT_CATEGORIES.map((c) => ({
     id: c,

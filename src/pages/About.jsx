@@ -44,8 +44,8 @@ export default function About() {
         <div className="grid gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <Card tone="bare" marks className="overflow-hidden">
-              {/* IMAGE: /images/about/about-01.jpeg (5294x2684) */}
-              <SmartImage src="/images/about/about-01.jpeg" alt="Aero FCRIT members together outdoors" width={5294} height={2684} color="#1f1c18" sizes="(min-width: 1024px) 58vw, 100vw" />
+              {/* IMAGE: /images/about/about-01-{sm,md,lg}.webp (600/1200/2000 wide) */}
+              <SmartImage src="/images/about/about-01-lg.webp" alt="Aero FCRIT members together outdoors" width={2000} height={1014} color="#1f1c18" sizes="(min-width: 1024px) 58vw, 100vw" />
             </Card>
           </Reveal>
           <Reveal delay={0.1} className="lg:col-span-5 lg:pt-8">
@@ -117,8 +117,8 @@ export default function About() {
           </div>
           <Reveal className="lg:col-span-5">
             <Card tone="bare" marks className="overflow-hidden">
-              {/* IMAGE: /images/about/about-02.jpeg (5712x4284) */}
-              <SmartImage src="/images/about/about-02.jpeg" alt="Aero FCRIT members outside the institute building" width={5712} height={4284} color="#8a8a86" sizes="(min-width: 1024px) 40vw, 100vw" />
+              {/* IMAGE: /images/about/about-02-{sm,md,lg}.webp (600/1200/2000 wide) */}
+              <SmartImage src="/images/about/about-02-lg.webp" alt="Aero FCRIT members outside the institute building" width={2000} height={1500} color="#8a8a86" sizes="(min-width: 1024px) 40vw, 100vw" />
             </Card>
           </Reveal>
         </div>

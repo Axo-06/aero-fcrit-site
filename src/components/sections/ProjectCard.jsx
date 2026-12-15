@@ -5,6 +5,7 @@ import { divisionBg, divisionText } from "../../lib/division.js";
 import { Badge } from "../ui/Badge.jsx";
 import { CornerMarks } from "../ui/CornerMarks.jsx";
 import { SmartImage } from "../ui/SmartImage.jsx";
+import { SpecValue, yearLabel } from "../ui/SpecValue.jsx";
 
 /** Fleet card: cover, name, category chip, mono spec line. */
 export default function ProjectCard({ project, priority, className, large }) {
@@ -42,7 +43,7 @@ export default function ProjectCard({ project, priority, className, large }) {
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="label text-[0.66rem]">
-              <span className={divisionText(project.team)}>{project.team}</span> · {project.year}
+              <span className={divisionText(project.team)}>{project.team}</span> · {yearLabel(project.year)}
             </p>
             <h3 className={cn("mt-2 uppercase", large ? "text-display-md" : "text-display-sm")}>{project.name}</h3>
           </div>
@@ -56,7 +57,9 @@ export default function ProjectCard({ project, priority, className, large }) {
           ].map(([k, v]) => (
             <div key={k}>
               <dt className="font-mono text-micro uppercase text-inkdim/80">{k}</dt>
-              <dd className="mt-1 font-mono text-[0.78rem] text-ink tabular">{v || "—"}</dd>
+              <dd className="mt-1 font-mono text-[0.78rem] text-ink tabular">
+                <SpecValue value={v} />
+              </dd>
             </div>
           ))}
         </dl>

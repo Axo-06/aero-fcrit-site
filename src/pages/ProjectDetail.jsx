@@ -15,6 +15,7 @@ import { Section, SectionHeading } from "../components/ui/Section.jsx";
 import { Reveal } from "../components/ui/Reveal.jsx";
 import CadViewer from "../components/cad/CadViewer.jsx";
 import { divisionOf } from "../lib/division.js";
+import { SpecValue, yearLabel } from "../components/ui/SpecValue.jsx";
 import NotFound from "./NotFound.jsx";
 
 const CATEGORY_TO_GALLERY = { "Fixed-Wing": "builds", Multirotor: "builds", VTOL: "builds" };
@@ -49,7 +50,7 @@ export default function ProjectDetail() {
           <Badge tone={divisionOf(project.team) || "cyan"}>{project.team}</Badge>
           <Badge tone="cyan">{project.category}</Badge>
           <Badge dot={project.status === "Competition winner" ? "brass" : "cyan"}>{project.status}</Badge>
-          <Badge>{project.year}</Badge>
+          <Badge>{yearLabel(project.year)}</Badge>
         </div>
       </PageHeader>
 
@@ -66,13 +67,15 @@ export default function ProjectDetail() {
             <Card tone="panel" className="p-6 md:p-7">
               <div className="flex items-center justify-between">
                 <p className="label text-ink">Spec sheet</p>
-                <p className="font-mono text-micro uppercase text-inkdim">Rev. {project.year}</p>
+                <p className="font-mono text-micro uppercase text-inkdim">{project.year ? `Rev. ${project.year}` : "Rev. TBD"}</p>
               </div>
               <dl className="mt-5 border-t border-hairline">
                 {project.specs.map(([k, v]) => (
                   <div key={k} className="grid grid-cols-[minmax(7.5rem,40%)_1fr] gap-4 border-b border-hairline py-3">
                     <dt className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-linecyan/90">{k}</dt>
-                    <dd className="font-mono text-[0.8rem] leading-snug text-ink">{v}</dd>
+                    <dd className="font-mono text-[0.8rem] leading-snug text-ink">
+                      <SpecValue value={v} />
+                    </dd>
                   </div>
                 ))}
               </dl>

@@ -18,6 +18,7 @@ import CredibilityStrip from "../components/sections/CredibilityStrip.jsx";
 import FeaturedProjects from "../components/sections/FeaturedProjects.jsx";
 import AchievementsPreview from "../components/sections/AchievementsPreview.jsx";
 import JoinCTA from "../components/sections/JoinCTA.jsx";
+import DivisionsShowcase from "../components/sections/DivisionsShowcase.jsx";
 import PartnersStrip from "../components/sections/PartnersStrip.jsx";
 import ContactRoutes from "../components/sections/ContactRoutes.jsx";
 import BlogCard from "../components/blog/BlogCard.jsx";
@@ -110,7 +111,7 @@ export default function ThemePreview() {
       {/* ---- Proposed homepage, top to bottom ---- */}
       <Hero />
       <CredibilityStrip />
-      <DivisionsShowcase />
+      <DivisionsShowcase index="01" />
       <FeaturedProjects index="02" />
       <CadShowcase />
       <BlogPreview />
@@ -294,64 +295,6 @@ function SpecsDrawer({ open, onClose, palette }) {
 /* ------------------------------------------------------------------ */
 /*  Proposed homepage sections (preview-only)                          */
 /* ------------------------------------------------------------------ */
-
-const FLAGSHIP = { garuda: "garuda-ddc-2026-fixed-wing", thestral: "thestral-aerothon-2026-quadrotor" };
-const ACCENT = { garuda: "garuda", thestral: "thestral" };
-
-function DivisionsShowcase() {
-  return (
-    <Section space="lg" rule>
-      <SectionHeading
-        index="01"
-        label="Divisions"
-        title="Two divisions, one hangar"
-        lede="Each division runs its own design-build-fly cycle and competes nationally. Division colours carry through projects, results and articles."
-      />
-      <RevealGroup className="grid gap-5 lg:grid-cols-2">
-        {DIVISIONS.map((d) => {
-          const p = getProject(FLAGSHIP[d.id]);
-          const a = ACCENT[d.id];
-          const count = PROJECTS.filter((x) => x.team === d.name).length;
-          return (
-            <RevealItem key={d.id}>
-              <Card interactive marks tone="panel" className="h-full overflow-hidden">
-                <span aria-hidden="true" className={cn("absolute inset-x-0 top-0 h-[3px]", a === "garuda" ? "bg-garuda" : "bg-thestral")} />
-                <div className="p-6 md:p-8">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <p className={cn("font-mono text-label uppercase", a === "garuda" ? "text-garuda" : "text-thestral")}>{d.kind}</p>
-                      <h3 className="mt-3 text-display-md uppercase">{d.name}</h3>
-                    </div>
-                    <Badge>Since {d.since}</Badge>
-                  </div>
-                  <p className="mt-4 max-w-prose text-inkdim">{d.text}</p>
-                  <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-hairline pt-5">
-                    {[
-                      ["Flagship", p?.name],
-                      ["Status", p?.status],
-                      ["Airframes", String(count).padStart(2, "0")],
-                    ].map(([k, v]) => (
-                      <div key={k}>
-                        <dt className="font-mono text-micro uppercase text-inkdim">{k}</dt>
-                        <dd className="mt-1 font-mono text-[0.8rem] text-ink">{v}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <Link
-                    to={p ? `/projects/${p.slug}` : "/projects"}
-                    className={cn("label mt-6 inline-flex items-center gap-1.5 hover:text-ink", a === "garuda" ? "text-garuda" : "text-thestral")}
-                  >
-                    Explore {d.name} <ArrowUpRight size={13} strokeWidth={1.5} aria-hidden="true" />
-                  </Link>
-                </div>
-              </Card>
-            </RevealItem>
-          );
-        })}
-      </RevealGroup>
-    </Section>
-  );
-}
 
 function CadShowcase() {
   const p = getProject("thestral-aerothon-2026-quadrotor");

@@ -22,6 +22,9 @@ export default function PartnersStrip({ index = "06" }) {
               </Link>
             </Button>
             <Button asChild variant="secondary">
+              <Link to="/sponsors">All partners</Link>
+            </Button>
+            <Button asChild variant="ghost">
               <a href={SPONSOR_DECK} download>
                 <Download size={14} strokeWidth={1.5} /> Deck (PDF)
               </a>
@@ -29,14 +32,30 @@ export default function PartnersStrip({ index = "06" }) {
           </div>
         }
       />
-      <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[4px] border border-hairline bg-hairline sm:grid-cols-4">
-        {SPONSORS.map((s) => (
-          <li key={s.name} className="flex h-28 items-center justify-center bg-hangar p-6">
-            <img src={s.logo} alt={s.name} loading="lazy" className="max-h-12 max-w-[70%] object-contain opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0" />
-          </li>
-        ))}
-      </ul>
-      <div className="mt-6 grid gap-4 sm:grid-cols-3">
+      {/* Logo wall: each logo sits on a light plate so white-background JPEGs look intentional */}
+      <Link
+        to="/sponsors"
+        aria-label={`All ${SPONSORS.length} partners on the sponsors page`}
+        className="group block rounded-[4px] border border-hairline transition-colors duration-500 hover:border-hairlinestrong"
+      >
+        <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[4px] bg-hairline sm:grid-cols-4" >
+          {SPONSORS.map((s) => (
+            <li key={s.name} className="flex flex-col items-center justify-center gap-3 bg-hangar px-4 py-5 sm:px-6">
+              <span className="flex h-16 w-full max-w-[11rem] items-center justify-center rounded-[3px] bg-[#f4f6f9] px-4 py-2 shadow-gloss">
+                <img src={s.logo} alt={s.name} loading="lazy" decoding="async" className="max-h-11 max-w-full object-contain" />
+              </span>
+              <span className="text-center font-mono text-micro uppercase text-inkdim">{s.name}</span>
+            </li>
+          ))}
+        </ul>
+      </Link>
+      <p className="mt-4 flex justify-end">
+        <Link to="/sponsors" className="label group inline-flex items-center gap-1.5 text-ink hover:text-brass">
+          All partners &amp; tiers
+          <ArrowRight size={13} strokeWidth={1.5} aria-hidden="true" className="transition-transform duration-500 ease-aero group-hover:translate-x-0.5" />
+        </Link>
+      </p>
+      <div className="mt-4 grid gap-4 sm:grid-cols-3">
         {SPONSOR_TIERS.map((t) => (
           <Link
             key={t.name}

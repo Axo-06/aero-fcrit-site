@@ -18,8 +18,8 @@ Vite serves `public/` from the site root: `public/images/gallery/builds/x-lg.web
 | `public/images/logo/aero-fcrit-mark.svg` | favicon source | 64×64 vector | 1:1 | Simplified line mark | ✅ in repo |
 | `public/media/hero/first-flight.mp4` | sections/Hero.jsx | 1280px wide, H.264, muted, 8–15 s, < 2 MB | ≈16:10 | Background flight footage (currently the onboard FPV clip from the old site, cropped and graded). Replace with a stabilised drone/aircraft shot when you have one | ✅ in repo |
 | `public/media/hero/first-flight-poster.webp` | sections/Hero.jsx | 1280px wide | same as video | First frame of the video; shown while loading, for reduced-motion users and on data saver | ✅ in repo |
-| `public/images/about/about-01.jpeg` | pages/About.jsx | 5294×2684 | 1.97:1 | Whole club group photo | ✅ in repo |
-| `public/images/about/about-02.jpeg` | pages/About.jsx | 5712×4284 | 4:3 | Aero FCRIT members outside the institute building | ✅ in repo |
+| `public/images/about/about-01-{sm,md,lg}.webp` | pages/About.jsx | 600/1200/2000 wide (lg 2000×1014) | 1.97:1 | Whole club group photo | ✅ in repo (compressed Dec 2026, was 2.6 MB JPEG) |
+| `public/images/about/about-02-{sm,md,lg}.webp` | pages/About.jsx | 600/1200/2000 wide (lg 2000×1500) | 4:3 | Aero FCRIT members outside the institute building | ✅ in repo (compressed Dec 2026, was 3.9 MB JPEG) |
 | `public/images/about/about-03.webp` | (reserved, not yet used) | 1600×1066 | 3:2 | Workshop wide shot | ⬜ optional |
 | `public/images/achievements/2026-thestral-aerothon.webp` | pages/Achievements.jsx, sections/AchievementsPreview.jsx | 1200×800 | 3:2 | SAE AeroThon 2026, Team Thestral (AIR 1 (1st Place)). If missing, the card shows no image | ✅ in repo |
 | `public/images/achievements/2026-garuda-ddc.webp` | pages/Achievements.jsx | 1200×800 | 3:2 | SAEISS Drone Development Competition (DDC) 2026, Team Garuda (AIR 1 (1st Place)). If missing, the card shows no image | ⬜ optional |
@@ -38,7 +38,7 @@ Vite serves `public/` from the site root: `public/images/gallery/builds/x-lg.web
 | `public/images/achievements/2021-garuda-ddc.webp` | pages/Achievements.jsx | 1200×800 | 3:2 | SAEISS Drone Development Competition (DDC) 2021, Team Garuda (2nd Runner-Up). If missing, the card shows no image | ⬜ optional |
 | `public/images/achievements/2020-garuda-ddc.webp` | pages/Achievements.jsx | 1200×800 | 3:2 | SAEISS Drone Development Competition (DDC) 2020, Team Garuda (47th Overall). If missing, the card shows no image | ⬜ optional |
 | `public/images/projects/thestral-aerothon-2026-quadrotor/cover.webp` | sections/ProjectCard.jsx, pages/ProjectDetail.jsx | 1600×1000 | 16:10 | AeroTHON 2026 Quadrotor: clean 3/4 view of the airframe, uncluttered background | ✅ in repo |
-| `public/images/projects/thestral-aerothon-2026-quadrotor/thestral-aerothon-2026-quadrotor01.jpg` | pages/ProjectDetail.jsx (gallery) | 3072×4096 | 3:4 | Thestral quadrotor beneath the AeroTHON 2026 event arch | ✅ in repo |
+| `public/images/projects/thestral-aerothon-2026-quadrotor/aerothon-field-{sm,md,lg}.webp` | pages/ProjectDetail.jsx (gallery) | 600/1200 wide (portrait: lg = 1200×1600) | 3:4 | Thestral quadrotor beneath the AeroTHON 2026 event arch | ✅ in repo (compressed Dec 2026, was 3.8 MB JPEG) |
 | `public/images/projects/thestral-aerothon-2026-quadrotor/02.webp` | pages/ProjectDetail.jsx (build log) | 2000×1333 | 1.50:1 | Avionics stack with companion computer | ⬜ needed |
 | `public/images/projects/garuda-ddc-2026-fixed-wing/cover.webp` | sections/ProjectCard.jsx, pages/ProjectDetail.jsx | 1600×1000 | 16:10 | DDC 2026 Fixed-Wing: clean 3/4 view of the airframe, uncluttered background | ✅ in repo |
 | `public/images/projects/garuda-ddc-2026-fixed-wing/01.webp` | pages/ProjectDetail.jsx (build log) | 2000×1333 | 1.50:1 | Wing structure during build | ⬜ needed |

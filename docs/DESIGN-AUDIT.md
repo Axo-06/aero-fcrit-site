@@ -1,6 +1,6 @@
 # Aero FCRIT: design & UX audit (Dec 2026)
 
-> **Status (15 Dec 2026):** Stratos Navy applied site-wide. Done from the recommendations: P1-1 (partners strip + tier links on the home page), P1-3 (small-label contrast), division colours across the site, and contact routes on the home page. The divisions showcase and a home 3D section were not adopted.
+> **Status (16 Dec 2026):** P1-1 to P1-5 done: partners strip with /sponsors link, divisions showcase on the home page, measured contrast >= 4.5:1 on all text, unverified specs replaced by TBD markers, heavy photos compressed to WebP (263–343 KB). Earlier (15 Dec): Stratos Navy applied site-wide. Done from the recommendations: P1-1 (partners strip + tier links on the home page), P1-3 (small-label contrast), division colours across the site, and contact routes on the home page. The divisions showcase and a home 3D section were not adopted.
 
 Live palette review: open **`/theme-preview`** (e.g. `localhost:5173/theme-preview`).
 Keys **1–4** switch palette, **hold C** (or the "Hold: live" button) to compare with the current site,

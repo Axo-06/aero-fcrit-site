@@ -198,7 +198,7 @@ function LightboxDialog({ items, index, onIndexChange, onClose, scope }) {
           )}
           <div>
             <p className="font-mono text-micro uppercase text-linecyan">
-              {CATEGORY_LABEL[item.category] || item.category} · {item.year}
+              {[CATEGORY_LABEL[item.category] || item.category, item.year].filter(Boolean).join(" · ")}
             </p>
             <p className="mt-2 text-sm text-ink sm:text-base">{item.caption}</p>
           </div>
