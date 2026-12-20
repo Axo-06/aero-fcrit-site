@@ -5,13 +5,14 @@ import { cn } from "../../lib/utils.js";
  * Partner logo grid. Each logo sits on a light plate so logos with white
  * backgrounds (JPEGs) or dark lettering stay crisp and readable on the dark theme.
  * size="lg" for the Sponsors page, "md" for the home page strip.
- * A sponsor with `href` in src/data/content.js becomes a link to their site.
+ * A sponsor with `href` (or `url`) in src/data/content.js becomes a link to their site.
  */
 export default function SponsorLogos({ size = "md", className }) {
   const lg = size === "lg";
   return (
     <ul className={cn("grid grid-cols-2 gap-px overflow-hidden rounded-[4px] bg-hairline sm:grid-cols-4", className)}>
       {SPONSORS.map((s) => {
+        const link = s.href || s.url;
         const plate = (
           <>
             <span
@@ -34,8 +35,8 @@ export default function SponsorLogos({ size = "md", className }) {
         const cell = cn("group flex h-full flex-col items-center justify-center gap-3 bg-hangar", lg ? "px-4 py-7 sm:px-6 sm:py-9" : "px-4 py-5 sm:px-6");
         return (
           <li key={s.name}>
-            {s.href ? (
-              <a href={s.href} target="_blank" rel="noreferrer" className={cn(cell, "transition-colors hover:bg-panel")}>
+            {link ? (
+              <a href={link} target="_blank" rel="noreferrer" className={cn(cell, "transition-colors hover:bg-panel")}>
                 {plate}
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
