@@ -8,7 +8,7 @@ category: "UAV Tech"
 tags: [multirotor, avionics, pid, flight-controller]
 cover: /images/blog/aero-fcrit-logo.png
 coverAlt: "Aero FCRIT club logo"
-featured: false
+featured: true
 draft: false
 ---
 
