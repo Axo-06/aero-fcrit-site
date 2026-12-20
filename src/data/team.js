@@ -12,7 +12,7 @@ export const ROSTER = [
   { name: "Vinay Desai", role: "Thestral Captain", division: "Leadership", team: "Team Thestral", photo: "/images/team/vinay-desai.jpeg" },
   { name: "Aditya Salgaonkar", role: "Thestral Vice Captain", division: "Leadership", team: "Team Thestral", photo: "/images/team/aditya-salgaonkar.jpeg" },
   { name: "Yash Patil", role: "Sponsorship Head · Propulsion Head", division: "Propulsion", team: "Team Garuda", photo: "/images/team/yash-patil.jpeg" },
-  { name: "Shreyas Chavan", role: "Pilot · Propulsion Head · PR Head", division: "Propulsion", team: "Team Thestral", photo: "/images/team/shreyas-chavan.jpeg" },
+  { name: "Shreyas Chavan", role: "Pilot · Propulsion Head · PR Head", division: "Propulsion", team: "Team Thestral", photo: "/images/team/shreyas-chavan.jpg" },
   { name: "Rucha Manorkar", role: "Documentation Head · Avionics Head", division: "Propulsion", team: "Team Garuda", photo: "/images/team/rucha-manorkar.jpeg" },
   { name: "Siddhee Mhatre", role: "Design Head", division: "Design", team: "Team Thestral", photo: "/images/team/siddhee-mhatre.jpg" },
   { name: "Atharva Thakur", role: "Fabrication Head", division: "Fabrication", team: "Team Garuda", photo: "/images/team/atharva-thakur.jpeg" },
