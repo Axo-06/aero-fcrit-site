@@ -69,14 +69,15 @@ export const SPONSOR_TIERS = [
 // Current sponsors / partners. Add { name, logo, href } objects.
 // Logos are stored in public/sponsors/ and referenced from the site root.
 export const SPONSORS = [
-  { name: "360 Cap Creator", logo: "/sponsors/360%20Cap%20Creator.jpg" },
-  { name: "ANSYS", logo: "/sponsors/Ansys.png" },
+  { name: "360 Cap Creator", logo: "/sponsors/360%20Cap%20Creator.jpg", url: "https://360capcreator.com/" },
+  { name: "ANSYS", logo: "/sponsors/Ansys.png",url: "https://www.ansys.com/" },
   { name: "Artsgram", logo: "/sponsors/Artsgram.jpg" },
-  { name: "Direlectronics", logo: "/sponsors/Direlectronics.webp" },
-  { name: "EasyEDA", logo: "/sponsors/EasyEDA.jpg" },
-  { name: "JLC3DP", logo: "/sponsors/JLC3DP.jpg" },
-  { name: "Oerlikon Balzers", logo: "/sponsors/Oerlikon-Balzers.jpg" },
-  { name: "OnlyScrews", logo: "/sponsors/OnlyScrews.avif" },
+  { name: "Direlectronics", logo: "/sponsors/Direlectronics.webp", url: "https://directronics.in/" },
+  { name: "EasyEDA", logo: "/sponsors/EasyEDA.jpg", url: "https://easyeda.com/" },
+  { name: "JLC3DP", logo: "/sponsors/JLC3DP.jpg", url: "https://jlc3dp.com/" },
+  { name: "Oerlikon Balzers", logo: "/sponsors/Oerlikon-Balzers.jpg", url: "https://www.oerlikon.com/balzers/in/en/" },
+  { name: "OnlyScrews", logo: "/sponsors/OnlyScrews.avif", url: "https://onlyscrews.in/" },
+  { name: "SolidWorks", logo: "/sponsors/solidworks.svg", url: "https://www.solidworks.com" }
 ];
 
 export const NEWS_CATEGORIES = ["All", "Competitions", "Builds", "Sponsorship", "Events"];
