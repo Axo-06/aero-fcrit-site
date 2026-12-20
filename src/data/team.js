@@ -10,7 +10,7 @@ export const ROSTER = [
   { name: "Yuvraj Nalavde", role: "Garuda Captain", division: "Leadership", team: "Team Garuda", photo: "/images/team/yuvraj-nalavde.jpeg" },
   { name: "Vedang Vaishampayan", role: "Garuda Vice Captain", division: "Leadership", team: "Team Garuda", photo: "/images/team/vedang-vaishampayan.jpeg" },
   { name: "Vinay Desai", role: "Thestral Captain", division: "Leadership", team: "Team Thestral", photo: "/images/team/vinay-desai.jpeg" },
-  { name: "Aditya Salgaonkar", role: "Thestral Vice Captain", division: "Leadership", team: "Team Thestral", photo: "/images/team/aditya-salgaonkar.jpeg" },
+  { name: "Aditya Salgaonkar", role: "Thestral Vice Captain", division: "Leadership", team: "Team Thestral", photo: "/images/team/aditya-salgaonkar.jpg" },
   { name: "Yash Patil", role: "Sponsorship Head · Propulsion Head", division: "Propulsion", team: "Team Garuda", photo: "/images/team/yash-patil.jpeg" },
   { name: "Shreyas Chavan", role: "Pilot · Propulsion Head · PR Head", division: "Propulsion", team: "Team Thestral", photo: "/images/team/shreyas-chavan.jpg" },
   { name: "Rucha Manorkar", role: "Documentation Head · Avionics Head", division: "Propulsion", team: "Team Garuda", photo: "/images/team/rucha-manorkar.jpeg" },
@@ -20,8 +20,8 @@ export const ROSTER = [
   { name: "Sanskar Jagdish Gharal", role: "Member", division: "Avionics", team: "Team Thestral", photo: "/images/team/sanskar-jagdish-gharal.jpeg" },
   { name: "Devesh Pathak", role: "Member", division: "Design", team: "Team Thestral", photo: "/images/team/devesh-pathak.jpeg" },
   { name: "Yash Surve", role: "Member", division: "Design", team: "Team Thestral", photo: "/images/team/yash-surve.jpeg" },
-  { name: "Dhanraj Devadiga", role: "Member", division: "Propulsion", team: "Team Thestral", photo: "/images/team/dhanraj-devadiga.jpeg" },
-  { name: "Amay Shetty", role: "Member", division: "Avionics", team: "Team Thestral", photo: "/images/team/amay-shetty.jpeg" },
+  { name: "Dhanraj Devadiga", role: "Member", division: "Propulsion", team: "Team Thestral", photo: "/images/team/dhanraj-devadiga.jpg" },
+  { name: "Amay Shetty", role: "Member", division: "Avionics", team: "Team Thestral", photo: "/images/team/amay-shetty.jpg" },
   { name: "Mithila Mane", role: "Member", division: "Avionics", team: "Team Thestral", photo: "/images/team/mithila-mane.jpg" },
   { name: "Kaustubh Prabhu", role: "Member", division: "Structural", team: "Team Garuda", photo: "/images/team/kaustubh-prabhu.jpeg" },
   { name: "Varad Kurhekar", role: "Member", division: "Structural", team: "Team Garuda", photo: "/images/team/varad-kurhekar.jpeg" },
@@ -41,7 +41,7 @@ export const ROSTER = [
   { name: "Nikita Dhanaji Dhulugade", role: "Member", division: "Propulsion", team: "Team Thestral", photo: "/images/team/nikita-dhanaji-dhulugade.jpg" },
   { name: "Saksham Vijay Kharat", role: "Member", division: "Propulsion", team: "Team Thestral", photo: "/images/team/saksham-vijay-kharat.jpeg" },
   { name: "Tanishka Murari", role: "Member", division: "Propulsion", team: "Team Thestral", photo: "/images/team/tanishka-murari.jpeg" },
-  { name: "Aditi Sonar", role: "Member", division: "Design", team: "Team Thestral", photo: "/images/team/aditi-sonar.jpeg" },
+  { name: "Aditi Sonar", role: "Member", division: "Design", team: "Team Thestral", photo: "/images/team/aditi-sonar.jpg" },
   { name: "Ananya Bavdekar", role: "Member", division: "Propulsion", team: "Team Garuda", photo: "/images/team/ananya-bavdekar.jpeg" },
 ];
 
