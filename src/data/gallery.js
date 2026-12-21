@@ -82,7 +82,7 @@ export const GALLERY = [
   },
   {
     id: "aerothon-faculty",
-    src: "/images/gallery/team-events/aerothon-faculty.jpeg",
+    src: "/images/gallery/team-events/aerothon-faculty.jpg",
     alt: "AeroTHON winning crew with the faculty members",
     caption: "AeroTHON 2026 winning crew with the faculty members", // REPLACE: event name + result
     category: "team-events",
@@ -142,7 +142,7 @@ export const GALLERY = [
   },
    {
     id: "garuda-ddc-2024-25",
-    src: "/images/gallery/competitions/Garuda-1.jpg",
+    src: "/images/gallery/competitions/Garuda-1.jpeg",
     alt: "Team Garuda members at the DDC 2025",
     caption: "Team Garuda members at the DDC 2025",
     category: "competitions",
@@ -189,7 +189,7 @@ export const GALLERY = [
   },
     {
     id: "garuda-ddc-2025",
-    src: "/images/gallery/competitions/DDC W 2025.jpg",
+    src: "/images/gallery/competitions/DDC Workshop 25-26.jpg",
     alt: "Team Garuda members at the DDC 2025 Workshop",
     caption: "Team Garuda members at the DDC 2025 Workshop",
     category: "competitions",
