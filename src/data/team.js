@@ -21,7 +21,7 @@ export const ROSTER = [
   { name: "Devesh Pathak", role: "Member", division: "Design", team: "Team Thestral", photo: "/images/team/devesh-pathak.jpeg", linkedin: "https://www.linkedin.com/in/devesh-pathak-26a42a357/" },
   { name: "Yash Surve", role: "Member", division: "Design", team: "Team Thestral", photo: "/images/team/yash-surve.jpeg" },
   { name: "Dhanraj Devadiga", role: "Member", division: "Propulsion", team: "Team Thestral", photo: "/images/team/dhanraj-devadiga.jpg", linkedin: "https://www.linkedin.com/in/dhanraj-devadiga-05b39737a/" },
-  { name: "Amay Shetty", role: "Member", division: "Avionics", team: "Team Thestral", photo: "/images/team/amay-shetty.jpg" , linkedin : "https://www.linkedin.com/in/amay-shetty-76b462380/"},
+  { name: "Amay Shetty", role: "Member", division: "Propulsion", team: "Team Thestral", photo: "/images/team/amay-shetty.jpg" , linkedin : "https://www.linkedin.com/in/amay-shetty-76b462380/"},
   { name: "Mithila Mane", role: "Member", division: "Avionics", team: "Team Thestral", photo: "/images/team/mithila-mane.jpg", linkedin: "https://www.linkedin.com/in/mithila-mane-8b4643359/" },
   { name: "Kaustubh Prabhu", role: "Member", division: "Structural", team: "Team Garuda", photo: "/images/team/kaustubh-prabhu.jpeg", linkedin: "https://www.linkedin.com/in/kaustubh-prabhu-9a76a4384/" },
   { name: "Varad Kurhekar", role: "Member", division: "Structural", team: "Team Garuda", photo: "/images/team/varad-kurhekar.jpeg" },
