@@ -17,7 +17,7 @@ const initials = (n) => n.split(" ").filter(Boolean).map((w) => w[0]).slice(0, 2
 
 function Portrait({ member, small = false }) {
   // IMAGE: /images/team/<firstname-lastname>.webp (800x1000)
-  return (
+  const photo = (
     <div className="relative aspect-[4/5] overflow-hidden bg-panel">
       <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-blueprint-fine">
         <span className={`font-display font-extrabold text-brass/70 ${small ? "text-3xl" : "text-5xl"}`}>{initials(member.name)}</span>
@@ -34,6 +34,14 @@ function Portrait({ member, small = false }) {
         imgClassName="grayscale-[35%] transition-[filter,transform] duration-700 ease-aero group-hover:grayscale-0 group-hover:scale-[1.03]"
       />
     </div>
+  );
+
+  // Members without a link keep a plain, unclickable photo
+  if (!member.linkedin) return photo;
+  return (
+    <a href={member.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on LinkedIn (opens in a new tab)`} className="relative z-10 block">
+      {photo}
+    </a>
   );
 }
 
