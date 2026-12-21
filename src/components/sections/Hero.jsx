@@ -11,13 +11,22 @@ import { CornerMarks } from "../ui/CornerMarks.jsx";
 import { Magnetic } from "../ui/Magnetic.jsx";
 import { MaskedLines } from "../ui/MaskedLines.jsx";
 
-// Background flight footage. Swap these two files to change the hero video.
-// VIDEO:  /media/hero/first-flight.mp4  (H.264, 1280px wide, muted, ~10 s loop, < 2 MB)
-// IMAGE:  /media/hero/first-flight-poster.webp (first frame; shown while loading,
-//         with reduced motion, and on data-saver connections)
-const HERO_VIDEO = "/media/hero/first-flight.mp4";
-const HERO_POSTER = "/media/hero/first-flight-poster.webp";
-const HERO_CAPTION = "Onboard FPV · maiden flight"; // REPLACE: name the airframe / team
+// Background footage. A random clip plays first (1 in 2 each), then they alternate.
+// VIDEO:  H.264 .mp4, 1280px wide, no audio, ~10 s, < 2 MB each
+// IMAGE:  the clip's first frame; shown while loading, with reduced motion,
+//         and on data-saver connections
+const HERO_CLIPS = [
+  {
+    video: "/media/hero/first-flight.mp4",
+    poster: "/media/hero/first-flight-poster.webp",
+    caption: "Onboard FPV · maiden flight", // REPLACE: name the airframe / team
+  },
+  {
+    video: "/media/hero/drone.mp4",
+    poster: "/media/hero/drone-poster.webp",
+    caption: "Drone flight", // REPLACE: name the drone / team
+  },
+];
 
 const rise = (delay) => ({
   initial: { opacity: 0, y: 14 },
@@ -32,12 +41,15 @@ function useSaveData() {
 
 export default function Hero() {
   const ref = useRef(null);
-  const videoRef = useRef(null);
+  const videoRefs = useRef([]);
   const reduce = useReducedMotion();
   const saveData = useSaveData();
   const showVideo = !reduce && !saveData;
   const [playing, setPlaying] = useState(true);
   const [ready, setReady] = useState(false);
+  const [first] = useState(() => Math.floor(Math.random() * HERO_CLIPS.length));
+  const [active, setActive] = useState(first);
+  const [inView, setInView] = useState(true);
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const mediaY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
@@ -46,48 +58,55 @@ export default function Hero() {
 
   // Pause when the hero is off-screen (saves battery / CPU on phones)
   useEffect(() => {
-    const v = videoRef.current;
-    if (!v || !showVideo) return;
-    const io = new IntersectionObserver(([e]) => {
-      if (!playing) return;
-      if (e.isIntersecting) v.play().catch(() => {});
-      else v.pause();
-    });
-    io.observe(v);
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting));
+    io.observe(ref.current);
     return () => io.disconnect();
-  }, [showVideo, playing]);
+  }, []);
+
+  // Only the active clip plays
+  useEffect(() => {
+    const v = videoRefs.current[active];
+    if (!v || !showVideo) return;
+    if (playing && inView) v.play().catch(() => {});
+    else v.pause();
+  }, [active, playing, inView, showVideo]);
+
+  // Switch to the other clip; if it hasn't loaded, replay this one
+  function handleEnded() {
+    const next = (active + 1) % HERO_CLIPS.length;
+    const v = videoRefs.current[next];
+    if (v && v.readyState >= 3) {
+      v.currentTime = 0;
+      setActive(next);
+    } else {
+      videoRefs.current[active].play().catch(() => {});
+    }
+  }
 
   function toggle() {
-    const v = videoRef.current;
-    if (!v) return;
-    if (v.paused) {
-      v.play().catch(() => {});
-      setPlaying(true);
-    } else {
-      v.pause();
-      setPlaying(false);
-    }
+    setPlaying((p) => !p);
   }
 
   return (
     <section ref={ref} className="relative isolate flex min-h-[100svh] items-end overflow-hidden pb-20 pt-32 md:items-center md:pb-24">
       {/* Footage */}
       <motion.div aria-hidden="true" style={{ y: mediaY, scale: mediaScale }} className="absolute inset-0 -z-30 will-transform">
-        <img src={HERO_POSTER} alt="" className="absolute inset-0 h-full w-full object-cover" fetchpriority="high" decoding="async" />
-        {showVideo && (
-          <video
-            ref={videoRef}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-aero ${ready ? "opacity-100" : "opacity-0"}`}
-            src={HERO_VIDEO}
-            poster={HERO_POSTER}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            onCanPlay={() => setReady(true)}
-          />
-        )}
+        <img src={HERO_CLIPS[active].poster} alt="" className="absolute inset-0 h-full w-full object-cover" fetchpriority="high" decoding="async" />
+        {showVideo &&
+          HERO_CLIPS.map((clip, i) => (
+            <video
+              key={clip.video}
+              ref={(el) => (videoRefs.current[i] = el)}
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-aero ${ready && i === active ? "opacity-100" : "opacity-0"}`}
+              src={clip.video}
+              muted
+              playsInline
+              preload="auto"
+              onPlaying={() => setReady(true)}
+              onError={() => i === active && setActive(0)}
+              onEnded={handleEnded}
+            />
+          ))}
       </motion.div>
 
       {/* Grade: darken for legibility, keep the footage readable on the right */}
@@ -158,7 +177,7 @@ export default function Hero() {
                 </button>
               )}
             </div>
-            <p className="mt-3 font-mono text-[0.78rem] text-inkdim">{HERO_CAPTION}</p>
+            <p className="mt-3 font-mono text-[0.78rem] text-inkdim">{HERO_CLIPS[active].caption}</p>
             <dl className="mt-5 grid grid-cols-3 gap-3 border-t border-hairline pt-4">
               {[
                 ["Est.", SITE.founded],
