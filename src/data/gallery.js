@@ -176,17 +176,7 @@ export const GALLERY = [
     height: 899,
     color: "#3a1a1a",
   },
-  {
-    id: "technoxian-2026-auditorium",
-    src: "/images/gallery/competitions/technoxian-2026-auditorium-lg.webp",
-    alt: "Audience seated in a large auditorium facing a stage screen",
-    caption: "Technoxian 2026",
-    category: "competitions",
-    year: 2026,
-    width: 1599,
-    height: 899,
-    color: "#3a1a1a",
-  },
+
     {
     id: "garuda-ddc-2025",
     src: "/images/gallery/competitions/DDC Workshop 25-26.jpg",
