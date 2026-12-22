@@ -84,6 +84,39 @@ export default function ProjectDetail() {
         </div>
       </Section>
 
+      {project.components?.length > 0 && (
+        <Section space="md" rule id="components">
+          <Reveal>
+            <p className="label text-ink">Component weights</p>
+            <p className="mt-2 font-mono text-micro uppercase text-inkdim">Weight in g · distance from datum in mm · moment in kg·mm</p>
+            <div className="mt-5 overflow-x-auto border border-hairline">
+              <table className="w-full min-w-[40rem] border-collapse text-left font-mono text-[0.8rem] text-ink">
+                <thead>
+                  <tr className="border-b border-hairline text-[0.68rem] uppercase tracking-[0.12em] text-linecyan/90">
+                    <th className="p-3 font-normal">Element</th>
+                    <th className="p-3 font-normal">Specification</th>
+                    <th className="p-3 text-right font-normal">Weight (g)</th>
+                    <th className="p-3 text-right font-normal">Distance (mm)</th>
+                    <th className="p-3 text-right font-normal">Moment (kg·mm)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {project.components.map((c) => (
+                    <tr key={c.element} className="border-b border-hairline last:border-0">
+                      <td className="p-3">{c.element}</td>
+                      <td className="p-3 text-inkdim">{c.spec}</td>
+                      <td className="p-3 text-right">{c.weight}</td>
+                      <td className="p-3 text-right">{c.distance}</td>
+                      <td className="p-3 text-right">{c.moment}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Reveal>
+        </Section>
+      )}
+
       <Section space="md" rule id="cad">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">

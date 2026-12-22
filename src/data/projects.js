@@ -153,12 +153,36 @@ export const PROJECTS = [
     cover: "/images/projects/thestral-addc-quadrotor/ADDC%2024-25.jpeg",
     modelUrl: null, // e.g. "/models/<slug>.glb"
     color: "#5a5a58",
-    specLine: { span: TBD, mtow: TBD, endurance: TBD },
+    specLine: { span: "468 mm", mtow: "1.8 kg", endurance: TBD },
     specs: [
       ["Configuration", "Quadrotor, X layout"],
-      ["Motor-to-motor", TBD],
-      ["MTOW", TBD],
+      ["Motor-to-motor", "468 mm diagonal (331 mm between adjacent motors)"], // FROM DRAWING ADDC2025024
+      ["All-up weight", "1.8 kg"], // FROM DRAWING ADDC2025024
+      ["Materials", "Carbon fibre, PLA, Aeroply, aluminium"], // FROM DRAWING ADDC2025024
+      ["Safety features", "Propeller guards (Ø340 mm), landing legs"], // FROM DRAWING ADDC2025024
+      ["Payload", "Payload claw under the centre body"], // FROM DRAWING ADDC2025024
+      ["Battery", "GNB 4000 mAh 4S 70/140C LiPo"], // FROM WEIGHT TABLE
+      ["Flight controller", "Pixhawk 6C"], // FROM WEIGHT TABLE
+      ["Companion computer", "Raspberry Pi 5, 8 GB"], // FROM WEIGHT TABLE
+      ["Motors", "SunnySky X2212 KV980 V3"], // FROM WEIGHT TABLE
+      ["Propellers", "9 × 4.7 in"], // FROM WEIGHT TABLE
       ["Endurance", TBD],
+    ],
+    // Component weight & balance table (from the CAD weight sheet).
+    // weight in grams, distance from datum in mm, moment in kg·mm (as given on the sheet).
+    components: [
+      { element: "Battery", spec: "GNB 4000 mAh 4S 70/140C LiPo Battery", weight: 331, distance: 0, moment: 0 },
+      { element: "GPS", spec: "HEX Here 3+ CAN GNSS Module", weight: 52, distance: 64.5, moment: 3.35 },
+      { element: "Flight Controller", spec: "Pixhawk 6c", weight: 59.3, distance: 36.5, moment: 2.16 },
+      { element: "Companion Comp.", spec: "Raspberry Pi 5 Model 8GB", weight: 70, distance: 36.5, moment: 4.85 },
+      { element: "PDB", spec: "Power Distribution Board - PM 07", weight: 45, distance: 0, moment: 0 },
+      { element: "FPV Cam", spec: "Caddx Ratel 2 1/1.8\" 1200TVL 2.1mm Camera", weight: 6, distance: 3, moment: 0.02 },
+      { element: "Detection Cam", spec: "Raspberry Pi Camera Module 3 Wide", weight: 10, distance: 36.5, moment: 0.37 },
+      { element: "ESC", spec: "ReadyToSky 45A BLHeli_S", weight: 20, distance: 36.5, moment: 0.73 },
+      { element: "Motor", spec: "SunnySky X2212 KV980 V3", weight: 57, distance: 36.5, moment: 0.14 },
+      { element: "VTX", spec: "VTX TS835", weight: 5.6, distance: 36.5, moment: 0.2 },
+      { element: "Propeller", spec: "Propellers (9 X 4.7)", weight: 10, distance: 30, moment: 0.3 },
+      { element: "Portable Hotspot", spec: "WIFI DONGLE", weight: 89, distance: 0, moment: 0 },
     ],
     gallery: [
       { src: "/images/gallery/workshop/thestral-design-review-lg.webp", width: 800, height: 1066, alt: "Team members with faculty behind a quadrotor on a lab bench", caption: "Design review with faculty" },
