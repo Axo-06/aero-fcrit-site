@@ -44,7 +44,6 @@ function applyCors(req, res) {
   const origin = req.headers.origin;
   if (
     !origin ||
-    allowedOrigins.length === 0 ||
     isSameOrigin(origin, req.headers.host) ||
     allowedOrigins.includes(origin)
   ) {

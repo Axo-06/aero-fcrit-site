@@ -11,11 +11,9 @@ import { buildContactEmail } from "../api/_lib/contactEmail.js";
 const app = express();
 const PORT = process.env.PORT || 4000;
 
-// Trust only the first proxy hop (e.g. your reverse proxy / load balancer).
-// Without this, req.ip falls back to the raw socket address and ignores
-// X-Forwarded-For, which is what we want unless you know you're behind
-// exactly one trusted proxy — adjust if your deployment differs.
-app.set("trust proxy", 1);
+// Number of reverse proxies in front of this server. The default (0) ignores
+// X-Forwarded-For, so callers can't fake their IP to get past the rate limit.
+app.set("trust proxy", Number(process.env.TRUST_PROXY || 0));
 
 // Same-host requests are accepted automatically. Set ALLOWED_ORIGINS as a
 // comma-separated list to permit additional cross-origin callers.
@@ -37,7 +35,6 @@ app.use((req, res, next) => {
   const origin = req.headers.origin;
   const allowed =
     !origin ||
-    allowedOrigins.length === 0 ||
     isSameOrigin(origin, req.headers.host) ||
     allowedOrigins.includes(origin);
 

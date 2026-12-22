@@ -52,7 +52,8 @@ export function buildContactEmail(body = {}) {
 
   if (!name || !email || !message.trim()) return { status: 400, error: "Name, email, and message are required." };
   if (name.length > 200 || subject.length > 200) return { status: 400, error: "Input is too long." };
-  if (!EMAIL_RE.test(email)) return { status: 400, error: "Please provide a valid email address." };
+  // Check the length first: EMAIL_RE gets very slow on long crafted input.
+  if (email.length > 254 || !EMAIL_RE.test(email)) return { status: 400, error: "Please provide a valid email address." };
   if (message.length > 5000) return { status: 400, error: "Message is too long." };
 
   // Optional structured fields from the inquiry tabs: [{ label, value }]
