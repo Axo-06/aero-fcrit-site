@@ -52,7 +52,7 @@ export const PROJECTS = [
     cover: "/images/projects/thestral-aerothon-2026-quadrotor/cover.webp",
     modelUrl: "/models/thestral.glb", // drop the export at public/models/thestral.glb (or change the path/extension)
     color: "#3d4a3a",
-    specLine: { span: "470 mm", mtow: "1.99 kg", endurance: TBD },
+    specLine: { span: "470 mm", mtow: "1.99 kg" },
     specs: [
       ["Configuration", "Quadrotor, X layout"],
       ["All-up weight", "1.99 kg (SLS frame)"], // FROM BUILD SHEET
@@ -64,7 +64,6 @@ export const PROJECTS = [
       ["Companion computer", "Raspberry Pi 5 + AI HAT+ 2"], // FROM BUILD SHEET
       ["Sensing", "LDROBOT STL-19P LiDAR, downward HQ camera, forward IMX708"], // FROM BUILD SHEET
       ["Links", "433 MHz telemetry, ELRS 2.4 GHz RC, 4G (SIM7600G-H)"], // FROM BUILD SHEET
-      ["Endurance", TBD], // flight-test value pending
     ],
     gallery: [
       { src: "/images/gallery/builds/thestral-quadrotor-aerothon-2026-lg.webp", width: 1200, height: 1599, alt: "Thestral quadrotor on grass at the AeroTHON 2026 field", caption: "Competition configuration" },
@@ -90,7 +89,7 @@ export const PROJECTS = [
     cover: "/images/projects/garuda-ddc-2026-fixed-wing/cover.webp",
     modelUrl: "/models/garuda.glb", // drop the export at public/models/garuda.glb (or change the path/extension)
     color: "#2d3a52",
-    specLine: { span: TBD, mtow: TBD, endurance: TBD },
+    specLine: { span: TBD, mtow: TBD },
     specs: [
       ["Configuration", TBD], // was "High wing, conventional tail", but the cover photo shows a low-mounted wing: confirm
       ["Wingspan", TBD],
@@ -98,7 +97,6 @@ export const PROJECTS = [
       ["Airfoil", TBD],
       ["Propulsion", TBD],
       ["Construction", TBD],
-      ["Endurance", TBD],
     ],
     gallery: [
       { src: "/images/gallery/builds/garuda-fixed-wing-dusk-lg.webp", width: 800, height: 1066, alt: "Blue and red fixed-wing aircraft on a field at dusk", caption: "Field day" },
@@ -123,13 +121,12 @@ export const PROJECTS = [
     cover: "/images/projects/garuda-twin-boom-airframe/cover.webp",
     modelUrl: null, // e.g. "/models/<slug>.glb"
     color: "#4d5a46",
-    specLine: { span: TBD, mtow: TBD, endurance: TBD },
+    specLine: { span: TBD, mtow: TBD },
     specs: [
       ["Configuration", "Twin-boom, central pod"],
       ["Wingspan", TBD],
       ["MTOW", TBD],
       ["Propulsion", TBD],
-      ["Endurance", TBD],
     ],
     gallery: [
       { src: "/images/gallery/builds/garuda-twin-boom-airframe-lg.webp", width: 1178, height: 870, alt: "Twin-boom fixed-wing aircraft on grass", caption: "Twin-boom airframe" },
@@ -153,7 +150,7 @@ export const PROJECTS = [
     cover: "/images/projects/thestral-addc-quadrotor/ADDC%2024-25.jpeg",
     modelUrl: null, // e.g. "/models/<slug>.glb"
     color: "#5a5a58",
-    specLine: { span: "468 mm", mtow: "1.8 kg", endurance: TBD },
+    specLine: { span: "468 mm", mtow: "1.8 kg" },
     specs: [
       ["Configuration", "Quadrotor, X layout"],
       ["Motor-to-motor", "468 mm diagonal (331 mm between adjacent motors)"], // FROM DRAWING ADDC2025024
@@ -166,23 +163,6 @@ export const PROJECTS = [
       ["Companion computer", "Raspberry Pi 5, 8 GB"], // FROM WEIGHT TABLE
       ["Motors", "SunnySky X2212 KV980 V3"], // FROM WEIGHT TABLE
       ["Propellers", "9 × 4.7 in"], // FROM WEIGHT TABLE
-      ["Endurance", TBD],
-    ],
-    // Component weight & balance table (from the CAD weight sheet).
-    // weight in grams, distance from datum in mm, moment in kg·mm (as given on the sheet).
-    components: [
-      { element: "Battery", spec: "GNB 4000 mAh 4S 70/140C LiPo Battery", weight: 331, distance: 0, moment: 0 },
-      { element: "GPS", spec: "HEX Here 3+ CAN GNSS Module", weight: 52, distance: 64.5, moment: 3.35 },
-      { element: "Flight Controller", spec: "Pixhawk 6c", weight: 59.3, distance: 36.5, moment: 2.16 },
-      { element: "Companion Comp.", spec: "Raspberry Pi 5 Model 8GB", weight: 70, distance: 36.5, moment: 4.85 },
-      { element: "PDB", spec: "Power Distribution Board - PM 07", weight: 45, distance: 0, moment: 0 },
-      { element: "FPV Cam", spec: "Caddx Ratel 2 1/1.8\" 1200TVL 2.1mm Camera", weight: 6, distance: 3, moment: 0.02 },
-      { element: "Detection Cam", spec: "Raspberry Pi Camera Module 3 Wide", weight: 10, distance: 36.5, moment: 0.37 },
-      { element: "ESC", spec: "ReadyToSky 45A BLHeli_S", weight: 20, distance: 36.5, moment: 0.73 },
-      { element: "Motor", spec: "SunnySky X2212 KV980 V3", weight: 57, distance: 36.5, moment: 0.14 },
-      { element: "VTX", spec: "VTX TS835", weight: 5.6, distance: 36.5, moment: 0.2 },
-      { element: "Propeller", spec: "Propellers (9 X 4.7)", weight: 10, distance: 30, moment: 0.3 },
-      { element: "Portable Hotspot", spec: "WIFI DONGLE", weight: 89, distance: 0, moment: 0 },
     ],
     gallery: [
       { src: "/images/gallery/workshop/thestral-design-review-lg.webp", width: 800, height: 1066, alt: "Team members with faculty behind a quadrotor on a lab bench", caption: "Design review with faculty" },

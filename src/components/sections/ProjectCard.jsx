@@ -49,11 +49,10 @@ export default function ProjectCard({ project, priority, className, large }) {
           </div>
           <ArrowUpRight size={20} strokeWidth={1.25} className="mt-1 shrink-0 text-inkdim transition-[transform,color] duration-500 ease-aero group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brass" aria-hidden="true" />
         </div>
-        <dl className="mt-auto grid grid-cols-3 gap-3 border-t border-hairline pt-4 [margin-top:max(1.5rem,auto)]">
+        <dl className="mt-auto grid grid-cols-2 gap-3 border-t border-hairline pt-4 [margin-top:max(1.5rem,auto)]">
           {[
             ["Span", s.span],
             ["MTOW", s.mtow],
-            ["Endur.", s.endurance],
           ].map(([k, v]) => (
             <div key={k}>
               <dt className="font-mono text-micro uppercase text-inkdim/80">{k}</dt>
