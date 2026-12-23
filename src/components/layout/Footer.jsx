@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { CONTACT, NAV as NAV_ALL, NAV_SECONDARY, SITE, DIVISIONS } from "../../data/site.js";
-import { HAS_POSTS } from "../../lib/blog.js";
+import { isVisible } from "../../lib/nav.js";
 import { Container } from "../ui/Container.jsx";
 import { Logo } from "./Logo.jsx";
 
-const NAV = NAV_ALL.filter((n) => !n.requiresPosts || HAS_POSTS);
+const NAV = NAV_ALL.filter(isVisible);
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -41,7 +41,7 @@ export default function Footer() {
             <div>
               <p className="label mb-4 text-ink">Club</p>
               <ul className="space-y-2.5">
-                {NAV_SECONDARY.filter((n) => !n.requiresPosts || HAS_POSTS).map((l) => (
+                {NAV_SECONDARY.filter(isVisible).map((l) => (
                   <li key={l.to}>
                     <Link to={l.to} className="text-sm text-inkdim transition-colors hover:text-ink">
                       {l.label}

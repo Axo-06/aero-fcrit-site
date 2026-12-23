@@ -4,6 +4,8 @@
 // Deployed automatically at POST /api/contact.
 
 import nodemailer from "nodemailer";
+import { sendAutoReply } from "./_lib/autoReply.js";
+import { overSharedLimit, verifyTurnstile } from "./_lib/protect.js";
 import { buildContactEmail } from "./_lib/contactEmail.js";
 
 // Reused across warm invocations of the same function instance.
@@ -89,18 +91,23 @@ export default async function handler(req, res) {
     // first entry is the true client IP — trustworthy in that specific
     // deployment context (unlike a self-hosted box with no trusted proxy).
     const ip = (req.headers["x-forwarded-for"] || "").split(",")[0].trim() || req.socket?.remoteAddress || "unknown";
-    if (isRateLimited(ip)) {
+    if (isRateLimited(ip) || (await overSharedLimit(`contact:${ip}`, MAX_PER_WINDOW, WINDOW_MS / 1000))) {
       return res.status(429).json({ error: "Too many submissions. Please try again later." });
     }
 
     const result = buildContactEmail(req.body || {});
     if (result.honeypot) return res.status(200).json({ ok: true });
     if (result.error) return res.status(result.status).json({ error: result.error });
+    if (!(await verifyTurnstile(req.body?.turnstileToken, ip))) {
+      return res.status(400).json({ error: "The spam check didn't pass. Please try again." });
+    }
 
     await getTransporter().sendMail({
       from: `"Aero FCRIT Website" <${process.env.SMTP_USER}>`,
       ...result.mail,
     });
+
+    await sendAutoReply(getTransporter(), result.mail.replyTo);
 
     return res.status(200).json({ ok: true });
   } catch (err) {

@@ -1,4 +1,6 @@
 import { usePageMeta } from "../lib/usePageMeta.js";
+import { HAS_ALUMNI } from "../lib/alumni.js";
+import AlumniSpotlight from "../components/sections/AlumniSpotlight.jsx";
 import { HAS_POSTS } from "../lib/blog.js";
 import Hero from "../components/sections/Hero.jsx";
 import CredibilityStrip from "../components/sections/CredibilityStrip.jsx";
@@ -18,6 +20,7 @@ const SECTIONS = [
   { key: "fleet", C: FeaturedProjects },
   { key: "gallery", C: GalleryPreview },
   { key: "record", C: AchievementsPreview },
+  { key: "alumni", C: AlumniSpotlight, show: HAS_ALUMNI },
   { key: "partners", C: PartnersStrip },
   { key: "blog", C: LatestPosts, show: HAS_POSTS },
   { key: "contact", C: ContactRoutes },

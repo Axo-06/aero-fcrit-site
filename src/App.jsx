@@ -26,6 +26,7 @@ const Blog = lazy(load("/blog"));
 const BlogPost = lazy(load("/blog/:slug"));
 // Design review only: palette switcher over the full proposed homepage (noindex, not linked)
 const ThemePreview = lazy(load("/theme-preview"));
+const Alumni = lazy(load("/alumni"));
 const NotFound = lazy(load("*"));
 
 function RouteFallback() {
@@ -83,6 +84,7 @@ function AnimatedRoutes() {
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/theme-preview" element={<ThemePreview />} />
+            <Route path="/alumni" element={<Alumni />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/join" element={<Navigate to="/contact?type=general" replace />} />
             <Route path="*" element={<NotFound />} />

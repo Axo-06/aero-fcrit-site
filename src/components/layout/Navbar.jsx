@@ -3,7 +3,7 @@ import { NavLink, Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { ArrowUpRight, ChevronDown, Menu, Search, X } from "lucide-react";
 import { NAV as NAV_ALL, NAV_SECONDARY, CONTACT } from "../../data/site.js";
-import { HAS_POSTS } from "../../lib/blog.js";
+import { isVisible } from "../../lib/nav.js";
 import { isMac, openCommandPalette } from "../command/CommandPalette.jsx";
 import { EASE } from "../../lib/motion.js";
 import { cn } from "../../lib/utils.js";
@@ -12,9 +12,8 @@ import { Button } from "../ui/Button.jsx";
 import { Magnetic } from "../ui/Magnetic.jsx";
 import { IconSwap } from "../ui/IconSwap.jsx";
 
-const visible = (n) => !n.requiresPosts || HAS_POSTS;
-const NAV = NAV_ALL.filter(visible);
-const MORE = NAV_SECONDARY.filter(visible);
+const NAV = NAV_ALL.filter(isVisible);
+const MORE = NAV_SECONDARY.filter(isVisible);
 
 export default function Navbar() {
   const { scrollY } = useScroll();

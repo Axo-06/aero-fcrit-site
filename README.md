@@ -3,7 +3,7 @@
 Official site of Aero FCRIT, the aeromodelling and UAV club of Fr. C. Rodrigues Institute of Technology, Vashi:
 **Team Garuda** (fixed-wing) and **Team Thestral** (multirotor).
 
-Vite + React 18, Tailwind CSS 3, `motion`, React Router 6. Contact form email via a Vercel serverless function
+Vite, React 19, Tailwind CSS 4, `motion`, React Router 7. Contact form email via a Vercel serverless function
 (`api/contact.js`) or the local Express server (`server/`). Design system notes: [`REDESIGN.md`](REDESIGN.md).
 Image conventions: [`docs/ASSETS.md`](docs/ASSETS.md).
 
@@ -50,6 +50,20 @@ Pushing to `main` deploys on Vercel. Required Vercel env vars: `SMTP_HOST`, `SMT
 4. Commit and push. Read time, related articles, the home-page "Latest from the Blog" grid,
    the Blog nav link, the Ctrl+K search entry and the sitemap entry all update automatically.
    (The Blog link and home section stay hidden until the first non-draft post exists.)
+
+## Add an alumni testimonial
+
+Copy `src/content/alumni/_TEMPLATE.md` to `src/content/alumni/<full-name>.md`, fill it in and push.
+Put the photo (square works best) in `public/images/alumni/`, or delete the `photo` line.
+The home page section, the `/alumni` page and its links appear only once one non-draft file exists.
+`featured: true` gives a testimonial the large card. Publish only words the person wrote and agreed to share.
+
+## Spam protection and auto-reply (Vercel env vars)
+
+| Variable | Purpose |
+| --- | --- |
+| `VITE_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile bot check. Set both together, then redeploy. Auto-replies are sent only when this is on. |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Rate limit shared by all instances, and one auto-reply per address per day. |
 
 ## Add the 3D CAD models
 

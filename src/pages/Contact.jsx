@@ -12,6 +12,7 @@ import PageHeader from "../components/sections/PageHeader.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Card } from "../components/ui/Card.jsx";
 import { Section } from "../components/ui/Section.jsx";
+import { Turnstile, TURNSTILE_KEY } from "../components/ui/Turnstile.jsx";
 import { IconSwap } from "../components/ui/IconSwap.jsx";
 import { copyText, toast } from "../components/ui/Toast.jsx";
 
@@ -69,6 +70,7 @@ export default function Contact() {
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
   const [serverError, setServerError] = useState("");
   const formRef = useRef(null);
+  const [token, setToken] = useState("");
   const mounted = useRef(true);
   useEffect(() => {
     mounted.current = true;
@@ -103,6 +105,11 @@ export default function Contact() {
       formRef.current?.querySelector(`[name="${first}"]`)?.focus();
       return;
     }
+    if (TURNSTILE_KEY && !token) {
+      setStatus("error");
+      setServerError("The spam check isn't finished. Wait a moment and send again.");
+      return;
+    }
     setStatus("sending");
     setServerError("");
     const d = values.details[type.id] || {};
@@ -123,6 +130,7 @@ export default function Contact() {
           details,
           message: values.message.trim(),
           company: values.company, // honeypot
+          turnstileToken: token,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -251,6 +259,8 @@ export default function Contact() {
                       />
                     )}
                   </Field>
+
+                  <Turnstile onToken={setToken} className="sm:col-span-2" />
 
                   <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
                     <AnimatePresence>

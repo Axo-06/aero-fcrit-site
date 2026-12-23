@@ -6,6 +6,8 @@ import express from "express";
 import cors from "cors";
 import nodemailer from "nodemailer";
 import "dotenv/config";
+import { sendAutoReply } from "../api/_lib/autoReply.js";
+import { overSharedLimit, verifyTurnstile } from "../api/_lib/protect.js";
 import { buildContactEmail } from "../api/_lib/contactEmail.js";
 
 const app = express();
@@ -83,7 +85,7 @@ const transporter = nodemailer.createTransport({
 app.post("/api/contact", async (req, res) => {
   try {
     const ip = req.ip || req.socket.remoteAddress;
-    if (isRateLimited(ip)) {
+    if (isRateLimited(ip) || (await overSharedLimit(`contact:${ip}`, MAX_PER_WINDOW, WINDOW_MS / 1000))) {
       return res.status(429).json({ error: "Too many submissions. Please try again later." });
     }
 
@@ -91,11 +93,16 @@ app.post("/api/contact", async (req, res) => {
     // Honeypot hit: silently pretend success
     if (result.honeypot) return res.json({ ok: true });
     if (result.error) return res.status(result.status).json({ error: result.error });
+    if (!(await verifyTurnstile(req.body?.turnstileToken, ip))) {
+      return res.status(400).json({ error: "The spam check didn't pass. Please try again." });
+    }
 
     await transporter.sendMail({
       from: `"Aero FCRIT Website" <${process.env.SMTP_USER}>`,
       ...result.mail,
     });
+
+    await sendAutoReply(transporter, result.mail.replyTo);
 
     res.json({ ok: true });
   } catch (err) {

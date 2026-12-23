@@ -5,6 +5,7 @@ import { PROJECTS } from "../../data/projects.js";
 import { RECORDS } from "../../data/achievements.js";
 import { SPONSOR_DECK } from "../../data/content.js";
 import { INQUIRY_TYPES } from "../../data/inquiries.js";
+import { isVisible } from "../../lib/nav.js";
 import { POSTS, formatDate } from "../../lib/blog.js";
 
 // kind: "page" | "division" | "project" | "model" | "post" | "record" | "contact" | "action"
@@ -13,7 +14,7 @@ export function buildIndex() {
   const add = (group, item) => items.push({ group, ...item, id: `${group}:${item.title}:${items.length}` });
 
   // Pages
-  const pages = [{ to: "/", label: "Home" }, ...NAV.filter((p) => !p.requiresPosts || POSTS.length), ...NAV_SECONDARY];
+  const pages = [{ to: "/", label: "Home" }, ...NAV.filter(isVisible), ...NAV_SECONDARY.filter(isVisible)];
   const seen = new Set();
   for (const p of pages) {
     if (seen.has(p.to)) continue;

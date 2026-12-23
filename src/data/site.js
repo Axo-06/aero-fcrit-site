@@ -42,6 +42,7 @@ export const NAV_SECONDARY = [
   { to: "/about", label: "About" },
   { to: "/gallery", label: "Gallery" },
   { to: "/blog", label: "Blog", requiresPosts: true },
+  { to: "/alumni", label: "Alumni", requiresAlumni: true },
   { to: "/news", label: "News" },
   { to: "/faq", label: "FAQ" },
   { to: "/contact", label: "Contact" },
