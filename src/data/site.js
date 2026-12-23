@@ -32,6 +32,7 @@ export const CONTACT = {
 // `NAV_SECONDARY` sits under "More" on desktop, in a second group on mobile, and in the footer.
 // `requiresPosts` items are hidden until at least one blog post is published.
 export const NAV = [
+  { to: "/airborne", label: "Airborne 2027", requiresAirborne: true, highlight: true },
   { to: "/projects", label: "Fleet" },
   { to: "/achievements", label: "Record" },
   { to: "/team", label: "Team" },

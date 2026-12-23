@@ -74,7 +74,8 @@ export default function Navbar() {
                   className={({ isActive }) =>
                     cn(
                       "group relative block px-3.5 py-2 font-mono text-[0.72rem] uppercase tracking-[0.14em] transition-colors duration-300",
-                      isActive ? "text-ink" : "text-inkdim hover:text-ink"
+                      isActive ? "text-ink" : "text-inkdim hover:text-ink",
+                      item.highlight && "whitespace-nowrap font-bold !text-brass"
                     )
                   }
                 >
@@ -165,7 +166,7 @@ export default function Navbar() {
                     className={({ isActive }) =>
                       cn(
                         "flex items-baseline justify-between py-4 font-display text-3xl font-bold uppercase tracking-tight",
-                        isActive ? "text-brass" : "text-ink"
+                        isActive || item.highlight ? "text-brass" : "text-ink"
                       )
                     }
                   >

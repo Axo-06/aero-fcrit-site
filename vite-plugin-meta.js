@@ -15,6 +15,7 @@ const PAGES = [
   ["/team", "Team", "Faculty advisors, leadership and sub-teams of Aero FCRIT: Team Garuda (fixed-wing) and Team Thestral (multirotor)."],
   ["/about", "About", "Mission, history and faculty of Aero FCRIT, the SAE India student-chapter UAV club at FCRIT Vashi."],
   ["/sponsors", "Sponsors", "Partner with Aero FCRIT: put your components and brand on national-winning UAVs. Sponsorship tiers and deck."],
+  ["/airborne", "Airborne 2027", "Airborne 2027 registrations are live. Register and view the brochure."],
   ["/news", "News", "Latest results, builds and announcements from Aero FCRIT."],
   ["/faq", "FAQ", "Joining, time commitment, fees and sponsorship: common questions about Aero FCRIT."],
   ["/contact", "Contact & Sponsorship", "Sponsor or partner with Aero FCRIT, invite us for a workshop or event, send a technical or media query, or ask about joining the club."],
