@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, animate, motion, useMotionValue } from "motion/react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { EASE } from "../../lib/motion.js";
 import { preload, variants } from "../../lib/image.js";
@@ -39,14 +39,23 @@ function LightboxDialog({ items, index, onIndexChange, onClose, scope }) {
   const item = items[index];
   const total = items.length;
   const lg = variants(item.src).lg;
+  const x = useMotionValue(0); // drives the edge nudge
+  const atStart = index === 0;
+  const atEnd = index === total - 1;
 
   const go = useCallback(
     (step) => {
       if (total < 2) return;
+      const next = index + step;
+      if (next < 0 || next >= total) {
+        // past the edge: stretch a little, then spring back
+        animate(x, [x.get(), -step * 48, 0], { duration: 0.4, ease: EASE });
+        return;
+      }
       setDir(step);
-      onIndexChange((index + step + total) % total);
+      onIndexChange(next);
     },
-    [index, total, onIndexChange]
+    [index, total, onIndexChange, x]
   );
 
   // Close: return focus to the tile of the photo currently shown (or the opener)
@@ -99,10 +108,9 @@ function LightboxDialog({ items, index, onIndexChange, onClose, scope }) {
 
   // Preload neighbours (large variant only)
   useEffect(() => {
-    if (total < 2) return;
-    preload(variants(items[(index + 1) % total].src).lg);
-    preload(variants(items[(index - 1 + total) % total].src).lg);
-  }, [index, items, total]);
+    if (items[index + 1]) preload(variants(items[index + 1].src).lg);
+    if (items[index - 1]) preload(variants(items[index - 1].src).lg);
+  }, [index, items]);
 
   const ratio = item.width / item.height;
   const counter = `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
@@ -153,6 +161,7 @@ function LightboxDialog({ items, index, onIndexChange, onClose, scope }) {
 
       {/* Stage */}
       <div className="pointer-events-none relative z-1 flex flex-1 items-center justify-center px-3 sm:px-20">
+        <motion.div style={{ x }} className="flex w-full justify-center">
         <AnimatePresence initial={false} custom={dir} mode="popLayout">
           <motion.div
             key={item.id}
@@ -165,7 +174,7 @@ function LightboxDialog({ items, index, onIndexChange, onClose, scope }) {
             transition={{ duration: 0.55, ease: EASE }}
             drag={total > 1 ? "x" : false}
             dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={0.18}
+            dragElastic={{ left: atEnd ? 0.15 : 0.6, right: atStart ? 0.15 : 0.6 }}
             onDragEnd={(_, info) => {
               if (info.offset.x < -SWIPE_PX) go(1);
               else if (info.offset.x > SWIPE_PX) go(-1);
@@ -180,6 +189,7 @@ function LightboxDialog({ items, index, onIndexChange, onClose, scope }) {
             </motion.div>
           </motion.div>
         </AnimatePresence>
+        </motion.div>
       </div>
 
       {/* Caption */}
@@ -192,7 +202,7 @@ function LightboxDialog({ items, index, onIndexChange, onClose, scope }) {
       >
         <div className="flex items-center justify-between gap-3 sm:justify-center">
           {total > 1 && (
-            <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className="glass inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[3px] text-ink sm:hidden">
+            <button type="button" onClick={() => go(-1)} aria-label="Previous photo" aria-disabled={atStart} className="aria-disabled:opacity-35 glass inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[3px] text-ink sm:hidden">
               <ChevronLeft size={18} strokeWidth={1.5} />
             </button>
           )}
@@ -203,7 +213,7 @@ function LightboxDialog({ items, index, onIndexChange, onClose, scope }) {
             <p className="mt-2 text-sm text-ink sm:text-base">{item.caption}</p>
           </div>
           {total > 1 && (
-            <button type="button" onClick={() => go(1)} aria-label="Next photo" className="glass inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[3px] text-ink sm:hidden">
+            <button type="button" onClick={() => go(1)} aria-label="Next photo" aria-disabled={atEnd} className="aria-disabled:opacity-35 glass inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[3px] text-ink sm:hidden">
               <ChevronRight size={18} strokeWidth={1.5} />
             </button>
           )}
@@ -213,10 +223,10 @@ function LightboxDialog({ items, index, onIndexChange, onClose, scope }) {
       {/* Prev / next */}
       {total > 1 && (
         <>
-          <NavButton side="left" onClick={() => go(-1)} label="Previous photo">
+          <NavButton side="left" disabled={atStart} onClick={() => go(-1)} label="Previous photo">
             <ChevronLeft size={20} strokeWidth={1.5} />
           </NavButton>
-          <NavButton side="right" onClick={() => go(1)} label="Next photo">
+          <NavButton side="right" disabled={atEnd} onClick={() => go(1)} label="Next photo">
             <ChevronRight size={20} strokeWidth={1.5} />
           </NavButton>
         </>
@@ -225,17 +235,18 @@ function LightboxDialog({ items, index, onIndexChange, onClose, scope }) {
   );
 }
 
-function NavButton({ side, onClick, label, children }) {
+function NavButton({ side, onClick, label, disabled, children }) {
   return (
     <motion.button
       type="button"
       onClick={onClick}
       aria-label={label}
+      aria-disabled={disabled}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4, ease: EASE, delay: 0.15 }}
-      className={`glass absolute top-1/2 z-3 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-[3px] text-ink transition-colors hover:bg-panelhi sm:inline-flex ${
+      className={`aria-disabled:!opacity-35 glass absolute top-1/2 z-3 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-[3px] text-ink transition-colors hover:bg-panelhi sm:inline-flex ${
         side === "left" ? "left-4 lg:left-6" : "right-4 lg:right-6"
       }`}
     >

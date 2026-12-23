@@ -8,28 +8,30 @@ import ScrollProgress from "./components/layout/ScrollProgress.jsx";
 import CommandPalette from "./components/command/CommandPalette.jsx";
 import { Toaster } from "./components/ui/Toast.jsx";
 import { EASE } from "./lib/motion.js";
+import { listenForIntent, load } from "./lib/routes.js";
+import LoadError from "./components/layout/LoadError.jsx";
 
-const Home = lazy(() => import("./pages/Home.jsx"));
-const Projects = lazy(() => import("./pages/Projects.jsx"));
-const ProjectDetail = lazy(() => import("./pages/ProjectDetail.jsx"));
-const Gallery = lazy(() => import("./pages/Gallery.jsx"));
-const Team = lazy(() => import("./pages/Team.jsx"));
-const Achievements = lazy(() => import("./pages/Achievements.jsx"));
-const About = lazy(() => import("./pages/About.jsx"));
-const Sponsors = lazy(() => import("./pages/Sponsors.jsx"));
-const News = lazy(() => import("./pages/News.jsx"));
-const FAQ = lazy(() => import("./pages/FAQ.jsx"));
-const Contact = lazy(() => import("./pages/Contact.jsx"));
-const Blog = lazy(() => import("./pages/Blog.jsx"));
-const BlogPost = lazy(() => import("./pages/BlogPost.jsx"));
+const Home = lazy(load("/"));
+const Projects = lazy(load("/projects"));
+const ProjectDetail = lazy(load("/projects/:slug"));
+const Gallery = lazy(load("/gallery"));
+const Team = lazy(load("/team"));
+const Achievements = lazy(load("/achievements"));
+const About = lazy(load("/about"));
+const Sponsors = lazy(load("/sponsors"));
+const News = lazy(load("/news"));
+const FAQ = lazy(load("/faq"));
+const Contact = lazy(load("/contact"));
+const Blog = lazy(load("/blog"));
+const BlogPost = lazy(load("/blog/:slug"));
 // Design review only: palette switcher over the full proposed homepage (noindex, not linked)
-const ThemePreview = lazy(() => import("./pages/ThemePreview.jsx"));
-const NotFound = lazy(() => import("./pages/NotFound.jsx"));
+const ThemePreview = lazy(load("/theme-preview"));
+const NotFound = lazy(load("*"));
 
 function RouteFallback() {
   return (
-    <div className="flex min-h-[70vh] items-center justify-center" role="status" aria-live="polite">
-      <span className="label animate-status-pulse">Loading</span>
+    <div className="flex min-h-[100dvh] items-center justify-center" role="status" aria-live="polite">
+      <span className="label loader-delayed">Loading</span>
     </div>
   );
 }
@@ -64,6 +66,7 @@ function AnimatedRoutes() {
   return (
     <AnimatePresence mode="wait" initial={false} onExitComplete={() => !window.location.hash && window.scrollTo(0, 0)}>
       <PageTransition key={location.pathname}>
+        <LoadError>
         <Suspense fallback={<RouteFallback />}>
           <Routes location={location}>
             <Route path="/" element={<Home />} />
@@ -85,12 +88,15 @@ function AnimatedRoutes() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
+        </LoadError>
       </PageTransition>
     </AnimatePresence>
   );
 }
 
 export default function App() {
+  useEffect(listenForIntent, []);
+
   return (
     <BrowserRouter>
       <MotionConfig reducedMotion="user" transition={{ ease: EASE, duration: 0.7 }}>

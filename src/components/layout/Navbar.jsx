@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { ArrowUpRight, Menu, Search, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, Search, X } from "lucide-react";
 import { NAV as NAV_ALL, NAV_SECONDARY, CONTACT } from "../../data/site.js";
 import { HAS_POSTS } from "../../lib/blog.js";
 import { isMac, openCommandPalette } from "../command/CommandPalette.jsx";
@@ -10,8 +10,11 @@ import { cn } from "../../lib/utils.js";
 import { Logo } from "./Logo.jsx";
 import { Button } from "../ui/Button.jsx";
 import { Magnetic } from "../ui/Magnetic.jsx";
+import { IconSwap } from "../ui/IconSwap.jsx";
 
-const NAV = NAV_ALL.filter((n) => !n.requiresPosts || HAS_POSTS);
+const visible = (n) => !n.requiresPosts || HAS_POSTS;
+const NAV = NAV_ALL.filter(visible);
+const MORE = NAV_SECONDARY.filter(visible);
 
 export default function Navbar() {
   const { scrollY } = useScroll();
@@ -97,6 +100,9 @@ export default function Navbar() {
                 </NavLink>
               </li>
             ))}
+            <li>
+              <MoreMenu />
+            </li>
           </ul>
 
           <div className="flex items-center gap-2">
@@ -126,7 +132,9 @@ export default function Navbar() {
               aria-label={open ? "Close menu" : "Open menu"}
               className="inline-flex h-10 w-10 items-center justify-center rounded-[3px] border border-hairlinestrong text-ink transition-colors hover:bg-white/4 lg:hidden"
             >
-              {open ? <X size={18} strokeWidth={1.5} /> : <Menu size={18} strokeWidth={1.5} />}
+              <IconSwap id={open ? "close" : "menu"}>
+                {open ? <X size={18} strokeWidth={1.5} /> : <Menu size={18} strokeWidth={1.5} />}
+              </IconSwap>
             </button>
           </div>
         </nav>
@@ -145,7 +153,7 @@ export default function Navbar() {
           >
             <div className="bg-blueprint absolute inset-0 opacity-50 mask-fade-b" aria-hidden="true" />
             <ul className="relative px-5 pt-6 sm:px-6">
-              {[...NAV, ...NAV_SECONDARY].map((item, i) => (
+              {NAV.map((item, i) => (
                 <motion.li
                   key={item.to}
                   initial={{ opacity: 0, y: 8 }}
@@ -168,6 +176,15 @@ export default function Navbar() {
                 </motion.li>
               ))}
             </ul>
+            <ul className="relative grid grid-cols-2 gap-x-4 px-5 pt-6 sm:px-6">
+              {MORE.map((item) => (
+                <li key={item.to}>
+                  <NavLink to={item.to} className={({ isActive }) => cn("label block py-3", isActive ? "text-brass" : "text-inkdim")}>
+                    {item.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
             <div className="relative flex flex-col gap-3 px-5 py-8 sm:px-6">
               <Button asChild size="lg">
                 <Link to="/contact?type=general">Join the club</Link>
@@ -180,5 +197,72 @@ export default function Navbar() {
         )}
       </AnimatePresence>
     </header>
+  );
+}
+
+/** Secondary pages, tucked away so the bar offers fewer choices at once. */
+function MoreMenu() {
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const root = useRef(null);
+  const btn = useRef(null);
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e) => !root.current.contains(e.target) && setOpen(false);
+    const onKey = (e) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      btn.current.focus();
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={root} className="relative" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}>
+      <button
+        ref={btn}
+        type="button"
+        aria-expanded={open}
+        aria-controls="more-menu"
+        onClick={() => setOpen((o) => !o)}
+        className={cn(
+          "inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-[0.72rem] uppercase tracking-[0.14em] transition-colors",
+          open || MORE.some((m) => m.to === pathname) ? "text-ink" : "text-inkdim hover:text-ink"
+        )}
+      >
+        More
+        <ChevronDown size={13} strokeWidth={1.5} aria-hidden="true" className={cn("transition-transform duration-200", open && "rotate-180")} />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            id="more-menu"
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.18, ease: EASE }}
+            className="absolute right-0 top-full mt-2 min-w-44 rounded-[4px] border border-hairlinestrong bg-hangardeep p-1.5 shadow-lift"
+          >
+            {MORE.map((item) => (
+              <li key={item.to}>
+                <NavLink
+                  to={item.to}
+                  onClick={() => setOpen(false)}
+                  className={({ isActive }) => cn("label block rounded-[2px] px-3 py-2.5 hover:bg-white/[0.06]", isActive ? "text-brass" : "text-ink")}
+                >
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }

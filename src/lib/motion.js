@@ -8,6 +8,12 @@ export const fadeUp = {
   show: { opacity: 1, y: 0, transition: { duration: DUR.base, ease: EASE } },
 };
 
+/** Slides up from behind an overflow-hidden parent. */
+export const maskUp = {
+  hidden: { y: "105%" },
+  show: { y: "0%", transition: { duration: DUR.slow, ease: EASE } },
+};
+
 export const fade = {
   hidden: { opacity: 0 },
   show: { opacity: 1, transition: { duration: DUR.base, ease: EASE } },

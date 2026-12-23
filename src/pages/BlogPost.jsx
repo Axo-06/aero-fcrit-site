@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Clock, List } from "lucide-react";
 import { categoryTone, formatDate, getPostMeta, loadPostBody, relatedPosts } from "../lib/blog.js";
 import { renderMarkdown } from "../lib/markdown.js";
+import { retry } from "../lib/retry.js";
 import { usePageMeta } from "../lib/usePageMeta.js";
 import { cn } from "../lib/utils.js";
 import PageHeader from "../components/sections/PageHeader.jsx";
@@ -36,7 +37,7 @@ export default function BlogPost() {
     let alive = true;
     setBody(null);
     setFailed(false);
-    loadPostBody(slug)
+    retry(() => loadPostBody(slug))
       .then((b) => alive && (b == null ? setFailed(true) : setBody(b)))
       .catch(() => alive && setFailed(true));
     return () => {

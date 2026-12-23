@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { retry } from "./retry.js";
 
 // Image helpers for the -sm / -md / -lg variant convention.
 //   /images/gallery/builds/garuda-wing-lg.webp
@@ -38,17 +39,24 @@ export function useImageStatus(src) {
     if (!src) return setStatus("missing");
     if (cache.has(src)) return setStatus(cache.get(src));
     let alive = true;
-    const img = new Image();
-    img.decoding = "async";
-    img.onload = () => {
-      cache.set(src, "ok");
-      if (alive) setStatus("ok");
-    };
-    img.onerror = () => {
-      cache.set(src, "missing");
-      if (alive) setStatus("missing");
-    };
-    img.src = src;
+    const attempt = () =>
+      new Promise((resolve, reject) => {
+        const img = new Image();
+        img.decoding = "async";
+        img.onload = resolve;
+        img.onerror = reject;
+        img.src = src;
+      });
+    retry(attempt).then(
+      () => {
+        cache.set(src, "ok");
+        if (alive) setStatus("ok");
+      },
+      () => {
+        cache.set(src, "missing");
+        if (alive) setStatus("missing");
+      }
+    );
     return () => {
       alive = false;
     };

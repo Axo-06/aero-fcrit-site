@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { AlertCircle, ArrowRight, ArrowUpRight, Check, Copy, Download, Loader2, MapPin, Mail } from "lucide-react";
@@ -12,6 +12,7 @@ import PageHeader from "../components/sections/PageHeader.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Card } from "../components/ui/Card.jsx";
 import { Section } from "../components/ui/Section.jsx";
+import { IconSwap } from "../components/ui/IconSwap.jsx";
 import { copyText, toast } from "../components/ui/Toast.jsx";
 
 // Dev: Vite proxies /api → http://localhost:4000 (server/index.js)
@@ -68,6 +69,13 @@ export default function Contact() {
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
   const [serverError, setServerError] = useState("");
   const formRef = useRef(null);
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
   const errors = useMemo(() => validate(values, type), [values, type]);
 
   const setTab = (id) => {
@@ -90,6 +98,7 @@ export default function Contact() {
     const order = ["name", "email", ...type.fields.map((f) => f.name), "message"];
     setTouched(Object.fromEntries(order.map((k) => [k, true])));
     const first = order.find((k) => errors[k]);
+    if (status === "sending") return;
     if (first) {
       formRef.current?.querySelector(`[name="${first}"]`)?.focus();
       return;
@@ -104,6 +113,7 @@ export default function Contact() {
     try {
       const res = await fetch(ENDPOINT, {
         method: "POST",
+        keepalive: true, // still delivers if the visitor leaves straight away
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           inquiryType: type.id,
@@ -121,6 +131,7 @@ export default function Contact() {
       setValues((v) => ({ ...EMPTY, details: { ...v.details, [type.id]: {} } }));
       setTouched({});
     } catch (err) {
+      if (!mounted.current) toast("Your message didn't send. Please try again.", { tone: "info", duration: 6000 });
       setStatus("error");
       setServerError(err instanceof TypeError ? "Network error. Check your connection and try again." : err.message);
     }
@@ -149,24 +160,28 @@ export default function Contact() {
             aria-labelledby={`inq-tab-${type.id}`}
           >
             <AnimatePresence mode="wait" initial={false}>
-              {status === "success" ? (
+              {status === "sending" || status === "success" ? (
                 <motion.div
                   key="ok"
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
+                  exit={{ opacity: 0, transition: { duration: 0.1 } }}
                   transition={{ duration: 0.6, ease: EASE }}
                   role="status"
                   className="flex min-h-104 flex-col items-start justify-center"
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-linecyan/50 text-linecyan">
-                    <Check size={22} strokeWidth={1.5} />
+                  <span className={cn("relative flex h-12 w-12 items-center justify-center rounded-full border border-linecyan/50 text-linecyan", status === "success" && "pulse-confirm")}>
+                    <IconSwap id={status}>
+                      {status === "success" ? <Check size={22} strokeWidth={1.5} /> : <Loader2 size={22} strokeWidth={1.5} className="animate-spin" />}
+                    </IconSwap>
                   </span>
-                  <h2 className="mt-6 text-display-md uppercase">Message received</h2>
+                  <h2 className="mt-6 text-display-md uppercase">{status === "success" ? "Message received" : "Sending your message"}</h2>
                   <p className="mt-3 max-w-md text-inkdim">
-                    Thanks for reaching out about {type.short.toLowerCase()}. Someone from the team will reply to your email within a few days.
+                    {status === "success"
+                      ? `Thanks for reaching out about ${type.short.toLowerCase()}. Someone from the team will reply to your email within a few days.`
+                      : "Almost there. If it doesn't go through, your form comes back with everything you typed."}
                   </p>
-                  <Button variant="secondary" className="mt-8" onClick={() => setStatus("idle")}>
+                  <Button variant="secondary" className="mt-8" disabled={status !== "success"} onClick={() => setStatus("idle")}>
                     Send another message
                   </Button>
                 </motion.div>
@@ -178,7 +193,7 @@ export default function Contact() {
                   onSubmit={onSubmit}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
+                  exit={{ opacity: 0, transition: { duration: 0.1 } }}
                   transition={{ duration: 0.35, ease: EASE }}
                   className="grid gap-5 sm:grid-cols-2"
                   aria-describedby={status === "error" ? "form-error" : undefined}
@@ -260,16 +275,8 @@ export default function Contact() {
                         </motion.p>
                       )}
                     </AnimatePresence>
-                    <Button type="submit" size="lg" disabled={status === "sending"} className="sm:ml-auto" aria-live="polite">
-                      {status === "sending" ? (
-                        <>
-                          <Loader2 size={16} strokeWidth={1.5} className="animate-spin" /> Sending
-                        </>
-                      ) : (
-                        <>
-                          Send {type.id === "general" ? "message" : "enquiry"} <ArrowRight size={16} strokeWidth={1.5} />
-                        </>
-                      )}
+                    <Button type="submit" size="lg" className="sm:ml-auto">
+                      Send {type.id === "general" ? "message" : "enquiry"} <ArrowRight size={16} strokeWidth={1.5} />
                     </Button>
                   </div>
                 </motion.form>
@@ -350,8 +357,13 @@ function InquiryTabs({ value, onChange }) {
 }
 
 function ClubInfoPanel({ type }) {
+  const [copied, setCopied] = useState(false);
   const onCopy = async () => {
     const ok = await copyText(CONTACT.email);
+    if (ok) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    }
     toast(ok ? "Email copied to clipboard" : "Couldn't copy. Select the address instead.", { tone: ok ? "success" : "info" });
   };
   return (
@@ -373,7 +385,10 @@ function ClubInfoPanel({ type }) {
                   {CONTACT.email}
                 </a>
                 <Button variant="secondary" size="sm" onClick={onCopy} aria-label={`Copy ${CONTACT.email}`}>
-                  <Copy size={13} strokeWidth={1.5} /> Copy
+                  <IconSwap id={copied ? "done" : "copy"}>
+                    {copied ? <Check size={13} strokeWidth={1.5} /> : <Copy size={13} strokeWidth={1.5} />}
+                  </IconSwap>{" "}
+                  Copy
                 </Button>
               </dd>
             </div>

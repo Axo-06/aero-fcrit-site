@@ -38,6 +38,17 @@
       rel="stylesheet"
     />
     <script type="module" src="/src/main.jsx"></script>
+    <!-- Home only: fetch the hero poster before the app loads -->
+    <script>
+      if (location.pathname === "/") {
+        var l = document.createElement("link");
+        l.rel = "preload";
+        l.as = "image";
+        l.href = "/media/hero/first-flight-poster.webp";
+        l.setAttribute("fetchpriority", "high");
+        document.head.appendChild(l);
+      }
+    </script>
   </head>
   <body>
     <noscript>Aero FCRIT — the aeromodelling and UAV design club at FCRIT Vashi. Please enable JavaScript to view this site.</noscript>

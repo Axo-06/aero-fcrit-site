@@ -28,19 +28,20 @@ export const CONTACT = {
   opsPortal: "https://aerofcritops.vercel.app/",
 };
 
-// Primary navigation (desktop bar). `secondary` items appear in the mobile menu + footer.
+// Primary navigation: kept short so visitors can choose quickly (Hick's law).
+// `NAV_SECONDARY` sits under "More" on desktop, in a second group on mobile, and in the footer.
 // `requiresPosts` items are hidden until at least one blog post is published.
 export const NAV = [
   { to: "/projects", label: "Fleet" },
-  { to: "/gallery", label: "Gallery" },
   { to: "/achievements", label: "Record" },
   { to: "/team", label: "Team" },
-  { to: "/about", label: "About" },
   { to: "/sponsors", label: "Sponsors" },
-  { to: "/blog", label: "Blog", requiresPosts: true },
 ];
 
 export const NAV_SECONDARY = [
+  { to: "/about", label: "About" },
+  { to: "/gallery", label: "Gallery" },
+  { to: "/blog", label: "Blog", requiresPosts: true },
   { to: "/news", label: "News" },
   { to: "/faq", label: "FAQ" },
   { to: "/contact", label: "Contact" },

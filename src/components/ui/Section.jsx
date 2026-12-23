@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { cva } from "class-variance-authority";
 import { cn } from "../../lib/utils.js";
-import { fadeUp, inView, stagger } from "../../lib/motion.js";
+import { fadeUp, inView, maskUp, stagger } from "../../lib/motion.js";
 import { Container } from "./Container.jsx";
 
 const sectionVariants = cva("relative", {
@@ -53,9 +53,11 @@ export function SectionHeading({ index, label, title, lede, align = "left", acti
         <motion.div variants={fadeUp}>
           <SectionIndex index={index} label={label} className={cn(align === "center" && "justify-center")} />
         </motion.div>
-        <motion.div variants={fadeUp}>
-          <T className="mt-4 text-display-lg uppercase tracking-tight">{title}</T>
-        </motion.div>
+        <div className="overflow-hidden pb-[0.06em]">
+          <motion.div variants={maskUp}>
+            <T className="mt-4 text-display-lg uppercase tracking-tight">{title}</T>
+          </motion.div>
+        </div>
         {lede && (
           <motion.p variants={fadeUp} className="mt-5 max-w-prose text-lede text-inkdim">
             {lede}

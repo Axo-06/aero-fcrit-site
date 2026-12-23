@@ -1,13 +1,15 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "../../lib/utils.js";
 import { variants } from "../../lib/image.js";
+import BLUR from "../../data/blur.json";
 import { AirfoilIcon } from "../art/AirfoilIcon.jsx";
 
 /**
  * Image with:
  *  - explicit width/height (no layout shift) and aspect-ratio box
  *  - srcset from the -sm/-md/-lg convention
- *  - dominant-colour placeholder → fade-in on load
+ *  - blurred preview (or dominant colour) → sharpens in on load
+ *  - two automatic retries before giving up
  *  - blueprint fallback tile (with the expected path) when the file is missing
  *
  * `fill` makes it cover its positioned parent instead of sizing itself.
@@ -30,7 +32,16 @@ export function SmartImage({
   onError,
 }) {
   const [state, setState] = useState("loading"); // loading | loaded | error
+  const [attempt, setAttempt] = useState(0);
+  const retryTimer = useRef(null);
+  useEffect(() => () => clearTimeout(retryTimer.current), []);
+  // An image can finish before React attaches onLoad (cached or preloaded)
+  const imgRef = useRef(null);
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth) setState("loaded");
+  }, [src, attempt]);
   const v = variants(src);
+  const blurred = BLUR[src];
   const ratio = width && height ? `${width} / ${height}` : undefined;
 
   return (
@@ -38,8 +49,18 @@ export function SmartImage({
       className={cn("relative overflow-hidden bg-panel", fill ? "absolute inset-0" : "w-full", className)}
       style={{ aspectRatio: fill ? undefined : ratio, backgroundColor: color || undefined }}
     >
+      {blurred && state === "loading" && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 scale-110 bg-cover bg-center blur-lg"
+          style={{ backgroundImage: `url(data:image/webp;base64,${blurred})` }}
+        />
+      )}
+
       {state !== "error" && src && (
         <img
+          key={`${src}-${attempt}`}
+          ref={imgRef}
           src={single ? src : v?.md}
           srcSet={single ? undefined : v?.srcSet}
           sizes={single ? undefined : sizes}
@@ -54,12 +75,16 @@ export function SmartImage({
             onLoad?.(e);
           }}
           onError={(e) => {
+            if (attempt < 2) {
+              retryTimer.current = setTimeout(() => setAttempt((a) => a + 1), 800 * (attempt + 1));
+              return;
+            }
             setState("error");
             onError?.(e);
           }}
           className={cn(
-            "absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-aero",
-            state === "loaded" ? "opacity-100" : "opacity-0",
+            "absolute inset-0 h-full w-full object-cover transition-[opacity,filter,transform] duration-500 ease-aero",
+            state === "loaded" ? "opacity-100 blur-0" : "opacity-0 blur-md",
             imgClassName
           )}
         />

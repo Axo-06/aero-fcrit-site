@@ -1,3 +1,4 @@
+import { retry } from "../../lib/retry.js";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Box, Expand, Loader2, Minimize, RotateCcw, RotateCw, Shapes } from "lucide-react";
 import { cn } from "../../lib/utils.js";
@@ -82,7 +83,7 @@ export default function CadViewer({ project }) {
     }
     const ctrl = new AbortController();
     setProgress(0);
-    const exists = source.url ? (setStatus("checking"), fileExists(source.url)) : Promise.resolve(true);
+    const exists = source.url ? (setStatus("checking"), retry(() => fileExists(source.url))) : Promise.resolve(true);
     exists
       .then((ok) => {
         if (ctrl.signal.aborted) return null;
@@ -91,7 +92,7 @@ export default function CadViewer({ project }) {
           return null;
         }
         setStatus("loading");
-        return import("./cadEngine.js");
+        return retry(() => import("./cadEngine.js"));
       })
       .then((mod) =>
         mod?.createCadViewer(stageRef.current, {

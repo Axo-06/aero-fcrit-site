@@ -41,7 +41,7 @@ export default function Footer() {
             <div>
               <p className="label mb-4 text-ink">Club</p>
               <ul className="space-y-2.5">
-                {NAV_SECONDARY.map((l) => (
+                {NAV_SECONDARY.filter((n) => !n.requiresPosts || HAS_POSTS).map((l) => (
                   <li key={l.to}>
                     <Link to={l.to} className="text-sm text-inkdim transition-colors hover:text-ink">
                       {l.label}
