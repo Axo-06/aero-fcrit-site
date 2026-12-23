@@ -84,6 +84,11 @@ export const NEWS_CATEGORIES = ["All", "Competitions", "Builds", "Sponsorship", 
 
 export const NEWS = [
   {
+    title: "AIRBORNE 2K27 is live: register for our three-day UAV workshop, 28–30 January 2027",
+    category: "Events",
+    date: "Dec 2026",
+  },
+  {
     title: "Team Garuda secures AIR 1 in Overall Performance (Regular) and Rank 3 in CFD Analysis at SAEISS DDC 2026",
     category: "Competitions",
     date: "Nov 2026",

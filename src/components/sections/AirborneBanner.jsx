@@ -1,5 +1,6 @@
 import { ArrowUpRight, FileText } from "lucide-react";
 import { AIRBORNE } from "../../lib/airborne.js";
+import { AIRBORNE_DETAILS as D } from "../../data/airborne.js";
 import { Button } from "../ui/Button.jsx";
 
 export default function AirborneBanner() {
@@ -9,10 +10,11 @@ export default function AirborneBanner() {
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-10 text-center md:flex-row md:justify-between md:text-left">
         <div>
           <p className="label text-brass">Registrations are live now</p>
-          <h2 id="airborne-title" className="mt-3 text-display-lg uppercase tracking-tight">Airborne 2027</h2>
+          <h2 id="airborne-title" className="mt-3 text-display-lg uppercase tracking-tight">Airborne 2K27</h2>
           <p className="mt-3 text-lede text-ink">
-            {qr ? "Scan the QR code to register now." : "Register now."}
+            {D.about}
           </p>
+          <p className="label mt-4 text-ink">{D.facts.join("  ·  ")}</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3 md:justify-start">
             {registerUrl && (
               <Button asChild size="lg">
