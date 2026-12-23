@@ -12,8 +12,8 @@ export const buttonVariants = cva(
         primary: "bg-specular-brass text-hangardeep shadow-brass hover:brightness-[1.06] active:translate-y-px",
         // Glass / outline
         secondary:
-          "glass text-ink hover:border-white/[0.16] hover:bg-panelhi/60 active:translate-y-px",
-        ghost: "text-inkdim hover:text-ink hover:bg-white/[0.04]",
+          "glass text-ink hover:border-white/16 hover:bg-panelhi/60 active:translate-y-px",
+        ghost: "text-inkdim hover:text-ink hover:bg-white/4",
         link: "px-0 text-ink underline-offset-[6px] hover:text-brass hover:underline",
       },
       size: {

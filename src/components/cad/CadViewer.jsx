@@ -171,7 +171,7 @@ export default function CadViewer({ project }) {
       ref={shellRef}
       className={cn(
         "relative overflow-hidden rounded-[4px] border border-hairline bg-hangardeep shadow-gloss",
-        pseudoFull && "fixed inset-0 z-[80] rounded-none border-0",
+        pseudoFull && "fixed inset-0 z-80 rounded-none border-0",
         fullscreen && "rounded-none border-0"
       )}
     >
@@ -179,7 +179,7 @@ export default function CadViewer({ project }) {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-vignette" />
       <CornerMarks inset={12} />
 
-      <div className={cn("relative w-full", isFull ? "h-full" : "aspect-[4/3] sm:aspect-[16/10]")}>
+      <div className={cn("relative w-full", isFull ? "h-full" : "aspect-4/3 sm:aspect-16/10")}>
         {/* 3D stage */}
         <div
           ref={stageRef}
@@ -220,7 +220,7 @@ export default function CadViewer({ project }) {
                 imgClassName="opacity-35 saturate-50"
               />
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-hangardeep via-hangardeep/70 to-hangardeep/30" />
+            <div className="absolute inset-0 bg-linear-to-t from-hangardeep via-hangardeep/70 to-hangardeep/30" />
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
               <span className="flex h-12 w-12 items-center justify-center rounded-full border border-linecyan/40 text-linecyan">
                 <Box size={20} strokeWidth={1.5} aria-hidden="true" />
@@ -260,12 +260,12 @@ export default function CadViewer({ project }) {
           <>
             <div className="pointer-events-none absolute left-4 top-4 flex flex-wrap gap-2">
               {isPlaceholder ? (
-                <Badge dot="signal" className="bg-hangardeep/80 backdrop-blur-sm">Placeholder geometry · not the real airframe</Badge>
+                <Badge dot="signal" className="bg-hangardeep/80 backdrop-blur-xs">Placeholder geometry · not the real airframe</Badge>
               ) : (
-                <Badge tone="cyan" className="bg-hangardeep/80 backdrop-blur-sm">CAD · {format}</Badge>
+                <Badge tone="cyan" className="bg-hangardeep/80 backdrop-blur-xs">CAD · {format}</Badge>
               )}
             </div>
-            <p className="pointer-events-none absolute bottom-[4.25rem] left-4 hidden font-mono text-micro uppercase text-inkdim/80 sm:block">
+            <p className="pointer-events-none absolute bottom-17 left-4 hidden font-mono text-micro uppercase text-inkdim/80 sm:block">
               Drag to rotate 360° · Scroll to zoom · Right-drag to pan
             </p>
           </>
@@ -308,7 +308,7 @@ function ToolButton({ label, pressed, onClick, className, children }) {
       aria-pressed={pressed === undefined ? undefined : pressed}
       className={cn(
         "inline-flex h-9 items-center gap-2 rounded-[2px] px-2.5 font-mono text-micro uppercase transition-colors duration-300",
-        pressed ? "bg-linecyan/15 text-linecyan" : "text-inkdim hover:bg-white/[0.06] hover:text-ink",
+        pressed ? "bg-linecyan/15 text-linecyan" : "text-inkdim hover:bg-white/6 hover:text-ink",
         className
       )}
     >

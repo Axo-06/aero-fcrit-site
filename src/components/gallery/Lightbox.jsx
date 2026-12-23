@@ -114,7 +114,7 @@ function LightboxDialog({ items, index, onIndexChange, onClose, scope }) {
       role="dialog"
       aria-modal="true"
       aria-label={`Photo viewer: ${item.caption}`}
-      className="fixed inset-0 z-[80] flex flex-col"
+      className="fixed inset-0 z-80 flex flex-col"
       initial={{ opacity: 1 }}
       exit={{ opacity: 1 }}
     >
@@ -131,7 +131,7 @@ function LightboxDialog({ items, index, onIndexChange, onClose, scope }) {
 
       {/* Top bar */}
       <motion.div
-        className="relative z-[2] flex items-center justify-between gap-4 px-4 py-3 sm:px-6"
+        className="relative z-2 flex items-center justify-between gap-4 px-4 py-3 sm:px-6"
         initial={{ opacity: 0, y: -6 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0 }}
@@ -152,7 +152,7 @@ function LightboxDialog({ items, index, onIndexChange, onClose, scope }) {
       </motion.div>
 
       {/* Stage */}
-      <div className="pointer-events-none relative z-[1] flex flex-1 items-center justify-center px-3 sm:px-20">
+      <div className="pointer-events-none relative z-1 flex flex-1 items-center justify-center px-3 sm:px-20">
         <AnimatePresence initial={false} custom={dir} mode="popLayout">
           <motion.div
             key={item.id}
@@ -184,7 +184,7 @@ function LightboxDialog({ items, index, onIndexChange, onClose, scope }) {
 
       {/* Caption */}
       <motion.div
-        className="relative z-[2] mx-auto w-full max-w-3xl px-5 pb-6 pt-4 text-center"
+        className="relative z-2 mx-auto w-full max-w-3xl px-5 pb-6 pt-4 text-center"
         initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0 }}
@@ -235,7 +235,7 @@ function NavButton({ side, onClick, label, children }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4, ease: EASE, delay: 0.15 }}
-      className={`glass absolute top-1/2 z-[3] hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-[3px] text-ink transition-colors hover:bg-panelhi sm:inline-flex ${
+      className={`glass absolute top-1/2 z-3 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-[3px] text-ink transition-colors hover:bg-panelhi sm:inline-flex ${
         side === "left" ? "left-4 lg:left-6" : "right-4 lg:right-6"
       }`}
     >

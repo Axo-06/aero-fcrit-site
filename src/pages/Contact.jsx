@@ -157,7 +157,7 @@ export default function Contact() {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.6, ease: EASE }}
                   role="status"
-                  className="flex min-h-[26rem] flex-col items-start justify-center"
+                  className="flex min-h-104 flex-col items-start justify-center"
                 >
                   <span className="flex h-12 w-12 items-center justify-center rounded-full border border-linecyan/50 text-linecyan">
                     <Check size={22} strokeWidth={1.5} />
@@ -189,7 +189,7 @@ export default function Contact() {
                   </div>
 
                   {/* Honeypot: hidden from people, bots fill it */}
-                  <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                  <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
                     <label>
                       Company
                       <input type="text" name="company" tabIndex={-1} autoComplete="off" value={values.company} onChange={set("company")} />
@@ -333,7 +333,7 @@ function InquiryTabs({ value, onChange }) {
                 transition={{ duration: 0.5, ease: EASE }}
               />
             )}
-            <span className="relative z-[1] flex items-center gap-3">
+            <span className="relative z-1 flex items-center gap-3">
               <span className={cn("font-mono text-micro tabular", active ? "text-hangardeep/80" : "text-linecyan")}>
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -464,7 +464,7 @@ function DynamicField({ field: f, value, onChange, onBlur, error }) {
             value={value}
             onChange={onChange}
             onBlur={onBlur}
-            className={cn(p.className, "appearance-none bg-[length:12px] bg-[right_1rem_center] bg-no-repeat pr-10", !value && "text-inkdim/80")}
+            className={cn(p.className, "appearance-none bg-size-[12px] bg-position-[right_1rem_center] bg-no-repeat pr-10", !value && "text-inkdim/80")}
             style={SELECT_STYLE}
           >
             <option value="" className="bg-hangardeep">Select…</option>
@@ -486,7 +486,7 @@ function DynamicField({ field: f, value, onChange, onBlur, error }) {
             autoComplete={f.autoComplete}
             inputMode={f.type === "number" ? "numeric" : f.type === "tel" ? "tel" : f.type === "url" ? "url" : undefined}
             min={f.type === "number" ? 1 : undefined}
-            className={cn(p.className, f.type === "date" && "[color-scheme:dark]")}
+            className={cn(p.className, f.type === "date" && "scheme-dark")}
           />
         )
       }

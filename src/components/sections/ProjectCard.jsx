@@ -14,11 +14,11 @@ export default function ProjectCard({ project, priority, className, large }) {
     <Link
       to={`/projects/${project.slug}`}
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-[4px] border border-hairline bg-panel/60 shadow-gloss transition-[transform,border-color,box-shadow] duration-500 ease-aero hover:-translate-y-[3px] hover:border-hairlinestrong hover:shadow-lift",
+        "group relative flex h-full flex-col overflow-hidden rounded-[4px] border border-hairline bg-panel/60 shadow-gloss transition-[transform,border-color,box-shadow] duration-500 ease-aero hover:translate-y-[-3px] hover:border-hairlinestrong hover:shadow-lift",
         className
       )}
     >
-      <span aria-hidden="true" className={cn("absolute inset-x-0 top-0 z-[3] h-[2px]", divisionBg(project.team))} />
+      <span aria-hidden="true" className={cn("absolute inset-x-0 top-0 z-3 h-[2px]", divisionBg(project.team))} />
       <div className="relative overflow-hidden">
         {/* IMAGE: /images/projects/<slug>/cover.webp (1600x1000) */}
         <SmartImage
@@ -29,12 +29,12 @@ export default function ProjectCard({ project, priority, className, large }) {
           color={project.color}
           priority={priority}
           sizes={large ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
-          imgClassName="transition-transform duration-[1200ms] ease-aero group-hover:scale-[1.03]"
+          imgClassName="transition-transform duration-1200 ease-aero group-hover:scale-[1.03]"
         />
-        <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-hangardeep/60 via-transparent to-transparent" />
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-t from-hangardeep/60 via-transparent to-transparent" />
         <CornerMarks hover inset={10} />
         <div className="absolute left-4 top-4 flex gap-2">
-          <Badge tone="cyan" size="sm" className="bg-hangardeep/80 backdrop-blur-sm">{project.category}</Badge>
+          <Badge tone="cyan" size="sm" className="bg-hangardeep/80 backdrop-blur-xs">{project.category}</Badge>
         </div>
       </div>
 
@@ -49,7 +49,7 @@ export default function ProjectCard({ project, priority, className, large }) {
           </div>
           <ArrowUpRight size={20} strokeWidth={1.25} className="mt-1 shrink-0 text-inkdim transition-[transform,color] duration-500 ease-aero group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brass" aria-hidden="true" />
         </div>
-        <dl className="mt-auto grid grid-cols-2 gap-3 border-t border-hairline pt-4 [margin-top:max(1.5rem,auto)]">
+        <dl className="mt-auto grid grid-cols-2 gap-3 border-t border-hairline pt-4 mt-[max(1.5rem,auto)]">
           {[
             ["Span", s.span],
             ["MTOW", s.mtow],

@@ -96,13 +96,13 @@ export default function App() {
       <MotionConfig reducedMotion="user" transition={{ ease: EASE, duration: 0.7 }}>
         <a
           href="#main"
-          className="fixed left-4 top-3 z-[70] -translate-y-24 rounded-[3px] bg-brass px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-hangardeep transition-transform focus:translate-y-0"
+          className="fixed left-4 top-3 z-70 -translate-y-24 rounded-[3px] bg-brass px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-hangardeep transition-transform focus:translate-y-0"
         >
           Skip to content
         </a>
         <ScrollProgress />
         <Navbar />
-        <main id="main" tabIndex={-1} className="min-h-[100dvh] outline-none">
+        <main id="main" tabIndex={-1} className="min-h-dvh outline-hidden">
           <AnimatedRoutes />
         </main>
         <Footer />

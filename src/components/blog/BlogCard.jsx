@@ -12,7 +12,7 @@ export default function BlogCard({ post, feature = false, priority = false, clas
     <Link
       to={`/blog/${post.slug}`}
       className={cn(
-        "group relative flex h-full overflow-hidden rounded-[4px] border border-hairline bg-panel/60 shadow-gloss transition-[transform,border-color,box-shadow] duration-500 ease-aero hover:-translate-y-[3px] hover:border-hairlinestrong hover:shadow-lift",
+        "group relative flex h-full overflow-hidden rounded-[4px] border border-hairline bg-panel/60 shadow-gloss transition-[transform,border-color,box-shadow] duration-500 ease-aero hover:translate-y-[-3px] hover:border-hairlinestrong hover:shadow-lift",
         feature ? "flex-col lg:grid lg:grid-cols-12" : "flex-col",
         className
       )}
@@ -27,12 +27,12 @@ export default function BlogCard({ post, feature = false, priority = false, clas
           showPath={false}
           className={cn(feature && "lg:h-full")}
           sizes={feature ? "(min-width: 1024px) 58vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
-          imgClassName="transition-transform duration-[1200ms] ease-aero group-hover:scale-[1.03]"
+          imgClassName="transition-transform duration-1200 ease-aero group-hover:scale-[1.03]"
         />
-        <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-hangardeep/50 via-transparent to-transparent" />
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-t from-hangardeep/50 via-transparent to-transparent" />
         <CornerMarks hover inset={10} />
         <div className="absolute left-4 top-4">
-          <Badge tone={categoryTone(post.category)} size="sm" className="bg-hangardeep/80 backdrop-blur-sm">
+          <Badge tone={categoryTone(post.category)} size="sm" className="bg-hangardeep/80 backdrop-blur-xs">
             {post.category}
           </Badge>
         </div>
@@ -53,7 +53,7 @@ export default function BlogCard({ post, feature = false, priority = false, clas
         {post.summary && (
           <p className={cn("mt-3 text-inkdim", feature ? "text-lede" : "line-clamp-3 text-[0.95rem] leading-relaxed")}>{post.summary}</p>
         )}
-        <dl className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-hairline pt-4 font-mono text-micro uppercase text-inkdim [margin-top:max(1.5rem,auto)]">
+        <dl className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-hairline pt-4 font-mono text-micro uppercase text-inkdim mt-[max(1.5rem,auto)]">
           <div className="text-ink">
             <dt className="sr-only">Author</dt>
             <dd>{post.author}</dd>

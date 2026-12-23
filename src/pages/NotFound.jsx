@@ -10,7 +10,7 @@ import { AirfoilIcon } from "../components/art/AirfoilIcon.jsx";
 export default function NotFound() {
   usePageMeta({ title: "Page not found" });
   return (
-    <section className="relative flex min-h-[100svh] items-center overflow-hidden pt-24">
+    <section className="relative flex min-h-svh items-center overflow-hidden pt-24">
       <div aria-hidden="true" className="bg-blueprint-fine absolute inset-0 mask-fade-y" />
       <Container className="relative">
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE }} className="max-w-2xl">

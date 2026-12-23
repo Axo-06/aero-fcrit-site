@@ -18,7 +18,7 @@ export default function SponsorLogos({ size = "md", className }) {
             <span
               className={cn(
                 "flex w-full items-center justify-center rounded-[3px] bg-[#f4f6f9] shadow-gloss transition-transform duration-500 ease-aero group-hover:-translate-y-0.5",
-                lg ? "h-24 max-w-[15rem] px-6 py-4 sm:h-28" : "h-16 max-w-[11rem] px-4 py-2"
+                lg ? "h-24 max-w-60 px-6 py-4 sm:h-28" : "h-16 max-w-44 px-4 py-2"
               )}
             >
               <img

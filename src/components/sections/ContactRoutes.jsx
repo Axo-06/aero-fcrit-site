@@ -14,7 +14,7 @@ export default function ContactRoutes({ index = "07" }) {
           <RevealItem key={t.id}>
             <Link
               to={`/contact?type=${t.id}`}
-              className="group relative flex h-full flex-col rounded-[4px] border border-hairline bg-panel/60 p-6 shadow-gloss transition-[transform,border-color] duration-500 ease-aero hover:-translate-y-[3px] hover:border-hairlinestrong"
+              className="group relative flex h-full flex-col rounded-[4px] border border-hairline bg-panel/60 p-6 shadow-gloss transition-[transform,border-color] duration-500 ease-aero hover:translate-y-[-3px] hover:border-hairlinestrong"
             >
               <span className="font-mono text-label text-linecyan">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-4 text-display-sm uppercase">{t.label}</h3>

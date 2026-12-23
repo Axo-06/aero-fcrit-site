@@ -112,18 +112,18 @@ export default function PaletteDialog({ open, onClose }) {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[85] flex items-start justify-center px-3 pt-[12vh] sm:px-6"
+          className="fixed inset-0 z-85 flex items-start justify-center px-3 pt-[12vh] sm:px-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25, ease: EASE }}
         >
-          <div className="absolute inset-0 bg-hangardeep/70 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
+          <div className="absolute inset-0 bg-hangardeep/70 backdrop-blur-xs" onClick={onClose} aria-hidden="true" />
           <motion.div
             role="dialog"
             aria-modal="true"
             aria-label="Search the site"
-            className="glass relative flex max-h-[70vh] w-full max-w-[40rem] flex-col overflow-hidden rounded-[4px] shadow-gloss-lg"
+            className="glass relative flex max-h-[70vh] w-full max-w-160 flex-col overflow-hidden rounded-[4px] shadow-gloss-lg"
             initial={{ opacity: 0, y: -8, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
@@ -143,7 +143,7 @@ export default function PaletteDialog({ open, onClose }) {
                 aria-autocomplete="list"
                 aria-label="Search pages, divisions, projects, articles, results and contact"
                 placeholder="Jump to a project, division, article…"
-                className="h-14 w-full bg-transparent text-[1rem] text-ink placeholder:text-inkdim/80 focus:outline-none focus-visible:outline-none"
+                className="h-14 w-full bg-transparent text-[1rem] text-ink placeholder:text-inkdim/80 focus:outline-hidden focus-visible:outline-hidden"
                 spellCheck={false}
                 autoComplete="off"
               />

@@ -88,7 +88,7 @@ export default function Hero() {
   }
 
   return (
-    <section ref={ref} className="relative isolate flex min-h-[100svh] items-end overflow-hidden pb-20 pt-32 md:items-center md:pb-24">
+    <section ref={ref} className="relative isolate flex min-h-svh items-end overflow-hidden pb-20 pt-32 md:items-center md:pb-24">
       {/* Footage */}
       <motion.div aria-hidden="true" style={{ y: mediaY, scale: mediaScale }} className="absolute inset-0 -z-30 will-transform">
         <img src={HERO_CLIPS[active].poster} alt="" className="absolute inset-0 h-full w-full object-cover" fetchpriority="high" decoding="async" />
@@ -112,14 +112,14 @@ export default function Hero() {
       {/* Grade: darken for legibility, keep the footage readable on the right */}
       <div aria-hidden="true" className="absolute inset-0 -z-20 bg-[linear-gradient(90deg,rgb(var(--c-hangardeep)/0.92)_0%,rgb(var(--c-hangardeep)/0.72)_36%,rgb(var(--c-hangardeep)/0.12)_70%,rgb(var(--c-hangardeep)/0.25)_100%)]" />
       <div aria-hidden="true" className="absolute inset-0 -z-20 bg-[linear-gradient(180deg,rgb(var(--c-hangardeep)/0.6)_0%,transparent_20%,transparent_62%,rgb(var(--c-hangar))_100%)]" />
-      <motion.div aria-hidden="true" style={{ y: gridY }} className="bg-blueprint absolute inset-x-0 -top-[10%] -z-10 h-[130%] opacity-40 mask-fade-y" />
+      <motion.div aria-hidden="true" style={{ y: gridY }} className="bg-blueprint absolute inset-x-0 top-[-10%] -z-10 h-[130%] opacity-40 mask-fade-y" />
 
       <Container className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
         {/* Copy */}
-        <div className="relative z-[1] lg:col-span-7">
+        <div className="relative z-1 lg:col-span-7">
           <motion.div {...rise(0)}>
             <Link to={LATEST.to} className="group inline-flex max-w-full">
-              <Badge dot="signal" className="max-w-full whitespace-normal bg-hangardeep/60 py-2 text-left leading-snug backdrop-blur-sm transition-colors group-hover:border-hairlinestrong group-hover:text-ink">
+              <Badge dot="signal" className="max-w-full whitespace-normal bg-hangardeep/60 py-2 text-left leading-snug backdrop-blur-xs transition-colors group-hover:border-hairlinestrong group-hover:text-ink">
                 <span className="shrink-0 text-ink">{LATEST.label}</span>
                 <span aria-hidden="true" className="h-3 w-px shrink-0 bg-hairlinestrong" />
                 {LATEST.text}
@@ -137,7 +137,7 @@ export default function Hero() {
             ]}
           />
 
-          <motion.p {...rise(0.45)} className="mt-7 max-w-[34rem] text-lede text-ink/80">
+          <motion.p {...rise(0.45)} className="mt-7 max-w-136 text-lede text-ink/80">
             {SITE.name} is the aeromodelling and UAV design club at {SITE.institute}. Students take fixed-wing aircraft
             and autonomous multirotors from first principles to flight: airframe, propulsion and flight control, designed,
             built and flown in-house.

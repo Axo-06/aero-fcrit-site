@@ -18,7 +18,7 @@ const initials = (n) => n.split(" ").filter(Boolean).map((w) => w[0]).slice(0, 2
 function Portrait({ member, small = false }) {
   // IMAGE: /images/team/<firstname-lastname>.webp (800x1000)
   const photo = (
-    <div className="relative aspect-[4/5] overflow-hidden bg-panel">
+    <div className="relative aspect-4/5 overflow-hidden bg-panel">
       <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-blueprint-fine">
         <span className={`font-display font-extrabold text-brass/70 ${small ? "text-3xl" : "text-5xl"}`}>{initials(member.name)}</span>
       </div>
@@ -31,7 +31,7 @@ function Portrait({ member, small = false }) {
         className="bg-transparent"
         fallback="none"
         sizes={small ? "(min-width: 1024px) 15vw, (min-width: 640px) 25vw, 50vw" : "(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"}
-        imgClassName="grayscale-[35%] transition-[filter,transform] duration-700 ease-aero group-hover:grayscale-0 group-hover:scale-[1.03]"
+        imgClassName="grayscale-35 transition-[filter,transform] duration-700 ease-aero group-hover:grayscale-0 group-hover:scale-[1.03]"
       />
     </div>
   );

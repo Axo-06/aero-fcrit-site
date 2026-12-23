@@ -34,9 +34,9 @@ export default function Capabilities({ index = "01" }) {
               </div>
               <h3 className="mt-10 text-display-sm uppercase">{c.title}</h3>
               <p className="mt-3 text-[0.94rem] leading-relaxed text-inkdim">{c.text}</p>
-              <ul className="mt-auto space-y-1.5 border-t border-hairline pt-5 [margin-top:max(2rem,auto)]">
+              <ul className="mt-auto space-y-1.5 border-t border-hairline pt-5 mt-[max(2rem,auto)]">
                 {c.points.map((p) => (
-                  <li key={p} className="flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-inkdim">
+                  <li key={p} className="flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-widest text-inkdim">
                     <span aria-hidden="true" className="h-px w-3 bg-brass/70" />
                     {p}
                   </li>

@@ -54,7 +54,7 @@ export default function PartnersStrip({ index = "06" }) {
             to={`/contact?type=sponsorship&tier=${encodeURIComponent(t.name)}`}
             className={cn(
               "group flex items-center justify-between rounded-[4px] border px-5 py-4 transition-colors",
-              t.featured ? "border-brass/50 bg-brass/[0.06]" : "border-hairline hover:border-hairlinestrong"
+              t.featured ? "border-brass/50 bg-brass/6" : "border-hairline hover:border-hairlinestrong"
             )}
           >
             <span>

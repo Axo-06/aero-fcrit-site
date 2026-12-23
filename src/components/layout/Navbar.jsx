@@ -105,7 +105,7 @@ export default function Navbar() {
               onClick={openCommandPalette}
               aria-label={`Search the site (${shortcut})`}
               aria-keyshortcuts="Control+K Meta+K"
-              className="group inline-flex h-10 items-center gap-2 rounded-[3px] border border-hairlinestrong px-2.5 text-inkdim transition-colors hover:bg-white/[0.04] hover:text-ink xl:px-3"
+              className="group inline-flex h-10 items-center gap-2 rounded-[3px] border border-hairlinestrong px-2.5 text-inkdim transition-colors hover:bg-white/4 hover:text-ink xl:px-3"
             >
               <Search size={16} strokeWidth={1.5} aria-hidden="true" />
               <kbd className="hidden rounded-[2px] border border-hairline px-1.5 py-0.5 font-mono text-micro text-inkdim/80 transition-colors group-hover:text-ink xl:inline">
@@ -124,7 +124,7 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-[3px] border border-hairlinestrong text-ink transition-colors hover:bg-white/[0.04] lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-[3px] border border-hairlinestrong text-ink transition-colors hover:bg-white/4 lg:hidden"
             >
               {open ? <X size={18} strokeWidth={1.5} /> : <Menu size={18} strokeWidth={1.5} />}
             </button>

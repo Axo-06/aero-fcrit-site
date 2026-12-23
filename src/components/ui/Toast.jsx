@@ -25,7 +25,7 @@ const snapshot = () => items;
 export function Toaster() {
   const list = useSyncExternalStore(subscribe, snapshot, snapshot);
   return (
-    <div aria-live="polite" role="status" className="pointer-events-none fixed inset-x-0 bottom-5 z-[90] flex flex-col items-center gap-2 px-4">
+    <div aria-live="polite" role="status" className="pointer-events-none fixed inset-x-0 bottom-5 z-90 flex flex-col items-center gap-2 px-4">
       <AnimatePresence initial={false}>
         {list.map((t) => (
           <motion.div

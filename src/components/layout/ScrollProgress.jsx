@@ -7,7 +7,7 @@ export default function ScrollProgress() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX: scrollYProgress }}
-      className="fixed inset-x-0 top-0 z-[55] h-px origin-left bg-gradient-to-r from-linecyan via-brass to-brass"
+      className="fixed inset-x-0 top-0 z-55 h-px origin-left bg-linear-to-r from-linecyan via-brass to-brass"
     />
   );
 }

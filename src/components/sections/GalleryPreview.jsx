@@ -34,7 +34,7 @@ export default function GalleryPreview({ index = "04" }) {
             <Link
               to={`/gallery?photo=${encodeURIComponent(g.id)}`}
               aria-label={`View photo: ${g.caption}`}
-              className="group relative block overflow-hidden rounded-[4px] border border-hairline shadow-gloss transition-[transform,border-color] duration-500 ease-aero hover:-translate-y-[3px] hover:border-hairlinestrong"
+              className="group relative block overflow-hidden rounded-[4px] border border-hairline shadow-gloss transition-[transform,border-color] duration-500 ease-aero hover:translate-y-[-3px] hover:border-hairlinestrong"
             >
               <SmartImage
                 src={g.thumb || g.src}
@@ -43,10 +43,10 @@ export default function GalleryPreview({ index = "04" }) {
                 height={5}
                 color={g.color}
                 sizes="(min-width: 1024px) 16vw, (min-width: 640px) 33vw, 68vw"
-                imgClassName="transition-transform duration-[1200ms] ease-aero group-hover:scale-[1.03]"
+                imgClassName="transition-transform duration-1200 ease-aero group-hover:scale-[1.03]"
               />
               <CornerMarks hover inset={8} />
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-hangardeep/85 to-transparent p-3 pt-10">
+              <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-hangardeep/85 to-transparent p-3 pt-10">
                 <span className="font-mono text-micro uppercase text-linecyan">
                   {String(i + 1).padStart(2, "0")} · {CATEGORY_LABEL[g.category]}
                 </span>

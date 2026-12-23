@@ -67,7 +67,7 @@ export function SmartImage({
 
       {state === "loading" && fallback === "placeholder" && (
         <span aria-hidden="true" className="absolute inset-0 overflow-hidden">
-          <span className="absolute inset-0 animate-shimmer bg-gradient-to-r from-transparent via-white/[0.03] to-transparent" />
+          <span className="absolute inset-0 animate-shimmer bg-linear-to-r from-transparent via-white/3 to-transparent" />
         </span>
       )}
 
@@ -80,7 +80,7 @@ export function SmartImage({
 export function ImageFallback({ path, showPath = true, label }) {
   return (
     <div role="img" aria-label={label || "Image coming soon"} className="absolute inset-0 bg-panel bg-blueprint-fine">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-hangardeep/60" />
+      <div className="absolute inset-0 bg-linear-to-b from-transparent to-hangardeep/60" />
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 text-center">
         <AirfoilIcon className="h-8 w-24 text-linecyan/50" />
         {showPath && path && (

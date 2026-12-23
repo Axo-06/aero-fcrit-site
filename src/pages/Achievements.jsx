@@ -82,7 +82,7 @@ export default function Achievements() {
 
         <motion.ol layout className="relative" transition={{ layout: { duration: 0.6, ease: EASE } }}>
           {/* Spine */}
-          <span aria-hidden="true" className="absolute bottom-0 left-[7px] top-2 w-px bg-gradient-to-b from-brass/60 via-linecyan/30 to-transparent md:left-[calc(9rem+7px)]" />
+          <span aria-hidden="true" className="absolute bottom-0 left-[7px] top-2 w-px bg-linear-to-b from-brass/60 via-linecyan/30 to-transparent md:left-[calc(9rem+7px)]" />
           <AnimatePresence mode="popLayout" initial={false}>
             {years.map((y) => (
               <motion.li
@@ -96,7 +96,7 @@ export default function Achievements() {
                 className="relative grid grid-cols-1 gap-6 pb-14 pl-10 md:grid-cols-[9rem_1fr] md:gap-10 md:pl-0"
               >
                 <div className="md:sticky md:top-28 md:self-start">
-                  <span aria-hidden="true" className="absolute left-0 top-2 h-[15px] w-[15px] rounded-full border border-brass/70 bg-hangar md:left-[9rem]">
+                  <span aria-hidden="true" className="absolute left-0 top-2 h-[15px] w-[15px] rounded-full border border-brass/70 bg-hangar md:left-36">
                     <span className="absolute inset-[4px] rounded-full bg-brass" />
                   </span>
                   <h2 className="font-display text-display-lg font-extrabold leading-none text-ink">{y.year}</h2>
@@ -149,7 +149,7 @@ function ResultCard({ entry: e, year }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.7, ease: EASE }}
-            className="relative aspect-[3/2] border-t border-hairline sm:order-none sm:aspect-auto sm:min-h-[11rem] sm:border-l sm:border-t-0"
+            className="relative aspect-3/2 border-t border-hairline sm:order-0 sm:aspect-auto sm:min-h-44 sm:border-l sm:border-t-0"
           >
             <img
               src={e.image}

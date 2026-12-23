@@ -71,12 +71,12 @@ export default function About() {
             <SectionHeading index="01" label="Timeline" title="Milestones" className="md:mb-0" />
           </div>
           <RevealGroup as="ol" className="relative lg:col-span-7">
-            <span aria-hidden="true" className="absolute bottom-2 left-[3.75rem] top-2 w-px bg-hairlinestrong" />
+            <span aria-hidden="true" className="absolute bottom-2 left-15 top-2 w-px bg-hairlinestrong" />
             {MILESTONES.map((m, i) => (
               <RevealItem as="li" key={i} className="relative grid grid-cols-[3.75rem_1fr] gap-6 py-4">
                 <span className="font-mono text-label text-linecyan">{m.year}</span>
                 <span className="relative pl-6 text-inkdim">
-                  <span aria-hidden="true" className="absolute -left-[3px] top-[0.55em] h-[7px] w-[7px] rounded-full bg-brass" />
+                  <span aria-hidden="true" className="absolute left-[-3px] top-[0.55em] h-[7px] w-[7px] rounded-full bg-brass" />
                   {m.text}
                 </span>
               </RevealItem>

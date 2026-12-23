@@ -11,7 +11,7 @@ export function CornerMarks({ hover = false, inset = 8, className }) {
   );
   const o = `${inset}px`;
   return (
-    <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2]">
+    <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-2">
       <span className={cn(base, "border-l border-t")} style={{ left: o, top: o }} />
       <span className={cn(base, "border-r border-t")} style={{ right: o, top: o }} />
       <span className={cn(base, "border-b border-l")} style={{ left: o, bottom: o }} />

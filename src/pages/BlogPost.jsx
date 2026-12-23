@@ -76,16 +76,16 @@ export default function BlogPost() {
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <Badge tone={categoryTone(post.category)}>{post.category}</Badge>
           {post.draft && <Badge dot="signal">Draft</Badge>}
-          <p className="font-mono text-[0.75rem] uppercase tracking-[0.1em] text-ink">
+          <p className="font-mono text-[0.75rem] uppercase tracking-widest text-ink">
             {post.author}
             {post.authorRole && <span className="text-inkdim"> · {post.authorRole}</span>}
           </p>
           {post.date && (
-            <time dateTime={post.date} className="font-mono text-[0.75rem] uppercase tracking-[0.1em] text-inkdim">
+            <time dateTime={post.date} className="font-mono text-[0.75rem] uppercase tracking-widest text-inkdim">
               {formatDate(post.date)}
             </time>
           )}
-          <span className="inline-flex items-center gap-1.5 font-mono text-[0.75rem] uppercase tracking-[0.1em] text-inkdim tabular">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[0.75rem] uppercase tracking-widest text-inkdim tabular">
             <Clock size={13} strokeWidth={1.5} aria-hidden="true" /> {post.readTime} min read
           </span>
         </div>

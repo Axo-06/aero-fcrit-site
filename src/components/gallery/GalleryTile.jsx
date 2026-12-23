@@ -39,7 +39,7 @@ const GalleryTile = forwardRef(function GalleryTile({ item, scope = "g", onOpen,
           color={item.color}
           sizes={sizes}
           priority={priority}
-          imgClassName="transition-transform duration-[1200ms] ease-aero group-hover:scale-[1.03]"
+          imgClassName="transition-transform duration-1200 ease-aero group-hover:scale-[1.03]"
         />
       </motion.div>
 
@@ -47,11 +47,11 @@ const GalleryTile = forwardRef(function GalleryTile({ item, scope = "g", onOpen,
       <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-specular" />
       <span
         aria-hidden="true"
-        className="hover-reveal pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-hangardeep/90 via-hangardeep/40 to-transparent opacity-0 transition-opacity duration-500 ease-aero group-hover:opacity-100 group-focus-visible:opacity-100"
+        className="hover-reveal pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-hangardeep/90 via-hangardeep/40 to-transparent opacity-0 transition-opacity duration-500 ease-aero group-hover:opacity-100 group-focus-visible:opacity-100"
       />
       <CornerMarks hover inset={10} />
 
-      <span className="hover-reveal absolute inset-x-0 bottom-0 z-[3] translate-y-2 p-4 opacity-0 transition-[opacity,transform] duration-500 ease-aero group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+      <span className="hover-reveal absolute inset-x-0 bottom-0 z-3 translate-y-2 p-4 opacity-0 transition-[opacity,transform] duration-500 ease-aero group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
         <span className="flex items-center gap-2 font-mono text-micro uppercase text-linecyan">
           {CATEGORY_LABEL[item.category] || item.category}
           <span aria-hidden="true" className="h-px w-4 bg-linecyan/40" />

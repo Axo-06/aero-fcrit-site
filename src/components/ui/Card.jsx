@@ -12,7 +12,7 @@ export const cardVariants = cva("relative rounded-[4px] transition-[transform,bo
       bare: "border border-hairline",
     },
     interactive: {
-      true: "group hover:-translate-y-[3px] hover:border-hairlinestrong hover:shadow-lift focus-within:border-hairlinestrong",
+      true: "group hover:translate-y-[-3px] hover:border-hairlinestrong hover:shadow-lift focus-within:border-hairlinestrong",
       false: "",
     },
   },

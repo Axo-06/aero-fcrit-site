@@ -133,7 +133,7 @@ function Swatch({ hex, className }) {
 
 function ThemeBar({ selected, comparing, onChoose, onCompare, onSpecs }) {
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-3 z-[75] flex justify-center px-3 md:bottom-auto md:top-[92px]">
+    <div className="pointer-events-none fixed inset-x-0 bottom-3 z-75 flex justify-center px-3 md:bottom-auto md:top-[92px]">
       <div
         className="pointer-events-auto flex max-w-full items-center gap-1 overflow-x-auto rounded-[4px] border border-white/15 bg-black/70 p-1 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-md no-scrollbar"
         role="radiogroup"
@@ -153,7 +153,7 @@ function ThemeBar({ selected, comparing, onChoose, onCompare, onSpecs }) {
               onClick={() => onChoose(p.id)}
               title={`${p.name} (${i + 1})`}
               className={cn(
-                "inline-flex shrink-0 items-center gap-2 rounded-[3px] px-3 py-2 font-mono text-[0.66rem] uppercase tracking-[0.1em] transition-colors",
+                "inline-flex shrink-0 items-center gap-2 rounded-[3px] px-3 py-2 font-mono text-[0.66rem] uppercase tracking-widest transition-colors",
                 on ? "bg-white text-black" : "text-white/75 hover:bg-white/10 hover:text-white"
               )}
             >
@@ -180,7 +180,7 @@ function ThemeBar({ selected, comparing, onChoose, onCompare, onSpecs }) {
           onKeyUp={() => onCompare(false)}
           title="Hold (or hold C) to compare with the live palette"
           className={cn(
-            "inline-flex shrink-0 items-center gap-1.5 rounded-[3px] px-3 py-2 font-mono text-[0.66rem] uppercase tracking-[0.1em] transition-colors",
+            "inline-flex shrink-0 items-center gap-1.5 rounded-[3px] px-3 py-2 font-mono text-[0.66rem] uppercase tracking-widest transition-colors",
             comparing ? "bg-white text-black" : "text-white/75 hover:bg-white/10 hover:text-white"
           )}
         >
@@ -189,7 +189,7 @@ function ThemeBar({ selected, comparing, onChoose, onCompare, onSpecs }) {
         <button
           type="button"
           onClick={onSpecs}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-[3px] px-3 py-2 font-mono text-[0.66rem] uppercase tracking-[0.1em] text-white/75 transition-colors hover:bg-white/10 hover:text-white"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-[3px] px-3 py-2 font-mono text-[0.66rem] uppercase tracking-widest text-white/75 transition-colors hover:bg-white/10 hover:text-white"
         >
           <SwatchBook size={13} strokeWidth={1.5} aria-hidden="true" /> Specs
         </button>
@@ -231,7 +231,7 @@ function SpecsDrawer({ open, onClose, palette }) {
           animate={{ x: 0 }}
           exit={{ x: "100%" }}
           transition={{ duration: 0.45, ease: EASE }}
-          className="fixed inset-y-0 right-0 z-[86] flex w-full max-w-md flex-col overflow-y-auto border-l border-white/10 bg-[#0b0b0c]/95 p-6 text-white backdrop-blur-md"
+          className="fixed inset-y-0 right-0 z-86 flex w-full max-w-md flex-col overflow-y-auto border-l border-white/10 bg-[#0b0b0c]/95 p-6 text-white backdrop-blur-md"
         >
           <div className="flex items-start justify-between gap-4">
             <div>
