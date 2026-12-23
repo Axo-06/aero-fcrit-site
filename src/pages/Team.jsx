@@ -45,6 +45,10 @@ function Portrait({ member, small = false }) {
   );
 }
 
+const headOf = (m, d) => m.role.includes(`${d} Head`);
+// Everyone listed under a sub-team: its members plus the division heads
+const CREW = ROSTER.filter((m) => MEMBERS.includes(m) || DIVISION_ORDER.some((d) => headOf(m, d)));
+
 export default function Team() {
   usePageMeta({
     title: "Team",
@@ -54,13 +58,13 @@ export default function Team() {
   const [team, setTeam] = useState("all");
 
   const options = [
-    { id: "all", label: "Both teams", count: MEMBERS.length },
-    ...TEAMS.map((t) => ({ id: t, label: t, count: MEMBERS.filter((m) => m.team === t).length })),
+    { id: "all", label: "Both teams", count: CREW.length },
+    ...TEAMS.map((t) => ({ id: t, label: t, count: CREW.filter((m) => m.team === t).length })),
   ];
 
   const groups = useMemo(() => {
-    const list = team === "all" ? MEMBERS : MEMBERS.filter((m) => m.team === team);
-    return DIVISION_ORDER.map((d) => ({ division: d, people: list.filter((m) => m.division === d) })).filter((g) => g.people.length);
+    const list = team === "all" ? CREW : CREW.filter((m) => m.team === team);
+    return DIVISION_ORDER.map((d) => ({ division: d, people: [...list.filter((m) => headOf(m, d)), ...list.filter((m) => MEMBERS.includes(m) && m.division === d)] })).filter((g) => g.people.length);
   }, [team]);
 
   return (
@@ -145,7 +149,7 @@ export default function Team() {
                         <Portrait member={m} small />
                         <div className="p-3">
                           <p className="text-[0.92rem] font-medium leading-snug text-ink">{m.name}</p>
-                          <p className={`mt-1 font-mono text-micro uppercase ${divisionText(m.team, "text-inkdim")}`}>{m.team.replace("Team ", "")}</p>
+                          <p className={`mt-1 font-mono text-micro uppercase ${divisionText(m.team, "text-inkdim")}`}>{headOf(m, g.division) ? "Head · " : ""}{m.team.replace("Team ", "")}</p>
                         </div>
                       </Card>
                     </motion.li>
