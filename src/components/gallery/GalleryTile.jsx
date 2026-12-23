@@ -54,7 +54,7 @@ const GalleryTile = forwardRef(function GalleryTile({ item, scope = "g", onOpen,
       <span className="hover-reveal absolute inset-x-0 bottom-0 z-3 translate-y-2 p-4 opacity-0 transition-[opacity,transform] duration-500 ease-aero group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
         <span className="flex items-center gap-2 font-mono text-micro uppercase text-linecyan">
           {CATEGORY_LABEL[item.category] || item.category}
-          <span aria-hidden="true" className="h-px w-4 bg-linecyan/40" />
+          {item.year && <span aria-hidden="true" className="h-px w-4 bg-linecyan/40" />}
           <span className="text-inkdim">{item.year}</span>
         </span>
         <span className="mt-1.5 block font-mono text-[0.78rem] leading-snug text-ink">{item.caption}</span>
