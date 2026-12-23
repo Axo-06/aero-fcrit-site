@@ -8,6 +8,7 @@ import nodemailer from "nodemailer";
 import "dotenv/config";
 import { sendAutoReply } from "../api/_lib/autoReply.js";
 import { overSharedLimit, verifyTurnstile } from "../api/_lib/protect.js";
+import alumniHandler from "../api/alumni.js";
 import { buildContactEmail } from "../api/_lib/contactEmail.js";
 
 const app = express();
@@ -44,6 +45,8 @@ app.use((req, res, next) => {
   if (!origin) return next();
   return cors({ origin })(req, res, next);
 });
+// The alumni form carries a photo, so it gets a larger limit
+app.use("/api/alumni", express.json({ limit: "2mb" }));
 app.use(express.json({ limit: "20kb" }));
 
 // Basic in-memory rate limiter: max 5 submissions per IP per 10 minutes.
@@ -110,6 +113,8 @@ app.post("/api/contact", async (req, res) => {
     res.status(500).json({ error: "Something went wrong sending your message. Please try again later." });
   }
 });
+
+app.post("/api/alumni", alumniHandler);
 
 app.get("/api/health", (_req, res) => res.json({ ok: true }));
 

@@ -9,6 +9,7 @@ const importers = {
   "/team": () => import("../pages/Team.jsx"),
   "/achievements": () => import("../pages/Achievements.jsx"),
   "/alumni": () => import("../pages/Alumni.jsx"),
+  "/alumni/share": () => import("../pages/AlumniShare.jsx"),
   "/about": () => import("../pages/About.jsx"),
   "/sponsors": () => import("../pages/Sponsors.jsx"),
   "/news": () => import("../pages/News.jsx"),

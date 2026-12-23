@@ -58,6 +58,9 @@ Put the photo (square works best) in `public/images/alumni/`, or delete the `pho
 The home page section, the `/alumni` page and its links appear only once one non-draft file exists.
 `featured: true` gives a testimonial the large card. Publish only words the person wrote and agreed to share.
 
+Alumni can send their own story and photo at `/alumni/share`. It arrives at the club email with a ready-made
+`.md` file and the resized photo (location data removed). Read both, save them in the folders above and push.
+
 ## Spam protection and auto-reply (Vercel env vars)
 
 | Variable | Purpose |

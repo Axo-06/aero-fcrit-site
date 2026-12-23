@@ -45,6 +45,9 @@ export default function Alumni() {
             <Button asChild>
               <Link to="/contact?type=general">Join the club</Link>
             </Button>
+            <Button asChild variant="secondary">
+              <Link to="/alumni/share">Alumni: share your story</Link>
+            </Button>
           </div>
         </div>
       </Section>

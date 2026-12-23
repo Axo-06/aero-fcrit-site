@@ -49,6 +49,11 @@ export default function Footer() {
                   </li>
                 ))}
                 <li>
+                  <Link to="/alumni/share" className="text-sm text-inkdim transition-colors hover:text-ink">
+                    Alumni: share your story
+                  </Link>
+                </li>
+                <li>
                   <a href={CONTACT.opsPortal} className="inline-flex items-center gap-1 text-sm text-inkdim transition-colors hover:text-ink">
                     Member portal <ArrowUpRight size={13} strokeWidth={1.5} aria-hidden="true" />
                   </a>
