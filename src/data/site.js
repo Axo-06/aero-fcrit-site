@@ -51,9 +51,9 @@ export const NAV_SECONDARY = [
 
 // Latest headline (shown as a status line in the hero)
 export const LATEST = {
-  label: "Latest",
-  text: "Team Thestral takes AIR 1 at SAE AeroTHON 2026",
-  to: "/achievements",
+  label: "Live now",
+  text: "AIRBORNE 2K27 registrations are open · 28–30 January",
+  to: "/airborne",
 };
 
 export const FACULTY = [
