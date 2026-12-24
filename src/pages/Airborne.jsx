@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { HAS_AIRBORNE } from "../lib/airborne.js";
 import { usePageMeta } from "../lib/usePageMeta.js";
 import AirborneCallout from "../components/sections/AirborneCallout.jsx";
@@ -5,6 +6,11 @@ import { AIRBORNE_DETAILS as D } from "../data/airborne.js";
 import NotFound from "./NotFound.jsx";
 
 export default function Airborne() {
+  // Recolour the whole page, header and footer included, while it is open
+  useEffect(() => {
+    document.documentElement.classList.add("theme-airborne");
+    return () => document.documentElement.classList.remove("theme-airborne");
+  }, []);
   usePageMeta({ title: "Airborne 2K27", description: "Airborne 2K27 registrations are live. Register and view the brochure.", path: "/airborne" });
   if (!HAS_AIRBORNE) return <NotFound />;
   return (

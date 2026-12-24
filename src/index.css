@@ -697,3 +697,18 @@ button:active:not(:disabled) {
   .pulse-confirm::before,
   .pulse-confirm::after { display: none; }
 }
+
+/* AIRBORNE poster palette: black, red, off-white */
+.theme-airborne {
+  --c-hangar: 15 15 16;
+  --c-hangardeep: 9 9 10;
+  --c-panel: 25 24 24;
+  --c-panelhi: 37 34 33;
+  --c-ink: 242 236 224;
+  --c-inkdim: 178 171 160;
+  --c-brass: 242 56 50;
+  --c-brass-hi: 250 84 72;
+  --c-brass-lo: 214 36 36;
+  --c-linecyan: 214 204 186;
+  color: rgb(var(--c-ink));
+}
