@@ -1,6 +1,6 @@
 import { usePageMeta } from "../lib/usePageMeta.js";
 import { HAS_AIRBORNE } from "../lib/airborne.js";
-import AirborneBanner from "../components/sections/AirborneBanner.jsx";
+import AirborneCallout from "../components/sections/AirborneCallout.jsx";
 import { HAS_ALUMNI } from "../lib/alumni.js";
 import AlumniSpotlight from "../components/sections/AlumniSpotlight.jsx";
 import { HAS_POSTS } from "../lib/blog.js";
@@ -33,7 +33,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      {HAS_AIRBORNE && <AirborneBanner />}
+      {HAS_AIRBORNE && <AirborneCallout />}
       <CredibilityStrip />
       {SECTIONS.map(({ key, C }, i) => (
         <C key={key} index={String(i + 1).padStart(2, "0")} />

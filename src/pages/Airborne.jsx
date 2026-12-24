@@ -1,6 +1,6 @@
 import { HAS_AIRBORNE } from "../lib/airborne.js";
 import { usePageMeta } from "../lib/usePageMeta.js";
-import AirborneBanner from "../components/sections/AirborneBanner.jsx";
+import AirborneCallout from "../components/sections/AirborneCallout.jsx";
 import { AIRBORNE_DETAILS as D } from "../data/airborne.js";
 import NotFound from "./NotFound.jsx";
 
@@ -9,7 +9,7 @@ export default function Airborne() {
   if (!HAS_AIRBORNE) return <NotFound />;
   return (
     <div className="flex min-h-[80dvh] flex-col justify-center pt-24">
-      <AirborneBanner />
+      <AirborneCallout />
       <section className="mx-auto w-full max-w-5xl px-5 py-12 sm:px-8">
         <div className="grid gap-6 md:grid-cols-3">
           {D.days.map(([t, x]) => (

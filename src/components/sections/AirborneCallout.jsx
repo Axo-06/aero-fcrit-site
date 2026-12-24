@@ -3,7 +3,7 @@ import { AIRBORNE } from "../../lib/airborne.js";
 import { AIRBORNE_DETAILS as D } from "../../data/airborne.js";
 import { Button } from "../ui/Button.jsx";
 
-export default function AirborneBanner() {
+export default function AirborneCallout() {
   const { qr, brochure, registerUrl } = AIRBORNE;
   const shareText = `AIRBORNE 2K27: a three-day UAV workshop by Aero FCRIT, 28–30 January 2027. Teams of 2–4, ₹1500 per team. ${window.location.origin}/airborne`;
   return (
