@@ -22,7 +22,7 @@ import DivisionsShowcase from "../components/sections/DivisionsShowcase.jsx";
 import PartnersStrip from "../components/sections/PartnersStrip.jsx";
 import ContactRoutes from "../components/sections/ContactRoutes.jsx";
 import BlogCard from "../components/blog/BlogCard.jsx";
-import CadViewer from "../components/cad/CadViewer.jsx";
+import CadVideo from "../components/cad/CadVideo.jsx";
 import { Badge } from "../components/ui/Badge.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Card } from "../components/ui/Card.jsx";
@@ -306,7 +306,7 @@ function CadShowcase() {
             index="03"
             label="3D CAD"
             title="Inspect the airframes"
-            lede="Every project page carries an interactive model: orbit, zoom, wireframe and fullscreen. Check how the viewport frames geometry in each palette."
+            lede="Project pages show the design model on video: turntable and exploded view. Check how the player looks in each palette."
             className="md:mb-0 md:flex-col md:items-start"
             action={
               <Button asChild variant="secondary">
@@ -317,7 +317,7 @@ function CadShowcase() {
             }
           />
         </div>
-        <Reveal className="lg:col-span-8">{p && <CadViewer project={p} />}</Reveal>
+        <Reveal className="lg:col-span-8">{p && <CadVideo project={p} />}</Reveal>
       </div>
     </Section>
   );

@@ -13,7 +13,7 @@ import { Container } from "../components/ui/Container.jsx";
 import { SmartImage } from "../components/ui/SmartImage.jsx";
 import { Section, SectionHeading } from "../components/ui/Section.jsx";
 import { Reveal } from "../components/ui/Reveal.jsx";
-import CadViewer from "../components/cad/CadViewer.jsx";
+import CadVideo from "../components/cad/CadVideo.jsx";
 import { divisionOf } from "../lib/division.js";
 import { SpecValue, yearLabel } from "../components/ui/SpecValue.jsx";
 import NotFound from "./NotFound.jsx";
@@ -92,15 +92,15 @@ export default function ProjectDetail() {
               label="CAD model"
               title="Inspect the airframe"
               lede={
-                project.modelUrl
-                  ? "Drag to rotate the design model in any direction: over the top, under the belly, nose to tail. Zoom, pan, switch to wireframe, or go fullscreen."
-                  : "An interactive 3D model will appear here once the team publishes this airframe's CAD export."
+                project.cadVideos
+                  ? "See the design model from every side, then watch it come apart into its individual parts."
+                  : "A video of the design model will appear here once the team publishes it."
               }
               className="md:mb-0 md:flex-col md:items-start"
             />
           </div>
           <Reveal className="lg:col-span-8">
-            <CadViewer project={project} />
+            <CadVideo project={project} />
           </Reveal>
         </div>
       </Section>

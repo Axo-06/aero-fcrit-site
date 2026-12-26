@@ -65,19 +65,11 @@ The home page section, the `/alumni` page and its links appear only once one non
 | `VITE_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile bot check. Set both together, then redeploy. Auto-replies are sent only when this is on. |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Rate limit shared by all instances, and one auto-reply per address per day. |
 
-## Add the 3D CAD models
+## Add the CAD videos
 
-Drop the exports in `public/models/` with these names and push:
-
-- `public/models/thestral.glb`: Team Thestral drone (AeroTHON 2026 project page)
-- `public/models/garuda.glb`: Team Garuda plane (DDC 2026 Fixed-Wing project page)
-
-Until a file is there, the page shows the cover photo and a labelled placeholder preview.
-Using `.stl`, `.obj` or `.gltf`, a Z-up CAD export, or another project: change `modelUrl` /
-`modelUpAxis` / `modelRotation` in `src/data/projects.js`. Full guide: [`docs/CAD-MODELS.md`](docs/CAD-MODELS.md).
-
-The viewer rotates freely in every direction (no angle locks), pans, zooms, and has Reset View,
-Auto-Rotate (off by default), Wireframe/Solid and Fullscreen. three.js only downloads on project pages.
+Project pages show rendered videos of the CAD model (turntable and exploded view), never the CAD
+file itself. Put the clips in `public/media/cad/` and push. File names, FFmpeg commands and what to
+avoid showing: [`docs/CAD-VIDEOS.md`](docs/CAD-VIDEOS.md).
 
 ## Colour theme
 

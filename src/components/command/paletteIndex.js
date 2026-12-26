@@ -44,10 +44,10 @@ export function buildIndex() {
     });
     add("Projects & 3D models", {
       kind: "model",
-      title: `${p.name}: 3D CAD model`,
-      subtitle: p.modelUrl ? "360° 3D CAD viewer" : "3D viewer · model coming soon",
+      title: `${p.name}: CAD video`,
+      subtitle: p.cadVideos ? "Rendered design model" : "CAD video coming soon",
       to: `/projects/${p.slug}#cad`,
-      keywords: `3d cad model viewer glb ${p.team}`,
+      keywords: `3d cad model video turntable exploded ${p.team}`,
     });
   }
 

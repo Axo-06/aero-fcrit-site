@@ -8,13 +8,12 @@
 //   description   array of paragraphs — the "Overview" section on the project page
 //   highlights?   short bullet points shown beside the overview
 //
-// 3D CAD model (optional) — see docs/CAD-MODELS.md
-//   modelUrl       path to a .glb / .gltf / .stl / .obj in /public/models/
-//                  If the file isn't there yet (or modelUrl is null) the page shows the cover image
-//                  with a "CAD model in preparation" note and an optional placeholder preview.
-//   modelUpAxis?   "z" for CAD exports that load lying on their side (SolidWorks / Fusion / Onshape STL, OBJ); default "y"
-//   modelRotation? [x, y, z] degrees applied after modelUpAxis, e.g. [0, 180, 0] if the nose points backwards
-//   modelCaption?  one line shown under the viewer, e.g. "Fusion 360 assembly, simplified for web"
+// CAD videos (optional) — see docs/CAD-VIDEOS.md
+//   cadVideos      { turntable, exploded }, each { src, poster, portrait?, blend? } in /public/media/cad/
+//                  or { frames, count, start } for a drag-to-spin set: 000.webp, 001.webp, ...
+//                  portrait: 4:5 clip. blend: pure black background, shown as the page colour.
+//                  Leave a view out if there is no clip for it. Until a file exists the page says
+//                  "video in preparation". Never put CAD files in /public: anyone can download them.
 //
 // Values tagged  // FROM BUILD SHEET  come from the team's component list.
 // Unverified values are set to TBD: the site shows a muted "TBD" (hover: "being verified")
@@ -50,7 +49,10 @@ export const PROJECTS = [
       "1.99 kg all-up weight",
     ],
     cover: "/images/projects/thestral-aerothon-2026-quadrotor/cover.webp",
-    modelUrl: "/models/thestral.glb", // drop the export at public/models/thestral.glb (or change the path/extension)
+    cadVideos: {
+      turntable: { src: "/media/cad/thestral-turntable.mp4", poster: "/media/cad/thestral-turntable.jpg" },
+      exploded: { src: "/media/cad/thestral-exploded.mp4", poster: "/media/cad/thestral-exploded.jpg" },
+    },
     color: "#3d4a3a",
     specLine: { span: "470 mm", mtow: "1.99 kg" },
     specs: [
@@ -87,7 +89,10 @@ export const PROJECTS = [
     ],
     highlights: ["AIR 1 Overall, SAEISS DDC 2026", "AIR 3 Best CFD Analysis"],
     cover: "/images/projects/garuda-ddc-2026-fixed-wing/cover.webp",
-    modelUrl: "/models/garuda.glb", // drop the export at public/models/garuda.glb (or change the path/extension)
+    cadVideos: {
+      turntable: { frames: "/media/cad/garuda-spin/", count: 72, start: 38 },
+      exploded: { src: "/media/cad/garuda-exploded.mp4", poster: "/media/cad/garuda-exploded.jpg", portrait: true, blend: true },
+    },
     color: "#2d3a52",
     specLine: { span: TBD, mtow: TBD },
     specs: [
@@ -119,7 +124,7 @@ export const PROJECTS = [
     description: [],
     // IMAGE: /images/projects/garuda-twin-boom-airframe/cover.webp
     cover: "/images/projects/garuda-twin-boom-airframe/cover.webp",
-    modelUrl: null, // e.g. "/models/<slug>.glb"
+    cadVideos: null,
     color: "#4d5a46",
     specLine: { span: TBD, mtow: TBD },
     specs: [
@@ -148,7 +153,7 @@ export const PROJECTS = [
     ],
     // IMAGE: /images/projects/thestral-addc-quadrotor/ADDC%2024-25.jpeg
     cover: "/images/projects/thestral-addc-quadrotor/ADDC%2024-25.jpeg",
-    modelUrl: null, // e.g. "/models/<slug>.glb"
+    cadVideos: null,
     color: "#5a5a58",
     specLine: { span: "468 mm", mtow: "1.8 kg" },
     specs: [
