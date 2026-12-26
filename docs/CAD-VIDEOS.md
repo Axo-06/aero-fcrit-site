@@ -10,7 +10,7 @@ Put these in `public/media/cad/`. The paths are already set in `src/data/project
 
 | Project | Turntable | Exploded view |
 | --- | --- | --- |
-| AeroTHON 2026 (Thestral) | `thestral-turntable.mp4` + `.jpg` | `thestral-exploded.mp4` + `.jpg` |
+| AeroTHON 2026 (Thestral) | `thestral-spin/000.webp` to `071.webp` | `thestral-exploded.mp4` + `.jpg` |
 | DDC 2026 Fixed-Wing (Garuda) | `garuda-spin/000.webp` to `071.webp` | `garuda-exploded.mp4` + `.jpg` |
 
 Until a clip exists, its view says "video in preparation". For another project, copy the

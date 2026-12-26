@@ -50,8 +50,8 @@ export const PROJECTS = [
     ],
     cover: "/images/projects/thestral-aerothon-2026-quadrotor/cover.webp",
     cadVideos: {
-      turntable: { src: "/media/cad/thestral-turntable.mp4", poster: "/media/cad/thestral-turntable.jpg" },
-      exploded: { src: "/media/cad/thestral-exploded.mp4", poster: "/media/cad/thestral-exploded.jpg" },
+      turntable: { frames: "/media/cad/thestral-spin/", count: 72, start: 4 },
+      exploded: { src: "/media/cad/thestral-exploded.mp4", poster: "/media/cad/thestral-exploded.jpg", portrait: true, blend: true },
     },
     color: "#3d4a3a",
     specLine: { span: "470 mm", mtow: "1.99 kg" },
